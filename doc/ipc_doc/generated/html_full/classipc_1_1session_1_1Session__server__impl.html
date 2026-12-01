@@ -606,7 +606,7 @@ template&lt;typename Session_server_t , typename Server_session_t &gt; </div>
 
 <p>See <a class="el" href="classipc_1_1session_1_1Session__server.html" title="To be instantiated typically once in a given process, an object of this type asynchronously listens f...">Session_server</a> dtor. </p>
 
-<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l00871">871</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l00879">879</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
 
 </div>
 </div>
@@ -694,7 +694,7 @@ template&lt;typename Task_err , typename N_init_channels_by_srv_req_func , typen
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l00955">955</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l00963">963</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="server__session__dtl_8hpp_source.html#l00093">ipc::session::Server_session_dtl&lt; Base_t &gt;::async_accept_log_in()</a>, <a class="el" href="ipc__session_2src_2ipc_2session_2detail_2session__shared__name_8cpp_source.html#l00097">ipc::session::next_cli_namespace()</a>, <a class="el" href="namespaceipc_1_1transport_1_1error.html#adfef15ef4e76cc55d652fbd9c2797297afe29343445a7bf167cc186a44bd2c6ed">ipc::transport::error::S_OBJECT_SHUTDOWN_ABORTED_COMPLETION_HANDLER</a>, and <a class="el" href="namespaceipc_1_1session_1_1error.html#a0708d4bec9ae853f4d7e3d7822fc8f2fafe29343445a7bf167cc186a44bd2c6ed">ipc::session::error::S_OBJECT_SHUTDOWN_ABORTED_COMPLETION_HANDLER</a>.</p>
 <div class="dynheader">
@@ -734,7 +734,7 @@ template&lt;typename Session_server_t , typename Server_session_t &gt; </div>
 <h3>The terminal sub-class dtor must call this, first thing</h3>
 <p >By the time our dtor runs, the sub-class's own members have already been destroyed; yet <a class="el" href="classipc_1_1session_1_1Session__server__impl.html#a60ec88b23d73c354959a1e11636dc717" title="See Session_server method.">async_accept()</a> activity may access sub-class state &ndash; through <code>per_app_setup_func</code> (e.g., a per-Client_app arena map and its mutex), or through <a class="el" href="classipc_1_1session_1_1Session__server__impl.html#ad7cd4d77db826af9fe39c17e8ee7ca37" title="Returns pointer to the object that is privately sub-classing us.">this_session_srv()</a> from inside a <a class="el" href="classipc_1_1session_1_1Session__server__impl.html#a0009247dd98ec58b22040d1c65bb5a54" title="Useful short-hand for the concrete Server_session type emitted by async_accept().">Server_session_obj</a> log-in. Hence the terminal sub-class dtor must call <a class="el" href="classipc_1_1session_1_1Session__server__impl.html#a6ffd7553dc44f6dd3e4381369853bc6b" title="Synchronously stops all async_accept() activity, the post-condition being that no internal handler – ...">dtor_stop_accepting()</a> before its own members are destroyed, i.e., first thing. (Our dtor asserts this; and calls it anyway, as a release-build fallback that is correct if the sub-class has no such state.) </p>
 
-<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l00896">896</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l00904">904</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
 
 </div>
 </div>
@@ -755,7 +755,7 @@ template&lt;typename Session_server_t , typename Server_session_t &gt; </div>
 <p>See <a class="el" href="classipc_1_1session_1_1Session__server.html" title="To be instantiated typically once in a given process, an object of this type asynchronously listens f...">Session_server</a> method. </p>
 <dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="classipc_1_1session_1_1Session__server.html" title="To be instantiated typically once in a given process, an object of this type asynchronously listens f...">Session_server</a> method. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l01231">1231</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l01239">1239</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
 
 </div>
 </div>
@@ -785,7 +785,7 @@ template&lt;typename Session_server_t , typename Server_session_t &gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l01240">1240</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l01248">1248</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
 
 </div>
 </div>
@@ -835,7 +835,7 @@ template&lt;typename Task &gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l01269">1269</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l01277">1277</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
 
 </div>
 </div>
@@ -861,7 +861,7 @@ template&lt;typename Session_server_t , typename Server_session_t &gt; </div>
 <dl class="todo"><dt><b><a class="el" href="todo.html#_todo000045">Todo:</a></b></dt><dd>Reconsider the details of how classes in the non-<code>virtual</code> hierarchies <code><a class="el" href="classipc_1_1session_1_1Session__server.html" title="To be instantiated typically once in a given process, an object of this type asynchronously listens f...">Session_server</a></code>, <code>Server_session</code>, <code><a class="el" href="classipc_1_1session_1_1Session__server__impl.html" title="Internal class template comprising API/logic common to every Session_server variant,...">Session_server_impl</a></code>, <code><a class="el" href="classipc_1_1session_1_1Server__session__impl.html" title="Internal, non-movable pImpl-lite implementation of Server_session_mv class template.">Server_session_impl</a></code> cooperate internally, as there is some funky stuff going on, particularly <a class="el" href="classipc_1_1session_1_1Session__server__impl.html#ad7cd4d77db826af9fe39c17e8ee7ca37" title="Returns pointer to the object that is privately sub-classing us.">Session_server_impl::this_session_srv()</a>.</dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>See above. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l01262">1262</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l01270">1270</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
 
 </div>
 </div>
@@ -891,7 +891,7 @@ template&lt;typename Session_server_t , typename Server_session_t &gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l01256">1256</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l01264">1264</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
 
 </div>
 </div>
@@ -942,7 +942,7 @@ template&lt;typename Session_server_t , typename Server_session_t &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><code>os</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l01275">1275</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="session__server__impl_8hpp_source.html#l01283">1283</a> of file <a class="el" href="session__server__impl_8hpp_source.html">session_server_impl.hpp</a>.</p>
 
 </div>
 </div>
@@ -1147,7 +1147,7 @@ template&lt;typename Session_server_t , typename Server_session_t &gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Nov 20 2026 07:39:16 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+Generated on Tue Dec 1 2026 18:13:40 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
 </small></address>
 </body>
 </html>

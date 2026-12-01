@@ -920,441 +920,449 @@ $(function() {
 <div class="line"><a id="l00848" name="l00848"></a><span class="lineno">  848</span>    <span class="comment">// else</span></div>
 <div class="line"><a id="l00849" name="l00849"></a><span class="lineno">  849</span>    <span class="keywordflow">throw</span> Runtime_error{our_err_code, FLOW_UTIL_WHERE_AM_I_STR()};</div>
 <div class="line"><a id="l00850" name="l00850"></a><span class="lineno">  850</span>  }</div>
-<div class="line"><a id="l00851" name="l00851"></a><span class="lineno">  851</span>  <span class="comment">/* Got here: CNS (PID file) written fine.  Now we can listen on the socket stream acceptor derived off that value:</span></div>
-<div class="line"><a id="l00852" name="l00852"></a><span class="lineno">  852</span><span class="comment">   * clients will read that file and thus know to connect to that. */</span></div>
-<div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span> </div>
-<div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span>  <span class="comment">// This might throw; or emit failure to *err_code; or neither (success).</span></div>
-<div class="line"><a id="l00855" name="l00855"></a><span class="lineno">  855</span>  <a class="code hl_variable" href="classipc_1_1session_1_1Session__server__impl.html#ac49be718ad86c3919563da57502d11b3">m_state</a>-&gt;m_master_sock_acceptor</div>
-<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span>    = make_unique&lt;transport::Native_socket_stream_acceptor&gt;</div>
-<div class="line"><a id="l00857" name="l00857"></a><span class="lineno">  857</span>        (get_logger(),</div>
-<div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span>         empty_session_base-&gt;session_master_socket_stream_acceptor_absolute_name(),</div>
-<div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span>         err_code);</div>
-<div class="line"><a id="l00860" name="l00860"></a><span class="lineno">  860</span> </div>
-<div class="line"><a id="l00861" name="l00861"></a><span class="lineno">  861</span>  <span class="comment">// See class doc header.  Start this very-idle thread for a bit of corner case work.</span></div>
-<div class="line"><a id="l00862" name="l00862"></a><span class="lineno">  862</span>  <span class="keywordflow">if</span> ((!err_code) || (!*err_code)) <span class="comment">// Attn: null err_code = throwing form: if we are here, it succeeded.</span></div>
-<div class="line"><a id="l00863" name="l00863"></a><span class="lineno">  863</span>  {</div>
-<div class="line"><a id="l00864" name="l00864"></a><span class="lineno">  864</span>    <a class="code hl_variable" href="classipc_1_1session_1_1Session__server__impl.html#ac49be718ad86c3919563da57502d11b3">m_state</a>-&gt;m_incomplete_session_graveyard-&gt;start(reset_this_thread_pinning);</div>
-<div class="line"><a id="l00865" name="l00865"></a><span class="lineno">  865</span>    <span class="comment">// Don&#39;t inherit any strange core-affinity!  ^-- Worker must float free.</span></div>
-<div class="line"><a id="l00866" name="l00866"></a><span class="lineno">  866</span>  }</div>
-<div class="line"><a id="l00867" name="l00867"></a><span class="lineno">  867</span>  <span class="comment">// else { Might as well not start that thread. }</span></div>
-<div class="line"><a id="l00868" name="l00868"></a><span class="lineno">  868</span>} <span class="comment">// Session_server_impl::Session_server_impl()</span></div>
-<div class="line"><a id="l00869" name="l00869"></a><span class="lineno">  869</span> </div>
-<div class="line"><a id="l00870" name="l00870"></a><span class="lineno">  870</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
-<div class="line"><a id="l00871" name="l00871"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#ae4388def520aad700a3fcdfc95b6f24e">  871</a></span>CLASS_SESSION_SERVER_IMPL::~Session_server_impl()</div>
-<div class="line"><a id="l00872" name="l00872"></a><span class="lineno">  872</span>{</div>
-<div class="line"><a id="l00873" name="l00873"></a><span class="lineno">  873</span>  <span class="comment">/* All async_accept() activity must be stopped already, by the terminal sub-class dtor (see dtor_stop_accepting()</span></div>
-<div class="line"><a id="l00874" name="l00874"></a><span class="lineno">  874</span><span class="comment">   * doc header); so no internal handler executes, and the rest of the state is idle and can be destroyed in any</span></div>
-<div class="line"><a id="l00875" name="l00875"></a><span class="lineno">  875</span><span class="comment">   * order.  If a sub-class forgot, we do it now (too late if in-flight activity reaches sub-class state), and</span></div>
-<div class="line"><a id="l00876" name="l00876"></a><span class="lineno">  876</span><span class="comment">   * complain in debug builds. */</span></div>
-<div class="line"><a id="l00877" name="l00877"></a><span class="lineno">  877</span>  assert(m_state-&gt;m_stopping &amp;&amp; <span class="stringliteral">&quot;Terminal Session_server sub-class dtor must call dtor_stop_accepting() first.&quot;</span>);</div>
-<div class="line"><a id="l00878" name="l00878"></a><span class="lineno">  878</span>  dtor_stop_accepting();</div>
-<div class="line"><a id="l00879" name="l00879"></a><span class="lineno">  879</span> </div>
-<div class="line"><a id="l00880" name="l00880"></a><span class="lineno">  880</span>  <span class="comment">/* Additionally via sub_class_set_deinit_func() we allow for certain final de-init code to be executed, once</span></div>
-<div class="line"><a id="l00881" name="l00881"></a><span class="lineno">  881</span><span class="comment">   * all state has been destroyed.  Hence force this to occur now: */</span></div>
-<div class="line"><a id="l00882" name="l00882"></a><span class="lineno">  882</span>  m_state.reset();</div>
-<div class="line"><a id="l00883" name="l00883"></a><span class="lineno">  883</span> </div>
-<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span>  <span class="comment">// Last thing!  See sub_class_set_deinit_func() doc header which will eventually lead you to a rationale comment.</span></div>
-<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span>  <span class="keywordflow">if</span> (!m_deinit_func_or_empty.empty())</div>
-<div class="line"><a id="l00886" name="l00886"></a><span class="lineno">  886</span>  {</div>
-<div class="line"><a id="l00887" name="l00887"></a><span class="lineno">  887</span>    FLOW_LOG_INFO(<span class="stringliteral">&quot;Session acceptor [&quot;</span> &lt;&lt; *<span class="keyword">this</span> &lt;&lt; <span class="stringliteral">&quot;]: Continuing shutdown.  A sub-class desires final de-init &quot;</span></div>
-<div class="line"><a id="l00888" name="l00888"></a><span class="lineno">  888</span>                  <span class="stringliteral">&quot;work, once everything else is stopped (might be persistent resource cleanup); invoking &quot;</span></div>
-<div class="line"><a id="l00889" name="l00889"></a><span class="lineno">  889</span>                  <span class="stringliteral">&quot;synchronously.&quot;</span>);</div>
-<div class="line"><a id="l00890" name="l00890"></a><span class="lineno">  890</span>    m_deinit_func_or_empty();</div>
-<div class="line"><a id="l00891" name="l00891"></a><span class="lineno">  891</span>    FLOW_LOG_TRACE(<span class="stringliteral">&quot;De-init work finished.&quot;</span>);</div>
-<div class="line"><a id="l00892" name="l00892"></a><span class="lineno">  892</span>  }</div>
-<div class="line"><a id="l00893" name="l00893"></a><span class="lineno">  893</span>} <span class="comment">// Session_server_impl::~Session_server_impl()</span></div>
-<div class="line"><a id="l00894" name="l00894"></a><span class="lineno">  894</span> </div>
-<div class="line"><a id="l00895" name="l00895"></a><span class="lineno">  895</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
-<div class="line"><a id="l00896" name="l00896"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#a6ffd7553dc44f6dd3e4381369853bc6b">  896</a></span><span class="keywordtype">void</span> CLASS_SESSION_SERVER_IMPL::dtor_stop_accepting()</div>
-<div class="line"><a id="l00897" name="l00897"></a><span class="lineno">  897</span>{</div>
-<div class="line"><a id="l00898" name="l00898"></a><span class="lineno">  898</span>  <span class="comment">// We are in thread U (from a sub-class dtor, or from our own dtor).</span></div>
-<div class="line"><a id="l00899" name="l00899"></a><span class="lineno">  899</span> </div>
-<div class="line"><a id="l00900" name="l00900"></a><span class="lineno">  900</span>  <span class="keywordflow">if</span> (m_state-&gt;m_stopping) <span class="comment">// (We are its only writer; so no need to lock m_mutex to read it.)</span></div>
-<div class="line"><a id="l00901" name="l00901"></a><span class="lineno">  901</span>  {</div>
-<div class="line"><a id="l00902" name="l00902"></a><span class="lineno">  902</span>    <span class="keywordflow">return</span>; <span class="comment">// Already done.</span></div>
-<div class="line"><a id="l00903" name="l00903"></a><span class="lineno">  903</span>  }</div>
-<div class="line"><a id="l00904" name="l00904"></a><span class="lineno">  904</span>  <span class="comment">// else</span></div>
-<div class="line"><a id="l00905" name="l00905"></a><span class="lineno">  905</span> </div>
-<div class="line"><a id="l00906" name="l00906"></a><span class="lineno">  906</span>  FLOW_LOG_INFO(<span class="stringliteral">&quot;Session acceptor [&quot;</span> &lt;&lt; *<span class="keyword">this</span> &lt;&lt; <span class="stringliteral">&quot;]: Shutting down.  The Native_socket_stream_acceptor will now &quot;</span></div>
-<div class="line"><a id="l00907" name="l00907"></a><span class="lineno">  907</span>                <span class="stringliteral">&quot;shut down, and all outstanding Native_socket_stream_acceptor handlers and Server_session &quot;</span></div>
-<div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span>                <span class="stringliteral">&quot;handlers shall fire with operation-aborted error codes.&quot;</span>);</div>
-<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span> </div>
-<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span>  <span class="comment">/* (1) Destroy the acceptor: joins thread Wa.  Any pending acceptor async-accept fires our handler with its</span></div>
-<div class="line"><a id="l00911" name="l00911"></a><span class="lineno">  911</span><span class="comment">   * operation-aborted code; we translate it into the expected operation-aborted code.  A handler already executing</span></div>
-<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span><span class="comment">   * (successful socket-accept) completes first, possibly adding one more incomplete session; does not matter.</span></div>
-<div class="line"><a id="l00913" name="l00913"></a><span class="lineno">  913</span><span class="comment">   * (Null if ctor failed early; then nothing to do; and no async_accept() can have been called anyway.) */</span></div>
-<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span>  m_state-&gt;m_master_sock_acceptor.reset();</div>
-<div class="line"><a id="l00915" name="l00915"></a><span class="lineno">  915</span> </div>
-<div class="line"><a id="l00916" name="l00916"></a><span class="lineno">  916</span>  <span class="comment">/* (2) Fence off the log-in handlers (threads Ws) from m_incomplete_sessions.  Each handler checks m_stopping under</span></div>
-<div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span><span class="comment">   * m_mutex before touching the container.  So: any handler that did touch it did so before this point; any later</span></div>
-<div class="line"><a id="l00918" name="l00918"></a><span class="lineno">  918</span><span class="comment">   * one sees m_stopping and leaves it alone.  From here on we (thread U) are its only accessor; so no locking is</span></div>
-<div class="line"><a id="l00919" name="l00919"></a><span class="lineno">  919</span><span class="comment">   * needed below.  (Thread Wa, the only other accessor, is gone per (1).)</span></div>
-<div class="line"><a id="l00920" name="l00920"></a><span class="lineno">  920</span><span class="comment">   *</span></div>
-<div class="line"><a id="l00921" name="l00921"></a><span class="lineno">  921</span><span class="comment">   * Also wait out any handler that got in before the fence: it erased its session from m_incomplete_sessions --</span></div>
-<div class="line"><a id="l00922" name="l00922"></a><span class="lineno">  922</span><span class="comment">   * so (3) will not join its thread Ws -- but it may still be posting to the graveyard, logging via *this, and</span></div>
-<div class="line"><a id="l00923" name="l00923"></a><span class="lineno">  923</span><span class="comment">   * invoking the user&#39;s handler.  It cannot be allowed to do so after (4), let alone after we return.  (No new</span></div>
-<div class="line"><a id="l00924" name="l00924"></a><span class="lineno">  924</span><span class="comment">   * such handler can appear: m_stopping is now set.) */</span></div>
-<div class="line"><a id="l00925" name="l00925"></a><span class="lineno">  925</span>  {</div>
-<div class="line"><a id="l00926" name="l00926"></a><span class="lineno">  926</span>    <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a5e864e857a767101ed964f532b06acd4">Lock_guard</a> incomplete_sessions_lock{m_state-&gt;m_mutex};</div>
-<div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span>    m_state-&gt;m_stopping = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00928" name="l00928"></a><span class="lineno">  928</span>    <span class="keywordflow">while</span> (m_state-&gt;m_n_handlers_active != 0)</div>
-<div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span>    {</div>
-<div class="line"><a id="l00930" name="l00930"></a><span class="lineno">  930</span>      m_state-&gt;m_handlers_done.wait(incomplete_sessions_lock);</div>
-<div class="line"><a id="l00931" name="l00931"></a><span class="lineno">  931</span>    }</div>
-<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span>  }</div>
-<div class="line"><a id="l00933" name="l00933"></a><span class="lineno">  933</span> </div>
-<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span>  <span class="comment">/* (3) Empty each incomplete session in place: the move-assignment destroys its impl, whose dtor joins its</span></div>
-<div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span><span class="comment">   * thread Ws, first firing any pending async_accept_log_in() handler (ours) with operation-aborted.  That handler</span></div>
-<div class="line"><a id="l00936" name="l00936"></a><span class="lineno">  936</span><span class="comment">   * sees m_stopping and simply reports operation-aborted to the user (see it in async_accept()).  Note that the</span></div>
-<div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span><span class="comment">   * container keeps holding each session&#39;s `shared_ptr` throughout; hence the handler&#39;s own ref (from</span></div>
-<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span><span class="comment">   * `weak_ptr::lock()`) is never the last one -- so it never destroys its session from its own thread; and it</span></div>
-<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span><span class="comment">   * needs no graveyard. */</span></div>
-<div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; incomplete_session : m_state-&gt;m_incomplete_sessions)</div>
-<div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span>  {</div>
-<div class="line"><a id="l00942" name="l00942"></a><span class="lineno">  942</span>    *incomplete_session = <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a0009247dd98ec58b22040d1c65bb5a54">Server_session_obj</a>{};</div>
-<div class="line"><a id="l00943" name="l00943"></a><span class="lineno">  943</span>  }</div>
-<div class="line"><a id="l00944" name="l00944"></a><span class="lineno">  944</span>  <span class="comment">// All have been replaced with inert NULL-state husks: no threads Ws left.</span></div>
-<div class="line"><a id="l00945" name="l00945"></a><span class="lineno">  945</span> </div>
-<div class="line"><a id="l00946" name="l00946"></a><span class="lineno">  946</span>  <span class="comment">/* (4) Destroy the graveyard: joins its thread; anything still queued on it (sessions whose log-in failed, handed</span></div>
-<div class="line"><a id="l00947" name="l00947"></a><span class="lineno">  947</span><span class="comment">   * off by the handler before the end of (2)) is destroyed here, in thread U.  No thread Ws exists anymore to post</span></div>
-<div class="line"><a id="l00948" name="l00948"></a><span class="lineno">  948</span><span class="comment">   * onto it.  (Null if ctor failed early.) */</span></div>
-<div class="line"><a id="l00949" name="l00949"></a><span class="lineno">  949</span>  m_state-&gt;m_incomplete_session_graveyard.reset();</div>
-<div class="line"><a id="l00950" name="l00950"></a><span class="lineno">  950</span>} <span class="comment">// Session_server_impl::dtor_stop_accepting()</span></div>
-<div class="line"><a id="l00951" name="l00951"></a><span class="lineno">  951</span> </div>
-<div class="line"><a id="l00952" name="l00952"></a><span class="lineno">  952</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
-<div class="line"><a id="l00953" name="l00953"></a><span class="lineno">  953</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Task_err,</div>
-<div class="line"><a id="l00954" name="l00954"></a><span class="lineno">  954</span>         <span class="keyword">typename</span> N_init_channels_by_srv_req_func, <span class="keyword">typename</span> Mdt_load_func&gt;</div>
-<div class="line"><a id="l00955" name="l00955"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#a60ec88b23d73c354959a1e11636dc717">  955</a></span><span class="keywordtype">void</span> CLASS_SESSION_SERVER_IMPL::async_accept(<a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a0009247dd98ec58b22040d1c65bb5a54">Server_session_obj</a>* target_session,</div>
-<div class="line"><a id="l00956" name="l00956"></a><span class="lineno">  956</span>                                             <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a9ad5c6cbb1c9378d42ec5cd909389dc2">Channels</a>* init_channels_by_srv_req,</div>
-<div class="line"><a id="l00957" name="l00957"></a><span class="lineno">  957</span>                                             <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a86de1d5b7cae35d89827c3235e2b8d89">Mdt_reader_ptr</a>* mdt_from_cli_or_null,</div>
-<div class="line"><a id="l00958" name="l00958"></a><span class="lineno">  958</span>                                             <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a9ad5c6cbb1c9378d42ec5cd909389dc2">Channels</a>* init_channels_by_cli_req,</div>
-<div class="line"><a id="l00959" name="l00959"></a><span class="lineno">  959</span>                                             N_init_channels_by_srv_req_func&amp;&amp; n_init_channels_by_srv_req_func,</div>
-<div class="line"><a id="l00960" name="l00960"></a><span class="lineno">  960</span>                                             Mdt_load_func&amp;&amp; mdt_load_func,</div>
-<div class="line"><a id="l00961" name="l00961"></a><span class="lineno">  961</span>                                             Task_err&amp;&amp; on_done_handler)</div>
-<div class="line"><a id="l00962" name="l00962"></a><span class="lineno">  962</span>{</div>
-<div class="line"><a id="l00963" name="l00963"></a><span class="lineno">  963</span>  <span class="keyword">using </span><a class="code hl_typedef" href="namespaceipc_1_1util.html#ae6ac47812a90d1287c61e0b7de7bc4f5">util::String_view</a>;</div>
-<div class="line"><a id="l00964" name="l00964"></a><span class="lineno">  964</span>  <span class="keyword">using </span>flow::async::Task_asio_err;</div>
-<div class="line"><a id="l00965" name="l00965"></a><span class="lineno">  965</span>  <span class="keyword">using </span>boost::make_shared;</div>
-<div class="line"><a id="l00966" name="l00966"></a><span class="lineno">  966</span>  <span class="keyword">using </span>std::string;</div>
-<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span> </div>
-<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span>  assert(target_session);</div>
-<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span>  assert(m_state-&gt;m_master_sock_acceptor &amp;&amp; <span class="stringliteral">&quot;By contract do not invoke async_accept() if ctor failed.&quot;</span>);</div>
-<div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span> </div>
-<div class="line"><a id="l00971" name="l00971"></a><span class="lineno">  971</span>  <span class="comment">/* We are in thread U or Wa or one of the Ws.  U is obviously fine/mainstream.  Ws means they invoked us</span></div>
-<div class="line"><a id="l00972" name="l00972"></a><span class="lineno">  972</span><span class="comment">   * directly from our own completion handler again; it is fine, since a Ws is started per async_accept();</span></div>
-<div class="line"><a id="l00973" name="l00973"></a><span class="lineno">  973</span><span class="comment">   * does not interact with other Ws.  Wa means they invoked us directly from our own completion handler</span></div>
-<div class="line"><a id="l00974" name="l00974"></a><span class="lineno">  974</span><span class="comment">   * again, albeit only on error would that be from Wa; anyway Native_socket_stream_acceptor allows it. */</span></div>
+<div class="line"><a id="l00851" name="l00851"></a><span class="lineno">  851</span>  <span class="comment">/* Got here: CNS (PID file) written fine.  Now we listen on the socket stream acceptor derived off that value:</span></div>
+<div class="line"><a id="l00852" name="l00852"></a><span class="lineno">  852</span><span class="comment">   * clients will read that file and thus know to connect to that.</span></div>
+<div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span><span class="comment">   *</span></div>
+<div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span><span class="comment">   * (@todo We could in fact listen before writing the file instead; this would arguably (during this short time</span></div>
+<div class="line"><a id="l00855" name="l00855"></a><span class="lineno">  855</span><span class="comment">   * window here) involve a bit less entropy, in that the client wouldn&#39;t have a window where it sees the new PID</span></div>
+<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span><span class="comment">   * but can&#39;t connect.  Then again, an *old* CNS (PID file) stays around even after its Session_server goes down,</span></div>
+<div class="line"><a id="l00857" name="l00857"></a><span class="lineno">  857</span><span class="comment">   * and it would be normal for a Client_session connect attempt to see the CNS, attempt socket connect, and fail;</span></div>
+<div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span><span class="comment">   * so the new-CNS case isn&#39;t really that different (plus, again, it&#39;s unlikely due to timing).  Still: it would</span></div>
+<div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span><span class="comment">   * be one fewer scenario which is probably good, though low-priority.  Just remember to destroy the acceptor,</span></div>
+<div class="line"><a id="l00860" name="l00860"></a><span class="lineno">  860</span><span class="comment">   * if there&#39;s a problem writing CNS.) */</span></div>
+<div class="line"><a id="l00861" name="l00861"></a><span class="lineno">  861</span> </div>
+<div class="line"><a id="l00862" name="l00862"></a><span class="lineno">  862</span>  <span class="comment">// This might throw; or emit failure to *err_code; or neither (success).</span></div>
+<div class="line"><a id="l00863" name="l00863"></a><span class="lineno">  863</span>  <a class="code hl_variable" href="classipc_1_1session_1_1Session__server__impl.html#ac49be718ad86c3919563da57502d11b3">m_state</a>-&gt;m_master_sock_acceptor</div>
+<div class="line"><a id="l00864" name="l00864"></a><span class="lineno">  864</span>    = make_unique&lt;transport::Native_socket_stream_acceptor&gt;</div>
+<div class="line"><a id="l00865" name="l00865"></a><span class="lineno">  865</span>        (get_logger(),</div>
+<div class="line"><a id="l00866" name="l00866"></a><span class="lineno">  866</span>         empty_session_base-&gt;session_master_socket_stream_acceptor_absolute_name(),</div>
+<div class="line"><a id="l00867" name="l00867"></a><span class="lineno">  867</span>         err_code);</div>
+<div class="line"><a id="l00868" name="l00868"></a><span class="lineno">  868</span> </div>
+<div class="line"><a id="l00869" name="l00869"></a><span class="lineno">  869</span>  <span class="comment">// See class doc header.  Start this very-idle thread for a bit of corner case work.</span></div>
+<div class="line"><a id="l00870" name="l00870"></a><span class="lineno">  870</span>  <span class="keywordflow">if</span> ((!err_code) || (!*err_code)) <span class="comment">// Attn: null err_code = throwing form: if we are here, it succeeded.</span></div>
+<div class="line"><a id="l00871" name="l00871"></a><span class="lineno">  871</span>  {</div>
+<div class="line"><a id="l00872" name="l00872"></a><span class="lineno">  872</span>    <a class="code hl_variable" href="classipc_1_1session_1_1Session__server__impl.html#ac49be718ad86c3919563da57502d11b3">m_state</a>-&gt;m_incomplete_session_graveyard-&gt;start(reset_this_thread_pinning);</div>
+<div class="line"><a id="l00873" name="l00873"></a><span class="lineno">  873</span>    <span class="comment">// Don&#39;t inherit any strange core-affinity!  ^-- Worker must float free.</span></div>
+<div class="line"><a id="l00874" name="l00874"></a><span class="lineno">  874</span>  }</div>
+<div class="line"><a id="l00875" name="l00875"></a><span class="lineno">  875</span>  <span class="comment">// else { Might as well not start that thread. }</span></div>
+<div class="line"><a id="l00876" name="l00876"></a><span class="lineno">  876</span>} <span class="comment">// Session_server_impl::Session_server_impl()</span></div>
+<div class="line"><a id="l00877" name="l00877"></a><span class="lineno">  877</span> </div>
+<div class="line"><a id="l00878" name="l00878"></a><span class="lineno">  878</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
+<div class="line"><a id="l00879" name="l00879"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#ae4388def520aad700a3fcdfc95b6f24e">  879</a></span>CLASS_SESSION_SERVER_IMPL::~Session_server_impl()</div>
+<div class="line"><a id="l00880" name="l00880"></a><span class="lineno">  880</span>{</div>
+<div class="line"><a id="l00881" name="l00881"></a><span class="lineno">  881</span>  <span class="comment">/* All async_accept() activity must be stopped already, by the terminal sub-class dtor (see dtor_stop_accepting()</span></div>
+<div class="line"><a id="l00882" name="l00882"></a><span class="lineno">  882</span><span class="comment">   * doc header); so no internal handler executes, and the rest of the state is idle and can be destroyed in any</span></div>
+<div class="line"><a id="l00883" name="l00883"></a><span class="lineno">  883</span><span class="comment">   * order.  If a sub-class forgot, we do it now (too late if in-flight activity reaches sub-class state), and</span></div>
+<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span><span class="comment">   * complain in debug builds. */</span></div>
+<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span>  assert(m_state-&gt;m_stopping &amp;&amp; <span class="stringliteral">&quot;Terminal Session_server sub-class dtor must call dtor_stop_accepting() first.&quot;</span>);</div>
+<div class="line"><a id="l00886" name="l00886"></a><span class="lineno">  886</span>  dtor_stop_accepting();</div>
+<div class="line"><a id="l00887" name="l00887"></a><span class="lineno">  887</span> </div>
+<div class="line"><a id="l00888" name="l00888"></a><span class="lineno">  888</span>  <span class="comment">/* Additionally via sub_class_set_deinit_func() we allow for certain final de-init code to be executed, once</span></div>
+<div class="line"><a id="l00889" name="l00889"></a><span class="lineno">  889</span><span class="comment">   * all state has been destroyed.  Hence force this to occur now: */</span></div>
+<div class="line"><a id="l00890" name="l00890"></a><span class="lineno">  890</span>  m_state.reset();</div>
+<div class="line"><a id="l00891" name="l00891"></a><span class="lineno">  891</span> </div>
+<div class="line"><a id="l00892" name="l00892"></a><span class="lineno">  892</span>  <span class="comment">// Last thing!  See sub_class_set_deinit_func() doc header which will eventually lead you to a rationale comment.</span></div>
+<div class="line"><a id="l00893" name="l00893"></a><span class="lineno">  893</span>  <span class="keywordflow">if</span> (!m_deinit_func_or_empty.empty())</div>
+<div class="line"><a id="l00894" name="l00894"></a><span class="lineno">  894</span>  {</div>
+<div class="line"><a id="l00895" name="l00895"></a><span class="lineno">  895</span>    FLOW_LOG_INFO(<span class="stringliteral">&quot;Session acceptor [&quot;</span> &lt;&lt; *<span class="keyword">this</span> &lt;&lt; <span class="stringliteral">&quot;]: Continuing shutdown.  A sub-class desires final de-init &quot;</span></div>
+<div class="line"><a id="l00896" name="l00896"></a><span class="lineno">  896</span>                  <span class="stringliteral">&quot;work, once everything else is stopped (might be persistent resource cleanup); invoking &quot;</span></div>
+<div class="line"><a id="l00897" name="l00897"></a><span class="lineno">  897</span>                  <span class="stringliteral">&quot;synchronously.&quot;</span>);</div>
+<div class="line"><a id="l00898" name="l00898"></a><span class="lineno">  898</span>    m_deinit_func_or_empty();</div>
+<div class="line"><a id="l00899" name="l00899"></a><span class="lineno">  899</span>    FLOW_LOG_TRACE(<span class="stringliteral">&quot;De-init work finished.&quot;</span>);</div>
+<div class="line"><a id="l00900" name="l00900"></a><span class="lineno">  900</span>  }</div>
+<div class="line"><a id="l00901" name="l00901"></a><span class="lineno">  901</span>} <span class="comment">// Session_server_impl::~Session_server_impl()</span></div>
+<div class="line"><a id="l00902" name="l00902"></a><span class="lineno">  902</span> </div>
+<div class="line"><a id="l00903" name="l00903"></a><span class="lineno">  903</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
+<div class="line"><a id="l00904" name="l00904"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#a6ffd7553dc44f6dd3e4381369853bc6b">  904</a></span><span class="keywordtype">void</span> CLASS_SESSION_SERVER_IMPL::dtor_stop_accepting()</div>
+<div class="line"><a id="l00905" name="l00905"></a><span class="lineno">  905</span>{</div>
+<div class="line"><a id="l00906" name="l00906"></a><span class="lineno">  906</span>  <span class="comment">// We are in thread U (from a sub-class dtor, or from our own dtor).</span></div>
+<div class="line"><a id="l00907" name="l00907"></a><span class="lineno">  907</span> </div>
+<div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span>  <span class="keywordflow">if</span> (m_state-&gt;m_stopping) <span class="comment">// (We are its only writer; so no need to lock m_mutex to read it.)</span></div>
+<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span>  {</div>
+<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span>    <span class="keywordflow">return</span>; <span class="comment">// Already done.</span></div>
+<div class="line"><a id="l00911" name="l00911"></a><span class="lineno">  911</span>  }</div>
+<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span>  <span class="comment">// else</span></div>
+<div class="line"><a id="l00913" name="l00913"></a><span class="lineno">  913</span> </div>
+<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span>  FLOW_LOG_INFO(<span class="stringliteral">&quot;Session acceptor [&quot;</span> &lt;&lt; *<span class="keyword">this</span> &lt;&lt; <span class="stringliteral">&quot;]: Shutting down.  The Native_socket_stream_acceptor will now &quot;</span></div>
+<div class="line"><a id="l00915" name="l00915"></a><span class="lineno">  915</span>                <span class="stringliteral">&quot;shut down, and all outstanding Native_socket_stream_acceptor handlers and Server_session &quot;</span></div>
+<div class="line"><a id="l00916" name="l00916"></a><span class="lineno">  916</span>                <span class="stringliteral">&quot;handlers shall fire with operation-aborted error codes.&quot;</span>);</div>
+<div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span> </div>
+<div class="line"><a id="l00918" name="l00918"></a><span class="lineno">  918</span>  <span class="comment">/* (1) Destroy the acceptor: joins thread Wa.  Any pending acceptor async-accept fires our handler with its</span></div>
+<div class="line"><a id="l00919" name="l00919"></a><span class="lineno">  919</span><span class="comment">   * operation-aborted code; we translate it into the expected operation-aborted code.  A handler already executing</span></div>
+<div class="line"><a id="l00920" name="l00920"></a><span class="lineno">  920</span><span class="comment">   * (successful socket-accept) completes first, possibly adding one more incomplete session; does not matter.</span></div>
+<div class="line"><a id="l00921" name="l00921"></a><span class="lineno">  921</span><span class="comment">   * (Null if ctor failed early; then nothing to do; and no async_accept() can have been called anyway.) */</span></div>
+<div class="line"><a id="l00922" name="l00922"></a><span class="lineno">  922</span>  m_state-&gt;m_master_sock_acceptor.reset();</div>
+<div class="line"><a id="l00923" name="l00923"></a><span class="lineno">  923</span> </div>
+<div class="line"><a id="l00924" name="l00924"></a><span class="lineno">  924</span>  <span class="comment">/* (2) Fence off the log-in handlers (threads Ws) from m_incomplete_sessions.  Each handler checks m_stopping under</span></div>
+<div class="line"><a id="l00925" name="l00925"></a><span class="lineno">  925</span><span class="comment">   * m_mutex before touching the container.  So: any handler that did touch it did so before this point; any later</span></div>
+<div class="line"><a id="l00926" name="l00926"></a><span class="lineno">  926</span><span class="comment">   * one sees m_stopping and leaves it alone.  From here on we (thread U) are its only accessor; so no locking is</span></div>
+<div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span><span class="comment">   * needed below.  (Thread Wa, the only other accessor, is gone per (1).)</span></div>
+<div class="line"><a id="l00928" name="l00928"></a><span class="lineno">  928</span><span class="comment">   *</span></div>
+<div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span><span class="comment">   * Also wait out any handler that got in before the fence: it erased its session from m_incomplete_sessions --</span></div>
+<div class="line"><a id="l00930" name="l00930"></a><span class="lineno">  930</span><span class="comment">   * so (3) will not join its thread Ws -- but it may still be posting to the graveyard, logging via *this, and</span></div>
+<div class="line"><a id="l00931" name="l00931"></a><span class="lineno">  931</span><span class="comment">   * invoking the user&#39;s handler.  It cannot be allowed to do so after (4), let alone after we return.  (No new</span></div>
+<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span><span class="comment">   * such handler can appear: m_stopping is now set.) */</span></div>
+<div class="line"><a id="l00933" name="l00933"></a><span class="lineno">  933</span>  {</div>
+<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span>    <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a5e864e857a767101ed964f532b06acd4">Lock_guard</a> incomplete_sessions_lock{m_state-&gt;m_mutex};</div>
+<div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span>    m_state-&gt;m_stopping = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00936" name="l00936"></a><span class="lineno">  936</span>    <span class="keywordflow">while</span> (m_state-&gt;m_n_handlers_active != 0)</div>
+<div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span>    {</div>
+<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span>      m_state-&gt;m_handlers_done.wait(incomplete_sessions_lock);</div>
+<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span>    }</div>
+<div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span>  }</div>
+<div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span> </div>
+<div class="line"><a id="l00942" name="l00942"></a><span class="lineno">  942</span>  <span class="comment">/* (3) Empty each incomplete session in place: the move-assignment destroys its impl, whose dtor joins its</span></div>
+<div class="line"><a id="l00943" name="l00943"></a><span class="lineno">  943</span><span class="comment">   * thread Ws, first firing any pending async_accept_log_in() handler (ours) with operation-aborted.  That handler</span></div>
+<div class="line"><a id="l00944" name="l00944"></a><span class="lineno">  944</span><span class="comment">   * sees m_stopping and simply reports operation-aborted to the user (see it in async_accept()).  Note that the</span></div>
+<div class="line"><a id="l00945" name="l00945"></a><span class="lineno">  945</span><span class="comment">   * container keeps holding each session&#39;s `shared_ptr` throughout; hence the handler&#39;s own ref (from</span></div>
+<div class="line"><a id="l00946" name="l00946"></a><span class="lineno">  946</span><span class="comment">   * `weak_ptr::lock()`) is never the last one -- so it never destroys its session from its own thread; and it</span></div>
+<div class="line"><a id="l00947" name="l00947"></a><span class="lineno">  947</span><span class="comment">   * needs no graveyard. */</span></div>
+<div class="line"><a id="l00948" name="l00948"></a><span class="lineno">  948</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; incomplete_session : m_state-&gt;m_incomplete_sessions)</div>
+<div class="line"><a id="l00949" name="l00949"></a><span class="lineno">  949</span>  {</div>
+<div class="line"><a id="l00950" name="l00950"></a><span class="lineno">  950</span>    *incomplete_session = <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a0009247dd98ec58b22040d1c65bb5a54">Server_session_obj</a>{};</div>
+<div class="line"><a id="l00951" name="l00951"></a><span class="lineno">  951</span>  }</div>
+<div class="line"><a id="l00952" name="l00952"></a><span class="lineno">  952</span>  <span class="comment">// All have been replaced with inert NULL-state husks: no threads Ws left.</span></div>
+<div class="line"><a id="l00953" name="l00953"></a><span class="lineno">  953</span> </div>
+<div class="line"><a id="l00954" name="l00954"></a><span class="lineno">  954</span>  <span class="comment">/* (4) Destroy the graveyard: joins its thread; anything still queued on it (sessions whose log-in failed, handed</span></div>
+<div class="line"><a id="l00955" name="l00955"></a><span class="lineno">  955</span><span class="comment">   * off by the handler before the end of (2)) is destroyed here, in thread U.  No thread Ws exists anymore to post</span></div>
+<div class="line"><a id="l00956" name="l00956"></a><span class="lineno">  956</span><span class="comment">   * onto it.  (Null if ctor failed early.) */</span></div>
+<div class="line"><a id="l00957" name="l00957"></a><span class="lineno">  957</span>  m_state-&gt;m_incomplete_session_graveyard.reset();</div>
+<div class="line"><a id="l00958" name="l00958"></a><span class="lineno">  958</span>} <span class="comment">// Session_server_impl::dtor_stop_accepting()</span></div>
+<div class="line"><a id="l00959" name="l00959"></a><span class="lineno">  959</span> </div>
+<div class="line"><a id="l00960" name="l00960"></a><span class="lineno">  960</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
+<div class="line"><a id="l00961" name="l00961"></a><span class="lineno">  961</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Task_err,</div>
+<div class="line"><a id="l00962" name="l00962"></a><span class="lineno">  962</span>         <span class="keyword">typename</span> N_init_channels_by_srv_req_func, <span class="keyword">typename</span> Mdt_load_func&gt;</div>
+<div class="line"><a id="l00963" name="l00963"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#a60ec88b23d73c354959a1e11636dc717">  963</a></span><span class="keywordtype">void</span> CLASS_SESSION_SERVER_IMPL::async_accept(<a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a0009247dd98ec58b22040d1c65bb5a54">Server_session_obj</a>* target_session,</div>
+<div class="line"><a id="l00964" name="l00964"></a><span class="lineno">  964</span>                                             <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a9ad5c6cbb1c9378d42ec5cd909389dc2">Channels</a>* init_channels_by_srv_req,</div>
+<div class="line"><a id="l00965" name="l00965"></a><span class="lineno">  965</span>                                             <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a86de1d5b7cae35d89827c3235e2b8d89">Mdt_reader_ptr</a>* mdt_from_cli_or_null,</div>
+<div class="line"><a id="l00966" name="l00966"></a><span class="lineno">  966</span>                                             <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a9ad5c6cbb1c9378d42ec5cd909389dc2">Channels</a>* init_channels_by_cli_req,</div>
+<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span>                                             N_init_channels_by_srv_req_func&amp;&amp; n_init_channels_by_srv_req_func,</div>
+<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span>                                             Mdt_load_func&amp;&amp; mdt_load_func,</div>
+<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span>                                             Task_err&amp;&amp; on_done_handler)</div>
+<div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span>{</div>
+<div class="line"><a id="l00971" name="l00971"></a><span class="lineno">  971</span>  <span class="keyword">using </span><a class="code hl_typedef" href="namespaceipc_1_1util.html#ae6ac47812a90d1287c61e0b7de7bc4f5">util::String_view</a>;</div>
+<div class="line"><a id="l00972" name="l00972"></a><span class="lineno">  972</span>  <span class="keyword">using </span>flow::async::Task_asio_err;</div>
+<div class="line"><a id="l00973" name="l00973"></a><span class="lineno">  973</span>  <span class="keyword">using </span>boost::make_shared;</div>
+<div class="line"><a id="l00974" name="l00974"></a><span class="lineno">  974</span>  <span class="keyword">using </span>std::string;</div>
 <div class="line"><a id="l00975" name="l00975"></a><span class="lineno">  975</span> </div>
-<div class="line"><a id="l00976" name="l00976"></a><span class="lineno">  976</span>  <span class="comment">/* As promised: *target_session becomes as-if default-cted right now, synchronously in the calling thread; whatever</span></div>
-<div class="line"><a id="l00977" name="l00977"></a><span class="lineno">  977</span><span class="comment">   * it held (if anything) is destroyed here, just as if the user had done so before calling us.</span></div>
-<div class="line"><a id="l00978" name="l00978"></a><span class="lineno">  978</span><span class="comment">   *</span></div>
-<div class="line"><a id="l00979" name="l00979"></a><span class="lineno">  979</span><span class="comment">   * Rationale for that contract: A successful log-in later move-assigns into *target_session from thread Ws; if it</span></div>
-<div class="line"><a id="l00980" name="l00980"></a><span class="lineno">  980</span><span class="comment">   * still held a PEER-state Session then, that _session_impl&#39;s dtor would run in Ws -- where it could even block</span></div>
-<div class="line"><a id="l00981" name="l00981"></a><span class="lineno">  981</span><span class="comment">   * arbitrarily (at least: SHM-jemalloc _session_impl&#39;s dtor awaiting the opposing peer&#39;s &lt;=&gt; why Graceful_finisher</span></div>
-<div class="line"><a id="l00982" name="l00982"></a><span class="lineno">  982</span><span class="comment">   * exists originally), stalling that thread and our own dtor (which awaits that handler&#39;s completion).  Whether</span></div>
-<div class="line"><a id="l00983" name="l00983"></a><span class="lineno">  983</span><span class="comment">   * that&#39;s &quot;formally&quot; allowed isn&#39;t super-salient; we really just don&#39;t want to have to worry/reason about</span></div>
-<div class="line"><a id="l00984" name="l00984"></a><span class="lineno">  984</span><span class="comment">   * PEER-state _session_impl dtors potentially running at weird times.  There&#39;s no great need for users to target</span></div>
-<div class="line"><a id="l00985" name="l00985"></a><span class="lineno">  985</span><span class="comment">   * perfectly good `Session`s via async_accept() anyway; this makes life easier to understand for them and for us. */</span></div>
-<div class="line"><a id="l00986" name="l00986"></a><span class="lineno">  986</span>  *target_session = <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a0009247dd98ec58b22040d1c65bb5a54">Server_session_obj</a>{};</div>
-<div class="line"><a id="l00987" name="l00987"></a><span class="lineno">  987</span> </div>
-<div class="line"><a id="l00988" name="l00988"></a><span class="lineno">  988</span>  Task_asio_err on_done_func{std::move(on_done_handler)};</div>
-<div class="line"><a id="l00989" name="l00989"></a><span class="lineno">  989</span>  <span class="comment">// Snapshot it now (see mq_msg_size_limit() mutator thread safety); the new session shall use this value for good.</span></div>
-<div class="line"><a id="l00990" name="l00990"></a><span class="lineno">  990</span>  <span class="keyword">const</span> <span class="keyword">auto</span> mq_msg_size_limit_snapshot = m_mq_msg_size_limit;</div>
-<div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span>  <span class="keyword">auto</span> sock_stm = make_shared&lt;transport::sync_io::Native_socket_stream&gt;(); <span class="comment">// Empty target socket stream.</span></div>
-<div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span>  <span class="keyword">const</span> <span class="keyword">auto</span> sock_stm_raw = sock_stm.get();</div>
-<div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span> </div>
-<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span>  <span class="comment">/* The out-args other than *target_session: the session fills those in on its log-in success, before invoking our</span></div>
-<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span><span class="comment">   * log-in handler -- which may nevertheless report operation-aborted (see its shutting-down path); while we</span></div>
-<div class="line"><a id="l00996" name="l00996"></a><span class="lineno">  996</span><span class="comment">   * promised to touch them only when reporting success.  So the session gets our own holders instead; the log-in</span></div>
-<div class="line"><a id="l00997" name="l00997"></a><span class="lineno">  997</span><span class="comment">   * handler moves their contents into the user&#39;s out-args if and only if it reports success.  (A null user out-arg</span></div>
-<div class="line"><a id="l00998" name="l00998"></a><span class="lineno">  998</span><span class="comment">   * becomes a null holder pointer, as its nullness has meaning to the session.) */</span></div>
-<div class="line"><a id="l00999" name="l00999"></a><span class="lineno">  999</span>  <span class="keyword">struct </span>Log_in_out_args</div>
-<div class="line"><a id="l01000" name="l01000"></a><span class="lineno"> 1000</span>  {</div>
-<div class="line"><a id="l01001" name="l01001"></a><span class="lineno"> 1001</span>    <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a9ad5c6cbb1c9378d42ec5cd909389dc2">Channels</a> m_init_channels_by_srv_req;</div>
-<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span>    <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a86de1d5b7cae35d89827c3235e2b8d89">Mdt_reader_ptr</a> m_mdt_from_cli;</div>
-<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span>    <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a9ad5c6cbb1c9378d42ec5cd909389dc2">Channels</a> m_init_channels_by_cli_req;</div>
-<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span>  };</div>
-<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span>  <span class="keyword">const</span> <span class="keyword">auto</span> log_in_out_args = make_shared&lt;Log_in_out_args&gt;();</div>
-<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span> </div>
-<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>  FLOW_LOG_INFO(<span class="stringliteral">&quot;Session acceptor [&quot;</span> &lt;&lt; *<span class="keyword">this</span> &lt;&lt; <span class="stringliteral">&quot;]: Async-accept request: Immediately issuing socket stream &quot;</span></div>
-<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span>                <span class="stringliteral">&quot;acceptor async-accept as step 1.  If that async-succeeds, we will complete the login asynchronously; &quot;</span></div>
-<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>                <span class="stringliteral">&quot;if that succeeds we will finally emit the ready-to-go session to user via handler.&quot;</span>);</div>
-<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>  m_state-&gt;m_master_sock_acceptor-&gt;async_accept</div>
-<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span>    (sock_stm_raw,</div>
-<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>     [<span class="keyword">this</span>, target_session, mq_msg_size_limit_snapshot, init_channels_by_srv_req, mdt_from_cli_or_null,</div>
-<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>      init_channels_by_cli_req, log_in_out_args,</div>
-<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span>      n_init_channels_by_srv_req_func = std::move(n_init_channels_by_srv_req_func),</div>
-<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span>      mdt_load_func = std::move(mdt_load_func),</div>
-<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>      sock_stm = std::move(sock_stm),</div>
-<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>      on_done_func = std::move(on_done_func)]</div>
-<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>       (<span class="keyword">const</span> <a class="code hl_typedef" href="namespaceipc.html#aa3192e586cc45d3e7c22463bf2760f89">Error_code</a>&amp; err_code) <span class="keyword">mutable</span></div>
-<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>  {</div>
-<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span>    <span class="comment">// We are in thread Wa (unspecified; really N_s_s_acceptor worker thread).</span></div>
-<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span> </div>
-<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>    <span class="keywordflow">if</span> (err_code)</div>
-<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span>    {</div>
-<div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span>      <span class="comment">/* Couple cases to consider.  1, could&#39;ve failed with a true (probably system) error.</span></div>
-<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span><span class="comment">       * 2, it could&#39;ve failed with operation-aborted which can only occur if m_master_sock_acceptor is destroyed</span></div>
-<div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span><span class="comment">       * during the async_accept(), which in turn can only happen if *this is destroyed during it.</span></div>
-<div class="line"><a id="l01027" name="l01027"></a><span class="lineno"> 1027</span><span class="comment">       *</span></div>
-<div class="line"><a id="l01028" name="l01028"></a><span class="lineno"> 1028</span><span class="comment">       * 1 is straightforward; just report the error through user handler, and that&#39;s that.  As for 2:</span></div>
-<div class="line"><a id="l01029" name="l01029"></a><span class="lineno"> 1029</span><span class="comment">       *</span></div>
-<div class="line"><a id="l01030" name="l01030"></a><span class="lineno"> 1030</span><span class="comment">       * Since we&#39;ve decided to (as explained in Implementation section of our class doc header) fully piggy-back</span></div>
-<div class="line"><a id="l01031" name="l01031"></a><span class="lineno"> 1031</span><span class="comment">       * all work, including handlers, on our helper objects&#39; (m_master_sock_acceptor, or in step 2 the</span></div>
-<div class="line"><a id="l01032" name="l01032"></a><span class="lineno"> 1032</span><span class="comment">       * Server_session itself) worker threads, we can just report operation-aborted through user handler as well.</span></div>
-<div class="line"><a id="l01033" name="l01033"></a><span class="lineno"> 1033</span><span class="comment">       * Our dtor doesn&#39;t then need to worry about (having tracked un-fired user handlers) firing un-fired handlers:</span></div>
-<div class="line"><a id="l01034" name="l01034"></a><span class="lineno"> 1034</span><span class="comment">       * we will just do so by piggy-backing on m_master_sock_acceptor doing so.  Code is much simpler then.</span></div>
+<div class="line"><a id="l00976" name="l00976"></a><span class="lineno">  976</span>  assert(target_session);</div>
+<div class="line"><a id="l00977" name="l00977"></a><span class="lineno">  977</span>  assert(m_state-&gt;m_master_sock_acceptor &amp;&amp; <span class="stringliteral">&quot;By contract do not invoke async_accept() if ctor failed.&quot;</span>);</div>
+<div class="line"><a id="l00978" name="l00978"></a><span class="lineno">  978</span> </div>
+<div class="line"><a id="l00979" name="l00979"></a><span class="lineno">  979</span>  <span class="comment">/* We are in thread U or Wa or one of the Ws.  U is obviously fine/mainstream.  Ws means they invoked us</span></div>
+<div class="line"><a id="l00980" name="l00980"></a><span class="lineno">  980</span><span class="comment">   * directly from our own completion handler again; it is fine, since a Ws is started per async_accept();</span></div>
+<div class="line"><a id="l00981" name="l00981"></a><span class="lineno">  981</span><span class="comment">   * does not interact with other Ws.  Wa means they invoked us directly from our own completion handler</span></div>
+<div class="line"><a id="l00982" name="l00982"></a><span class="lineno">  982</span><span class="comment">   * again, albeit only on error would that be from Wa; anyway Native_socket_stream_acceptor allows it. */</span></div>
+<div class="line"><a id="l00983" name="l00983"></a><span class="lineno">  983</span> </div>
+<div class="line"><a id="l00984" name="l00984"></a><span class="lineno">  984</span>  <span class="comment">/* As promised: *target_session becomes as-if default-cted right now, synchronously in the calling thread; whatever</span></div>
+<div class="line"><a id="l00985" name="l00985"></a><span class="lineno">  985</span><span class="comment">   * it held (if anything) is destroyed here, just as if the user had done so before calling us.</span></div>
+<div class="line"><a id="l00986" name="l00986"></a><span class="lineno">  986</span><span class="comment">   *</span></div>
+<div class="line"><a id="l00987" name="l00987"></a><span class="lineno">  987</span><span class="comment">   * Rationale for that contract: A successful log-in later move-assigns into *target_session from thread Ws; if it</span></div>
+<div class="line"><a id="l00988" name="l00988"></a><span class="lineno">  988</span><span class="comment">   * still held a PEER-state Session then, that _session_impl&#39;s dtor would run in Ws -- where it could even block</span></div>
+<div class="line"><a id="l00989" name="l00989"></a><span class="lineno">  989</span><span class="comment">   * arbitrarily (at least: SHM-jemalloc _session_impl&#39;s dtor awaiting the opposing peer&#39;s &lt;=&gt; why Graceful_finisher</span></div>
+<div class="line"><a id="l00990" name="l00990"></a><span class="lineno">  990</span><span class="comment">   * exists originally), stalling that thread and our own dtor (which awaits that handler&#39;s completion).  Whether</span></div>
+<div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span><span class="comment">   * that&#39;s &quot;formally&quot; allowed isn&#39;t super-salient; we really just don&#39;t want to have to worry/reason about</span></div>
+<div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span><span class="comment">   * PEER-state _session_impl dtors potentially running at weird times.  There&#39;s no great need for users to target</span></div>
+<div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span><span class="comment">   * perfectly good `Session`s via async_accept() anyway; this makes life easier to understand for them and for us. */</span></div>
+<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span>  *target_session = <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a0009247dd98ec58b22040d1c65bb5a54">Server_session_obj</a>{};</div>
+<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span> </div>
+<div class="line"><a id="l00996" name="l00996"></a><span class="lineno">  996</span>  Task_asio_err on_done_func{std::move(on_done_handler)};</div>
+<div class="line"><a id="l00997" name="l00997"></a><span class="lineno">  997</span>  <span class="comment">// Snapshot it now (see mq_msg_size_limit() mutator thread safety); the new session shall use this value for good.</span></div>
+<div class="line"><a id="l00998" name="l00998"></a><span class="lineno">  998</span>  <span class="keyword">const</span> <span class="keyword">auto</span> mq_msg_size_limit_snapshot = m_mq_msg_size_limit;</div>
+<div class="line"><a id="l00999" name="l00999"></a><span class="lineno">  999</span>  <span class="keyword">auto</span> sock_stm = make_shared&lt;transport::sync_io::Native_socket_stream&gt;(); <span class="comment">// Empty target socket stream.</span></div>
+<div class="line"><a id="l01000" name="l01000"></a><span class="lineno"> 1000</span>  <span class="keyword">const</span> <span class="keyword">auto</span> sock_stm_raw = sock_stm.get();</div>
+<div class="line"><a id="l01001" name="l01001"></a><span class="lineno"> 1001</span> </div>
+<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span>  <span class="comment">/* The out-args other than *target_session: the session fills those in on its log-in success, before invoking our</span></div>
+<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span><span class="comment">   * log-in handler -- which may nevertheless report operation-aborted (see its shutting-down path); while we</span></div>
+<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span><span class="comment">   * promised to touch them only when reporting success.  So the session gets our own holders instead; the log-in</span></div>
+<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span><span class="comment">   * handler moves their contents into the user&#39;s out-args if and only if it reports success.  (A null user out-arg</span></div>
+<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span><span class="comment">   * becomes a null holder pointer, as its nullness has meaning to the session.) */</span></div>
+<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>  <span class="keyword">struct </span>Log_in_out_args</div>
+<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span>  {</div>
+<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>    <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a9ad5c6cbb1c9378d42ec5cd909389dc2">Channels</a> m_init_channels_by_srv_req;</div>
+<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>    <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a86de1d5b7cae35d89827c3235e2b8d89">Mdt_reader_ptr</a> m_mdt_from_cli;</div>
+<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span>    <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a9ad5c6cbb1c9378d42ec5cd909389dc2">Channels</a> m_init_channels_by_cli_req;</div>
+<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>  };</div>
+<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>  <span class="keyword">const</span> <span class="keyword">auto</span> log_in_out_args = make_shared&lt;Log_in_out_args&gt;();</div>
+<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span> </div>
+<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span>  FLOW_LOG_INFO(<span class="stringliteral">&quot;Session acceptor [&quot;</span> &lt;&lt; *<span class="keyword">this</span> &lt;&lt; <span class="stringliteral">&quot;]: Async-accept request: Immediately issuing socket stream &quot;</span></div>
+<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>                <span class="stringliteral">&quot;acceptor async-accept as step 1.  If that async-succeeds, we will complete the login asynchronously; &quot;</span></div>
+<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>                <span class="stringliteral">&quot;if that succeeds we will finally emit the ready-to-go session to user via handler.&quot;</span>);</div>
+<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>  m_state-&gt;m_master_sock_acceptor-&gt;async_accept</div>
+<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>    (sock_stm_raw,</div>
+<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span>     [<span class="keyword">this</span>, target_session, mq_msg_size_limit_snapshot, init_channels_by_srv_req, mdt_from_cli_or_null,</div>
+<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span>      init_channels_by_cli_req, log_in_out_args,</div>
+<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>      n_init_channels_by_srv_req_func = std::move(n_init_channels_by_srv_req_func),</div>
+<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span>      mdt_load_func = std::move(mdt_load_func),</div>
+<div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span>      sock_stm = std::move(sock_stm),</div>
+<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span>      on_done_func = std::move(on_done_func)]</div>
+<div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span>       (<span class="keyword">const</span> <a class="code hl_typedef" href="namespaceipc.html#aa3192e586cc45d3e7c22463bf2760f89">Error_code</a>&amp; err_code) <span class="keyword">mutable</span></div>
+<div class="line"><a id="l01027" name="l01027"></a><span class="lineno"> 1027</span>  {</div>
+<div class="line"><a id="l01028" name="l01028"></a><span class="lineno"> 1028</span>    <span class="comment">// We are in thread Wa (unspecified; really N_s_s_acceptor worker thread).</span></div>
+<div class="line"><a id="l01029" name="l01029"></a><span class="lineno"> 1029</span> </div>
+<div class="line"><a id="l01030" name="l01030"></a><span class="lineno"> 1030</span>    <span class="keywordflow">if</span> (err_code)</div>
+<div class="line"><a id="l01031" name="l01031"></a><span class="lineno"> 1031</span>    {</div>
+<div class="line"><a id="l01032" name="l01032"></a><span class="lineno"> 1032</span>      <span class="comment">/* Couple cases to consider.  1, could&#39;ve failed with a true (probably system) error.</span></div>
+<div class="line"><a id="l01033" name="l01033"></a><span class="lineno"> 1033</span><span class="comment">       * 2, it could&#39;ve failed with operation-aborted which can only occur if m_master_sock_acceptor is destroyed</span></div>
+<div class="line"><a id="l01034" name="l01034"></a><span class="lineno"> 1034</span><span class="comment">       * during the async_accept(), which in turn can only happen if *this is destroyed during it.</span></div>
 <div class="line"><a id="l01035" name="l01035"></a><span class="lineno"> 1035</span><span class="comment">       *</span></div>
-<div class="line"><a id="l01036" name="l01036"></a><span class="lineno"> 1036</span><span class="comment">       * Subtlety: avoid even logging.  Logging is safe for 1, but it&#39;s not that high in value.  I believe</span></div>
-<div class="line"><a id="l01037" name="l01037"></a><span class="lineno"> 1037</span><span class="comment">       * logging is safe in 2, because m_master_sock_acceptor dtor will only return once it has fired the</span></div>
-<div class="line"><a id="l01038" name="l01038"></a><span class="lineno"> 1038</span><span class="comment">       * handler (with operation-aborted), which happens before Log_context super-class is destroyed... but</span></div>
-<div class="line"><a id="l01039" name="l01039"></a><span class="lineno"> 1039</span><span class="comment">       * generally we avoid extra code on operation-aborted everywhere in Flow-IPC and `flow` (that I (ygoldfel)</span></div>
-<div class="line"><a id="l01040" name="l01040"></a><span class="lineno"> 1040</span><span class="comment">       * control anyway), so let&#39;s just keep to that.  @todo Maybe re-add TRACE logging when not operation-aborted.</span></div>
-<div class="line"><a id="l01041" name="l01041"></a><span class="lineno"> 1041</span><span class="comment">       *</span></div>
-<div class="line"><a id="l01042" name="l01042"></a><span class="lineno"> 1042</span><span class="comment">       * If you change this, please consider synchronizing with the async_accept_log_in() handler below.</span></div>
+<div class="line"><a id="l01036" name="l01036"></a><span class="lineno"> 1036</span><span class="comment">       * 1 is straightforward; just report the error through user handler, and that&#39;s that.  As for 2:</span></div>
+<div class="line"><a id="l01037" name="l01037"></a><span class="lineno"> 1037</span><span class="comment">       *</span></div>
+<div class="line"><a id="l01038" name="l01038"></a><span class="lineno"> 1038</span><span class="comment">       * Since we&#39;ve decided to (as explained in Implementation section of our class doc header) fully piggy-back</span></div>
+<div class="line"><a id="l01039" name="l01039"></a><span class="lineno"> 1039</span><span class="comment">       * all work, including handlers, on our helper objects&#39; (m_master_sock_acceptor, or in step 2 the</span></div>
+<div class="line"><a id="l01040" name="l01040"></a><span class="lineno"> 1040</span><span class="comment">       * Server_session itself) worker threads, we can just report operation-aborted through user handler as well.</span></div>
+<div class="line"><a id="l01041" name="l01041"></a><span class="lineno"> 1041</span><span class="comment">       * Our dtor doesn&#39;t then need to worry about (having tracked un-fired user handlers) firing un-fired handlers:</span></div>
+<div class="line"><a id="l01042" name="l01042"></a><span class="lineno"> 1042</span><span class="comment">       * we will just do so by piggy-backing on m_master_sock_acceptor doing so.  Code is much simpler then.</span></div>
 <div class="line"><a id="l01043" name="l01043"></a><span class="lineno"> 1043</span><span class="comment">       *</span></div>
-<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span><span class="comment">       * Subtlety: transport:: and session:: have separate operation-aborted codes, and we promised the latter so: */</span></div>
-<div class="line"><a id="l01045" name="l01045"></a><span class="lineno"> 1045</span>      on_done_func((err_code == <a class="code hl_enumvalue" href="namespaceipc_1_1transport_1_1error.html#adfef15ef4e76cc55d652fbd9c2797297afe29343445a7bf167cc186a44bd2c6ed">transport::error::Code::S_OBJECT_SHUTDOWN_ABORTED_COMPLETION_HANDLER</a>)</div>
-<div class="line"><a id="l01046" name="l01046"></a><span class="lineno"> 1046</span>                     ? <a class="code hl_enumvalue" href="namespaceipc_1_1session_1_1error.html#a0708d4bec9ae853f4d7e3d7822fc8f2fafe29343445a7bf167cc186a44bd2c6ed">error::Code::S_OBJECT_SHUTDOWN_ABORTED_COMPLETION_HANDLER</a> : err_code);</div>
-<div class="line"><a id="l01047" name="l01047"></a><span class="lineno"> 1047</span>      <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l01048" name="l01048"></a><span class="lineno"> 1048</span>    } <span class="comment">// if (err_code)</span></div>
-<div class="line"><a id="l01049" name="l01049"></a><span class="lineno"> 1049</span>    <span class="comment">// else: No problem at this async-stage.</span></div>
-<div class="line"><a id="l01050" name="l01050"></a><span class="lineno"> 1050</span> </div>
-<div class="line"><a id="l01051" name="l01051"></a><span class="lineno"> 1051</span>    FLOW_LOG_INFO(<span class="stringliteral">&quot;Session acceptor [&quot;</span> &lt;&lt; *<span class="keyword">this</span> &lt;&lt; <span class="stringliteral">&quot;]: Async-accept request: Socket stream &quot;</span></div>
-<div class="line"><a id="l01052" name="l01052"></a><span class="lineno"> 1052</span>                  <span class="stringliteral">&quot;acceptor async-accept succeeded resulting in socket stream [&quot;</span> &lt;&lt; *sock_stm &lt;&lt; <span class="stringliteral">&quot;]; that was step &quot;</span></div>
-<div class="line"><a id="l01053" name="l01053"></a><span class="lineno"> 1053</span>                  <span class="stringliteral">&quot;1.  Now we create the server session and have it undergo async-login; if that succeeds we will &quot;</span></div>
-<div class="line"><a id="l01054" name="l01054"></a><span class="lineno"> 1054</span>                  <span class="stringliteral">&quot;finally emit the ready-to-go session to user via handler.&quot;</span>);</div>
-<div class="line"><a id="l01055" name="l01055"></a><span class="lineno"> 1055</span> </div>
-<div class="line"><a id="l01056" name="l01056"></a><span class="lineno"> 1056</span>    <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a1c15765a6ee7096e1d13b8c25e92c2e2">Incomplete_session</a> incomplete_session <span class="comment">// Use privileged-API wrapper to construct Server_session_obj via priv ctor.</span></div>
-<div class="line"><a id="l01057" name="l01057"></a><span class="lineno"> 1057</span>      = make_shared&lt;Server_session_obj&gt;(<a class="code hl_struct" href="structipc_1_1session_1_1Server__session__dtl.html">Server_session_dtl&lt;Server_session_obj&gt;::ct_base</a></div>
-<div class="line"><a id="l01058" name="l01058"></a><span class="lineno"> 1058</span>                                          (get_logger(),</div>
-<div class="line"><a id="l01059" name="l01059"></a><span class="lineno"> 1059</span>                                           m_srv_app_ref, <span class="comment">// Not copied!</span></div>
-<div class="line"><a id="l01060" name="l01060"></a><span class="lineno"> 1060</span>                                           <span class="comment">// Gobble up the stream obj into the channel in session:</span></div>
-<div class="line"><a id="l01061" name="l01061"></a><span class="lineno"> 1061</span>                                           std::move(*sock_stm)));</div>
-<div class="line"><a id="l01062" name="l01062"></a><span class="lineno"> 1062</span>    <span class="comment">/* It&#39;s important that we save this in *this, so that if *this is destroyed, then *incomplete_session is</span></div>
-<div class="line"><a id="l01063" name="l01063"></a><span class="lineno"> 1063</span><span class="comment">     * destroyed, so that it triggers the handler below with operation-aborted, so that we pass that on to</span></div>
-<div class="line"><a id="l01064" name="l01064"></a><span class="lineno"> 1064</span><span class="comment">     * the user handler as promised.  However it is therefore essential that we don&#39;t also capture</span></div>
-<div class="line"><a id="l01065" name="l01065"></a><span class="lineno"> 1065</span><span class="comment">     * incomplete_session (the shared_ptr!) in our handler lambda but rather only the observer (weak_ptr) of it!</span></div>
-<div class="line"><a id="l01066" name="l01066"></a><span class="lineno"> 1066</span><span class="comment">     * Otherwise we create a cycle and a memory leak. */</span></div>
-<div class="line"><a id="l01067" name="l01067"></a><span class="lineno"> 1067</span>    {</div>
-<div class="line"><a id="l01068" name="l01068"></a><span class="lineno"> 1068</span>      <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a5e864e857a767101ed964f532b06acd4">Lock_guard</a> incomplete_sessions_lock{m_state-&gt;m_mutex};</div>
-<div class="line"><a id="l01069" name="l01069"></a><span class="lineno"> 1069</span>      m_state-&gt;m_incomplete_sessions.insert(incomplete_session);</div>
-<div class="line"><a id="l01070" name="l01070"></a><span class="lineno"> 1070</span>    }</div>
-<div class="line"><a id="l01071" name="l01071"></a><span class="lineno"> 1071</span> </div>
-<div class="line"><a id="l01072" name="l01072"></a><span class="lineno"> 1072</span>    <span class="comment">// This little hook is required by Server_session_mv::async_accept_log_in() for Client_app* lookup and related.</span></div>
-<div class="line"><a id="l01073" name="l01073"></a><span class="lineno"> 1073</span>    <span class="keyword">auto</span> cli_app_lookup_func = [<span class="keyword">this</span>](<a class="code hl_typedef" href="namespaceipc_1_1util.html#ae6ac47812a90d1287c61e0b7de7bc4f5">String_view</a> cli_app_name) -&gt; <span class="keyword">const</span> <a class="code hl_struct" href="structipc_1_1session_1_1Client__app.html">Client_app</a>*</div>
-<div class="line"><a id="l01074" name="l01074"></a><span class="lineno"> 1074</span>    {</div>
-<div class="line"><a id="l01075" name="l01075"></a><span class="lineno"> 1075</span>      <span class="keyword">const</span> <span class="keyword">auto</span> cli_it = m_cli_app_master_set_ref.find(<span class="keywordtype">string</span>{cli_app_name});</div>
-<div class="line"><a id="l01076" name="l01076"></a><span class="lineno"> 1076</span>      <span class="keywordflow">return</span> (cli_it == m_cli_app_master_set_ref.end()) ? <span class="keyword">nullptr</span> : &amp;cli_it-&gt;second;</div>
-<div class="line"><a id="l01077" name="l01077"></a><span class="lineno"> 1077</span>    };</div>
-<div class="line"><a id="l01078" name="l01078"></a><span class="lineno"> 1078</span> </div>
-<div class="line"><a id="l01079" name="l01079"></a><span class="lineno"> 1079</span>    <span class="comment">/* And this one is required to issue a unique (&lt;-attn) cli-namespace, if all goes well.  The &quot;if all goes well&quot; part</span></div>
-<div class="line"><a id="l01080" name="l01080"></a><span class="lineno"> 1080</span><span class="comment">     * is why it&#39;s a hook and not just pre-computed and passed-into async_accept_log_in() as an arg.  (&quot;Unique&quot; means</span></div>
-<div class="line"><a id="l01081" name="l01081"></a><span class="lineno"> 1081</span><span class="comment">     * process-wide, not merely within *this; see next_cli_namespace() doc header for brief discussion/rationale.</span></div>
-<div class="line"><a id="l01082" name="l01082"></a><span class="lineno"> 1082</span><span class="comment">     * It&#39;s actually relevant to understanding the lifetimes of servers/server-sessions, so do have a look.) */</span></div>
-<div class="line"><a id="l01083" name="l01083"></a><span class="lineno"> 1083</span>    <span class="keyword">auto</span> cli_namespace_func = []() -&gt; <a class="code hl_class" href="classipc_1_1util_1_1Shared__name.html">Shared_name</a> { <span class="keywordflow">return</span> <a class="code hl_function" href="namespaceipc_1_1session.html#aac4609d8cffad6497735f62210fd5e43">next_cli_namespace</a>(); };</div>
-<div class="line"><a id="l01084" name="l01084"></a><span class="lineno"> 1084</span> </div>
-<div class="line"><a id="l01085" name="l01085"></a><span class="lineno"> 1085</span>    <span class="comment">/* Lastly, we are to execute this upon knowing the Client_app and before the log-in response is sent to</span></div>
-<div class="line"><a id="l01086" name="l01086"></a><span class="lineno"> 1086</span><span class="comment">     * opposing Client_session.  (The session tells us the Client_app; we must not learn it by reaching into the</span></div>
-<div class="line"><a id="l01087" name="l01087"></a><span class="lineno"> 1087</span><span class="comment">     * Server_session_obj from thread Ws: dtor_stop_accepting() may be emptying that object in thread U just then,</span></div>
-<div class="line"><a id="l01088" name="l01088"></a><span class="lineno"> 1088</span><span class="comment">     * and the emptying nulls its impl pointer before joining thread Ws.) */</span></div>
-<div class="line"><a id="l01089" name="l01089"></a><span class="lineno"> 1089</span>    <span class="keyword">auto</span> pre_rsp_setup_func = [<span class="keyword">this</span>](<span class="keyword">const</span> <a class="code hl_struct" href="structipc_1_1session_1_1Client__app.html">Client_app</a>&amp; cli_app) -&gt; <a class="code hl_typedef" href="namespaceipc.html#aa3192e586cc45d3e7c22463bf2760f89">Error_code</a></div>
-<div class="line"><a id="l01090" name="l01090"></a><span class="lineno"> 1090</span>    {</div>
-<div class="line"><a id="l01091" name="l01091"></a><span class="lineno"> 1091</span>      <span class="comment">// We are in thread Ws (unspecified; really Server_session worker thread).</span></div>
-<div class="line"><a id="l01092" name="l01092"></a><span class="lineno"> 1092</span>      <span class="keywordflow">return</span> m_per_app_setup_func(cli_app);</div>
-<div class="line"><a id="l01093" name="l01093"></a><span class="lineno"> 1093</span>    };</div>
-<div class="line"><a id="l01094" name="l01094"></a><span class="lineno"> 1094</span> </div>
-<div class="line"><a id="l01095" name="l01095"></a><span class="lineno"> 1095</span>    <span class="comment">/* @todo It occurs to me (ygoldfel) now that I look at it: all these args -- even on_done_func --</span></div>
-<div class="line"><a id="l01096" name="l01096"></a><span class="lineno"> 1096</span><span class="comment">     * could instead be passed into Server_session_obj ctor; that guy could save them into m_* (as of this writing</span></div>
-<div class="line"><a id="l01097" name="l01097"></a><span class="lineno"> 1097</span><span class="comment">     * it passes them around via lambdas).  After all, as of now, async_accept_log_in() is non-retriable.</span></div>
-<div class="line"><a id="l01098" name="l01098"></a><span class="lineno"> 1098</span><span class="comment">     * Pros: much less lambda-capture boiler-plate in there.</span></div>
-<div class="line"><a id="l01099" name="l01099"></a><span class="lineno"> 1099</span><span class="comment">     * Cons: (1) added state can leak (they&#39;d need to worry about maybe clearing that stuff on entry to almost-PEER</span></div>
-<div class="line"><a id="l01100" name="l01100"></a><span class="lineno"> 1100</span><span class="comment">     * state, and possibly on failure); (2) arguably less maintainable (maybe Server_session_obj may want to</span></div>
-<div class="line"><a id="l01101" name="l01101"></a><span class="lineno"> 1101</span><span class="comment">     * make async_accept() re-triable a-la Client_session_impl::async_connect()?).</span></div>
-<div class="line"><a id="l01102" name="l01102"></a><span class="lineno"> 1102</span><span class="comment">     *</span></div>
-<div class="line"><a id="l01103" name="l01103"></a><span class="lineno"> 1103</span><span class="comment">     * I, personally, have a big bias against non-const m_* state (where it can be avoided reasonably), so I</span></div>
-<div class="line"><a id="l01104" name="l01104"></a><span class="lineno"> 1104</span><span class="comment">     * like that this stuff only stays around via captures, until the relevant async-op is finished.  So I prefer</span></div>
-<div class="line"><a id="l01105" name="l01105"></a><span class="lineno"> 1105</span><span class="comment">     * it this way.  Still: arguable.</span></div>
-<div class="line"><a id="l01106" name="l01106"></a><span class="lineno"> 1106</span><span class="comment">     *</span></div>
-<div class="line"><a id="l01107" name="l01107"></a><span class="lineno"> 1107</span><span class="comment">     * Anyway.  Go! */</span></div>
-<div class="line"><a id="l01108" name="l01108"></a><span class="lineno"> 1108</span> </div>
-<div class="line"><a id="l01109" name="l01109"></a><span class="lineno"> 1109</span>    <a class="code hl_struct" href="structipc_1_1session_1_1Server__session__dtl.html">Server_session_dtl&lt;Server_session_obj&gt;</a>{ *incomplete_session }.<a class="code hl_function" href="structipc_1_1session_1_1Server__session__dtl.html#af157700c5581311984782f22fb939a70">async_accept_log_in</a></div>
-<div class="line"><a id="l01110" name="l01110"></a><span class="lineno"> 1110</span>      (<span class="keyword">this</span>,</div>
-<div class="line"><a id="l01111" name="l01111"></a><span class="lineno"> 1111</span>       mq_msg_size_limit_snapshot,</div>
-<div class="line"><a id="l01112" name="l01112"></a><span class="lineno"> 1112</span>       <span class="comment">// Async out-args for them to set on success (before on_done_func(Error_code{})): our holders (see above).</span></div>
-<div class="line"><a id="l01113" name="l01113"></a><span class="lineno"> 1113</span>       init_channels_by_srv_req ? &amp;log_in_out_args-&gt;m_init_channels_by_srv_req : <span class="keyword">nullptr</span>,</div>
-<div class="line"><a id="l01114" name="l01114"></a><span class="lineno"> 1114</span>       mdt_from_cli_or_null ? &amp;log_in_out_args-&gt;m_mdt_from_cli : <span class="keyword">nullptr</span>,</div>
-<div class="line"><a id="l01115" name="l01115"></a><span class="lineno"> 1115</span>       init_channels_by_cli_req ? &amp;log_in_out_args-&gt;m_init_channels_by_cli_req : <span class="keyword">nullptr</span>,</div>
+<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span><span class="comment">       * Subtlety: avoid even logging.  Logging is safe for 1, but it&#39;s not that high in value.  I believe</span></div>
+<div class="line"><a id="l01045" name="l01045"></a><span class="lineno"> 1045</span><span class="comment">       * logging is safe in 2, because m_master_sock_acceptor dtor will only return once it has fired the</span></div>
+<div class="line"><a id="l01046" name="l01046"></a><span class="lineno"> 1046</span><span class="comment">       * handler (with operation-aborted), which happens before Log_context super-class is destroyed... but</span></div>
+<div class="line"><a id="l01047" name="l01047"></a><span class="lineno"> 1047</span><span class="comment">       * generally we avoid extra code on operation-aborted everywhere in Flow-IPC and `flow` (that I (ygoldfel)</span></div>
+<div class="line"><a id="l01048" name="l01048"></a><span class="lineno"> 1048</span><span class="comment">       * control anyway), so let&#39;s just keep to that.  @todo Maybe re-add TRACE logging when not operation-aborted.</span></div>
+<div class="line"><a id="l01049" name="l01049"></a><span class="lineno"> 1049</span><span class="comment">       *</span></div>
+<div class="line"><a id="l01050" name="l01050"></a><span class="lineno"> 1050</span><span class="comment">       * If you change this, please consider synchronizing with the async_accept_log_in() handler below.</span></div>
+<div class="line"><a id="l01051" name="l01051"></a><span class="lineno"> 1051</span><span class="comment">       *</span></div>
+<div class="line"><a id="l01052" name="l01052"></a><span class="lineno"> 1052</span><span class="comment">       * Subtlety: transport:: and session:: have separate operation-aborted codes, and we promised the latter so: */</span></div>
+<div class="line"><a id="l01053" name="l01053"></a><span class="lineno"> 1053</span>      on_done_func((err_code == <a class="code hl_enumvalue" href="namespaceipc_1_1transport_1_1error.html#adfef15ef4e76cc55d652fbd9c2797297afe29343445a7bf167cc186a44bd2c6ed">transport::error::Code::S_OBJECT_SHUTDOWN_ABORTED_COMPLETION_HANDLER</a>)</div>
+<div class="line"><a id="l01054" name="l01054"></a><span class="lineno"> 1054</span>                     ? <a class="code hl_enumvalue" href="namespaceipc_1_1session_1_1error.html#a0708d4bec9ae853f4d7e3d7822fc8f2fafe29343445a7bf167cc186a44bd2c6ed">error::Code::S_OBJECT_SHUTDOWN_ABORTED_COMPLETION_HANDLER</a> : err_code);</div>
+<div class="line"><a id="l01055" name="l01055"></a><span class="lineno"> 1055</span>      <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l01056" name="l01056"></a><span class="lineno"> 1056</span>    } <span class="comment">// if (err_code)</span></div>
+<div class="line"><a id="l01057" name="l01057"></a><span class="lineno"> 1057</span>    <span class="comment">// else: No problem at this async-stage.</span></div>
+<div class="line"><a id="l01058" name="l01058"></a><span class="lineno"> 1058</span> </div>
+<div class="line"><a id="l01059" name="l01059"></a><span class="lineno"> 1059</span>    FLOW_LOG_INFO(<span class="stringliteral">&quot;Session acceptor [&quot;</span> &lt;&lt; *<span class="keyword">this</span> &lt;&lt; <span class="stringliteral">&quot;]: Async-accept request: Socket stream &quot;</span></div>
+<div class="line"><a id="l01060" name="l01060"></a><span class="lineno"> 1060</span>                  <span class="stringliteral">&quot;acceptor async-accept succeeded resulting in socket stream [&quot;</span> &lt;&lt; *sock_stm &lt;&lt; <span class="stringliteral">&quot;]; that was step &quot;</span></div>
+<div class="line"><a id="l01061" name="l01061"></a><span class="lineno"> 1061</span>                  <span class="stringliteral">&quot;1.  Now we create the server session and have it undergo async-login; if that succeeds we will &quot;</span></div>
+<div class="line"><a id="l01062" name="l01062"></a><span class="lineno"> 1062</span>                  <span class="stringliteral">&quot;finally emit the ready-to-go session to user via handler.&quot;</span>);</div>
+<div class="line"><a id="l01063" name="l01063"></a><span class="lineno"> 1063</span> </div>
+<div class="line"><a id="l01064" name="l01064"></a><span class="lineno"> 1064</span>    <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a1c15765a6ee7096e1d13b8c25e92c2e2">Incomplete_session</a> incomplete_session <span class="comment">// Use privileged-API wrapper to construct Server_session_obj via priv ctor.</span></div>
+<div class="line"><a id="l01065" name="l01065"></a><span class="lineno"> 1065</span>      = make_shared&lt;Server_session_obj&gt;(<a class="code hl_struct" href="structipc_1_1session_1_1Server__session__dtl.html">Server_session_dtl&lt;Server_session_obj&gt;::ct_base</a></div>
+<div class="line"><a id="l01066" name="l01066"></a><span class="lineno"> 1066</span>                                          (get_logger(),</div>
+<div class="line"><a id="l01067" name="l01067"></a><span class="lineno"> 1067</span>                                           m_srv_app_ref, <span class="comment">// Not copied!</span></div>
+<div class="line"><a id="l01068" name="l01068"></a><span class="lineno"> 1068</span>                                           <span class="comment">// Gobble up the stream obj into the channel in session:</span></div>
+<div class="line"><a id="l01069" name="l01069"></a><span class="lineno"> 1069</span>                                           std::move(*sock_stm)));</div>
+<div class="line"><a id="l01070" name="l01070"></a><span class="lineno"> 1070</span>    <span class="comment">/* It&#39;s important that we save this in *this, so that if *this is destroyed, then *incomplete_session is</span></div>
+<div class="line"><a id="l01071" name="l01071"></a><span class="lineno"> 1071</span><span class="comment">     * destroyed, so that it triggers the handler below with operation-aborted, so that we pass that on to</span></div>
+<div class="line"><a id="l01072" name="l01072"></a><span class="lineno"> 1072</span><span class="comment">     * the user handler as promised.  However it is therefore essential that we don&#39;t also capture</span></div>
+<div class="line"><a id="l01073" name="l01073"></a><span class="lineno"> 1073</span><span class="comment">     * incomplete_session (the shared_ptr!) in our handler lambda but rather only the observer (weak_ptr) of it!</span></div>
+<div class="line"><a id="l01074" name="l01074"></a><span class="lineno"> 1074</span><span class="comment">     * Otherwise we create a cycle and a memory leak. */</span></div>
+<div class="line"><a id="l01075" name="l01075"></a><span class="lineno"> 1075</span>    {</div>
+<div class="line"><a id="l01076" name="l01076"></a><span class="lineno"> 1076</span>      <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a5e864e857a767101ed964f532b06acd4">Lock_guard</a> incomplete_sessions_lock{m_state-&gt;m_mutex};</div>
+<div class="line"><a id="l01077" name="l01077"></a><span class="lineno"> 1077</span>      m_state-&gt;m_incomplete_sessions.insert(incomplete_session);</div>
+<div class="line"><a id="l01078" name="l01078"></a><span class="lineno"> 1078</span>    }</div>
+<div class="line"><a id="l01079" name="l01079"></a><span class="lineno"> 1079</span> </div>
+<div class="line"><a id="l01080" name="l01080"></a><span class="lineno"> 1080</span>    <span class="comment">// This little hook is required by Server_session_mv::async_accept_log_in() for Client_app* lookup and related.</span></div>
+<div class="line"><a id="l01081" name="l01081"></a><span class="lineno"> 1081</span>    <span class="keyword">auto</span> cli_app_lookup_func = [<span class="keyword">this</span>](<a class="code hl_typedef" href="namespaceipc_1_1util.html#ae6ac47812a90d1287c61e0b7de7bc4f5">String_view</a> cli_app_name) -&gt; <span class="keyword">const</span> <a class="code hl_struct" href="structipc_1_1session_1_1Client__app.html">Client_app</a>*</div>
+<div class="line"><a id="l01082" name="l01082"></a><span class="lineno"> 1082</span>    {</div>
+<div class="line"><a id="l01083" name="l01083"></a><span class="lineno"> 1083</span>      <span class="keyword">const</span> <span class="keyword">auto</span> cli_it = m_cli_app_master_set_ref.find(<span class="keywordtype">string</span>{cli_app_name});</div>
+<div class="line"><a id="l01084" name="l01084"></a><span class="lineno"> 1084</span>      <span class="keywordflow">return</span> (cli_it == m_cli_app_master_set_ref.end()) ? <span class="keyword">nullptr</span> : &amp;cli_it-&gt;second;</div>
+<div class="line"><a id="l01085" name="l01085"></a><span class="lineno"> 1085</span>    };</div>
+<div class="line"><a id="l01086" name="l01086"></a><span class="lineno"> 1086</span> </div>
+<div class="line"><a id="l01087" name="l01087"></a><span class="lineno"> 1087</span>    <span class="comment">/* And this one is required to issue a unique (&lt;-attn) cli-namespace, if all goes well.  The &quot;if all goes well&quot; part</span></div>
+<div class="line"><a id="l01088" name="l01088"></a><span class="lineno"> 1088</span><span class="comment">     * is why it&#39;s a hook and not just pre-computed and passed-into async_accept_log_in() as an arg.  (&quot;Unique&quot; means</span></div>
+<div class="line"><a id="l01089" name="l01089"></a><span class="lineno"> 1089</span><span class="comment">     * process-wide, not merely within *this; see next_cli_namespace() doc header for brief discussion/rationale.</span></div>
+<div class="line"><a id="l01090" name="l01090"></a><span class="lineno"> 1090</span><span class="comment">     * It&#39;s actually relevant to understanding the lifetimes of servers/server-sessions, so do have a look.) */</span></div>
+<div class="line"><a id="l01091" name="l01091"></a><span class="lineno"> 1091</span>    <span class="keyword">auto</span> cli_namespace_func = []() -&gt; <a class="code hl_class" href="classipc_1_1util_1_1Shared__name.html">Shared_name</a> { <span class="keywordflow">return</span> <a class="code hl_function" href="namespaceipc_1_1session.html#aac4609d8cffad6497735f62210fd5e43">next_cli_namespace</a>(); };</div>
+<div class="line"><a id="l01092" name="l01092"></a><span class="lineno"> 1092</span> </div>
+<div class="line"><a id="l01093" name="l01093"></a><span class="lineno"> 1093</span>    <span class="comment">/* Lastly, we are to execute this upon knowing the Client_app and before the log-in response is sent to</span></div>
+<div class="line"><a id="l01094" name="l01094"></a><span class="lineno"> 1094</span><span class="comment">     * opposing Client_session.  (The session tells us the Client_app; we must not learn it by reaching into the</span></div>
+<div class="line"><a id="l01095" name="l01095"></a><span class="lineno"> 1095</span><span class="comment">     * Server_session_obj from thread Ws: dtor_stop_accepting() may be emptying that object in thread U just then,</span></div>
+<div class="line"><a id="l01096" name="l01096"></a><span class="lineno"> 1096</span><span class="comment">     * and the emptying nulls its impl pointer before joining thread Ws.) */</span></div>
+<div class="line"><a id="l01097" name="l01097"></a><span class="lineno"> 1097</span>    <span class="keyword">auto</span> pre_rsp_setup_func = [<span class="keyword">this</span>](<span class="keyword">const</span> <a class="code hl_struct" href="structipc_1_1session_1_1Client__app.html">Client_app</a>&amp; cli_app) -&gt; <a class="code hl_typedef" href="namespaceipc.html#aa3192e586cc45d3e7c22463bf2760f89">Error_code</a></div>
+<div class="line"><a id="l01098" name="l01098"></a><span class="lineno"> 1098</span>    {</div>
+<div class="line"><a id="l01099" name="l01099"></a><span class="lineno"> 1099</span>      <span class="comment">// We are in thread Ws (unspecified; really Server_session worker thread).</span></div>
+<div class="line"><a id="l01100" name="l01100"></a><span class="lineno"> 1100</span>      <span class="keywordflow">return</span> m_per_app_setup_func(cli_app);</div>
+<div class="line"><a id="l01101" name="l01101"></a><span class="lineno"> 1101</span>    };</div>
+<div class="line"><a id="l01102" name="l01102"></a><span class="lineno"> 1102</span> </div>
+<div class="line"><a id="l01103" name="l01103"></a><span class="lineno"> 1103</span>    <span class="comment">/* @todo It occurs to me (ygoldfel) now that I look at it: all these args -- even on_done_func --</span></div>
+<div class="line"><a id="l01104" name="l01104"></a><span class="lineno"> 1104</span><span class="comment">     * could instead be passed into Server_session_obj ctor; that guy could save them into m_* (as of this writing</span></div>
+<div class="line"><a id="l01105" name="l01105"></a><span class="lineno"> 1105</span><span class="comment">     * it passes them around via lambdas).  After all, as of now, async_accept_log_in() is non-retriable.</span></div>
+<div class="line"><a id="l01106" name="l01106"></a><span class="lineno"> 1106</span><span class="comment">     * Pros: much less lambda-capture boiler-plate in there.</span></div>
+<div class="line"><a id="l01107" name="l01107"></a><span class="lineno"> 1107</span><span class="comment">     * Cons: (1) added state can leak (they&#39;d need to worry about maybe clearing that stuff on entry to almost-PEER</span></div>
+<div class="line"><a id="l01108" name="l01108"></a><span class="lineno"> 1108</span><span class="comment">     * state, and possibly on failure); (2) arguably less maintainable (maybe Server_session_obj may want to</span></div>
+<div class="line"><a id="l01109" name="l01109"></a><span class="lineno"> 1109</span><span class="comment">     * make async_accept() re-triable a-la Client_session_impl::async_connect()?).</span></div>
+<div class="line"><a id="l01110" name="l01110"></a><span class="lineno"> 1110</span><span class="comment">     *</span></div>
+<div class="line"><a id="l01111" name="l01111"></a><span class="lineno"> 1111</span><span class="comment">     * I, personally, have a big bias against non-const m_* state (where it can be avoided reasonably), so I</span></div>
+<div class="line"><a id="l01112" name="l01112"></a><span class="lineno"> 1112</span><span class="comment">     * like that this stuff only stays around via captures, until the relevant async-op is finished.  So I prefer</span></div>
+<div class="line"><a id="l01113" name="l01113"></a><span class="lineno"> 1113</span><span class="comment">     * it this way.  Still: arguable.</span></div>
+<div class="line"><a id="l01114" name="l01114"></a><span class="lineno"> 1114</span><span class="comment">     *</span></div>
+<div class="line"><a id="l01115" name="l01115"></a><span class="lineno"> 1115</span><span class="comment">     * Anyway.  Go! */</span></div>
 <div class="line"><a id="l01116" name="l01116"></a><span class="lineno"> 1116</span> </div>
-<div class="line"><a id="l01117" name="l01117"></a><span class="lineno"> 1117</span>       std::move(cli_app_lookup_func), <span class="comment">// Look up Client_app by name and give it to them!</span></div>
-<div class="line"><a id="l01118" name="l01118"></a><span class="lineno"> 1118</span>       std::move(cli_namespace_func), <span class="comment">// Generate new per-session namespace and give it to them!</span></div>
-<div class="line"><a id="l01119" name="l01119"></a><span class="lineno"> 1119</span>       std::move(pre_rsp_setup_func), <span class="comment">// Set up stuff necessary for this Client_app, especially if 1st occurrence!</span></div>
-<div class="line"><a id="l01120" name="l01120"></a><span class="lineno"> 1120</span> </div>
-<div class="line"><a id="l01121" name="l01121"></a><span class="lineno"> 1121</span>       std::move(n_init_channels_by_srv_req_func), <span class="comment">// How many channels does our caller want to set up?</span></div>
-<div class="line"><a id="l01122" name="l01122"></a><span class="lineno"> 1122</span>       std::move(mdt_load_func), <span class="comment">// Let caller fill out srv-&gt;cli metadata!</span></div>
-<div class="line"><a id="l01123" name="l01123"></a><span class="lineno"> 1123</span> </div>
-<div class="line"><a id="l01124" name="l01124"></a><span class="lineno"> 1124</span>       [<span class="keyword">this</span>, incomplete_session_observer = <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#ab2375032b03b6f3b37304ed12d07c447">Incomplete_session_observer</a>{incomplete_session},</div>
-<div class="line"><a id="l01125" name="l01125"></a><span class="lineno"> 1125</span>        target_session, init_channels_by_srv_req, mdt_from_cli_or_null, init_channels_by_cli_req, log_in_out_args,</div>
-<div class="line"><a id="l01126" name="l01126"></a><span class="lineno"> 1126</span>        on_done_func = std::move(on_done_func)]</div>
-<div class="line"><a id="l01127" name="l01127"></a><span class="lineno"> 1127</span>         (<span class="keyword">const</span> <a class="code hl_typedef" href="namespaceipc.html#aa3192e586cc45d3e7c22463bf2760f89">Error_code</a>&amp; async_err_code)</div>
-<div class="line"><a id="l01128" name="l01128"></a><span class="lineno"> 1128</span>    {</div>
-<div class="line"><a id="l01129" name="l01129"></a><span class="lineno"> 1129</span>      <span class="comment">// We are in thread Ws (unspecified; really Server_session worker thread).</span></div>
-<div class="line"><a id="l01130" name="l01130"></a><span class="lineno"> 1130</span> </div>
-<div class="line"><a id="l01131" name="l01131"></a><span class="lineno"> 1131</span>      <span class="comment">/* The Server_session_obj is alive: m_incomplete_sessions holds it until we erase it just below -- including</span></div>
-<div class="line"><a id="l01132" name="l01132"></a><span class="lineno"> 1132</span><span class="comment">       * throughout dtor_stop_accepting() (which empties it in place, keeping the `shared_ptr`, before clearing). */</span></div>
-<div class="line"><a id="l01133" name="l01133"></a><span class="lineno"> 1133</span>      auto incomplete_session = incomplete_session_observer.lock();</div>
-<div class="line"><a id="l01134" name="l01134"></a><span class="lineno"> 1134</span>      assert(incomplete_session &amp;&amp; <span class="stringliteral">&quot;m_incomplete_sessions holds it until this handler, or shutdown, is done.&quot;</span>);</div>
-<div class="line"><a id="l01135" name="l01135"></a><span class="lineno"> 1135</span> </div>
-<div class="line"><a id="l01136" name="l01136"></a><span class="lineno"> 1136</span>      <span class="comment">/* Are we shutting down (dtor_stop_accepting() underway)?  If so, do not touch m_incomplete_sessions (it is</span></div>
-<div class="line"><a id="l01137" name="l01137"></a><span class="lineno"> 1137</span><span class="comment">       * being operated on by thread U, sans locking).  Else the session is no longer incomplete; either it accepted</span></div>
-<div class="line"><a id="l01138" name="l01138"></a><span class="lineno"> 1138</span><span class="comment">       * log-in OK or not.  Remove it from *this.  We&#39;ll either forget it (error) or give it to user (otherwise). */</span></div>
-<div class="line"><a id="l01139" name="l01139"></a><span class="lineno"> 1139</span>      bool shutting_down;</div>
-<div class="line"><a id="l01140" name="l01140"></a><span class="lineno"> 1140</span>      {</div>
-<div class="line"><a id="l01141" name="l01141"></a><span class="lineno"> 1141</span>        Lock_guard incomplete_sessions_lock{m_state-&gt;m_mutex};</div>
-<div class="line"><a id="l01142" name="l01142"></a><span class="lineno"> 1142</span>        if (!(shutting_down = m_state-&gt;m_stopping))</div>
-<div class="line"><a id="l01143" name="l01143"></a><span class="lineno"> 1143</span>        {</div>
-<div class="line"><a id="l01144" name="l01144"></a><span class="lineno"> 1144</span>#ifndef NDEBUG</div>
-<div class="line"><a id="l01145" name="l01145"></a><span class="lineno"> 1145</span>          const bool erased_ok = 1 ==</div>
-<div class="line"><a id="l01146" name="l01146"></a><span class="lineno"> 1146</span>#endif</div>
-<div class="line"><a id="l01147" name="l01147"></a><span class="lineno"> 1147</span>          m_state-&gt;m_incomplete_sessions.erase(incomplete_session);</div>
-<div class="line"><a id="l01148" name="l01148"></a><span class="lineno"> 1148</span>          assert(erased_ok &amp;&amp; <span class="stringliteral">&quot;Who else would have erased it?!&quot;</span>);</div>
-<div class="line"><a id="l01149" name="l01149"></a><span class="lineno"> 1149</span> </div>
-<div class="line"><a id="l01150" name="l01150"></a><span class="lineno"> 1150</span>          <span class="comment">// Register as in-flight (see m_n_handlers_active); undone by handler_done() as our very last act.</span></div>
-<div class="line"><a id="l01151" name="l01151"></a><span class="lineno"> 1151</span>          ++m_state-&gt;m_n_handlers_active;</div>
-<div class="line"><a id="l01152" name="l01152"></a><span class="lineno"> 1152</span>        }</div>
-<div class="line"><a id="l01153" name="l01153"></a><span class="lineno"> 1153</span>      }</div>
-<div class="line"><a id="l01154" name="l01154"></a><span class="lineno"> 1154</span> </div>
-<div class="line"><a id="l01155" name="l01155"></a><span class="lineno"> 1155</span>      if (shutting_down)</div>
-<div class="line"><a id="l01156" name="l01156"></a><span class="lineno"> 1156</span>      {</div>
-<div class="line"><a id="l01157" name="l01157"></a><span class="lineno"> 1157</span>        <span class="comment">/* As promised by our dtor contract: pending handlers fire with operation-aborted -- even if this log-in</span></div>
-<div class="line"><a id="l01158" name="l01158"></a><span class="lineno"> 1158</span><span class="comment">         * happened to complete (successfully or not) just as shutdown began.  *target_session stays as-if</span></div>
-<div class="line"><a id="l01159" name="l01159"></a><span class="lineno"> 1159</span><span class="comment">         * default-cted (see top of async_accept()); nor are the other out-args touched (the session could only have</span></div>
-<div class="line"><a id="l01160" name="l01160"></a><span class="lineno"> 1160</span><span class="comment">         * filled our holders).  incomplete_session (our ref) is not the last one (m_incomplete_sessions still holds</span></div>
-<div class="line"><a id="l01161" name="l01161"></a><span class="lineno"> 1161</span><span class="comment">         * one), so letting it go out of scope here is fine. */</span></div>
-<div class="line"><a id="l01162" name="l01162"></a><span class="lineno"> 1162</span>        on_done_func(<a class="code hl_enumvalue" href="namespaceipc_1_1session_1_1error.html#a0708d4bec9ae853f4d7e3d7822fc8f2fafe29343445a7bf167cc186a44bd2c6ed">error::Code::S_OBJECT_SHUTDOWN_ABORTED_COMPLETION_HANDLER</a>);</div>
-<div class="line"><a id="l01163" name="l01163"></a><span class="lineno"> 1163</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l01164" name="l01164"></a><span class="lineno"> 1164</span>      }</div>
-<div class="line"><a id="l01165" name="l01165"></a><span class="lineno"> 1165</span>      <span class="comment">// else</span></div>
-<div class="line"><a id="l01166" name="l01166"></a><span class="lineno"> 1166</span> </div>
-<div class="line"><a id="l01167" name="l01167"></a><span class="lineno"> 1167</span>      <span class="keywordflow">if</span> (async_err_code)</div>
-<div class="line"><a id="l01168" name="l01168"></a><span class="lineno"> 1168</span>      {</div>
-<div class="line"><a id="l01169" name="l01169"></a><span class="lineno"> 1169</span>        <span class="comment">/* See class doc header.  We are in thread Ws; letting incomplete_session (the shared_ptr, now the last ref)</span></div>
-<div class="line"><a id="l01170" name="l01170"></a><span class="lineno"> 1170</span><span class="comment">         * be destroyed here would cause it to try to join thread Ws which would deadlock; we&#39;d be breaking the</span></div>
-<div class="line"><a id="l01171" name="l01171"></a><span class="lineno"> 1171</span><span class="comment">         * contract to never destroy Server_session from its own handler.  So hand it off to this very-idle thread</span></div>
-<div class="line"><a id="l01172" name="l01172"></a><span class="lineno"> 1172</span><span class="comment">         * to do it asynchronously.  (It is alive: dtor_stop_accepting() destroys it only after every thread Ws is</span></div>
-<div class="line"><a id="l01173" name="l01173"></a><span class="lineno"> 1173</span><span class="comment">         * joined.) */</span></div>
-<div class="line"><a id="l01174" name="l01174"></a><span class="lineno"> 1174</span>        m_state-&gt;m_incomplete_session_graveyard-&gt;post([incomplete_session = std::move(incomplete_session)]</div>
-<div class="line"><a id="l01175" name="l01175"></a><span class="lineno"> 1175</span>                                                        () <span class="keyword">mutable</span></div>
-<div class="line"><a id="l01176" name="l01176"></a><span class="lineno"> 1176</span>        {</div>
-<div class="line"><a id="l01177" name="l01177"></a><span class="lineno"> 1177</span>          <span class="comment">// That&#39;s that.  ~Server_session() will run here:</span></div>
-<div class="line"><a id="l01178" name="l01178"></a><span class="lineno"> 1178</span>          incomplete_session.reset(); <span class="comment">// Just in case compiler wants to warn about unused-var or optimize it away...?</span></div>
-<div class="line"><a id="l01179" name="l01179"></a><span class="lineno"> 1179</span>        });</div>
-<div class="line"><a id="l01180" name="l01180"></a><span class="lineno"> 1180</span>        <span class="comment">// incomplete_session (the shared_ptr) is hosed at this point.</span></div>
-<div class="line"><a id="l01181" name="l01181"></a><span class="lineno"> 1181</span>        assert((!incomplete_session) &amp;&amp; <span class="stringliteral">&quot;It should&#39;ve been nullified by being moved-from into the captures.&quot;</span>);</div>
-<div class="line"><a id="l01182" name="l01182"></a><span class="lineno"> 1182</span> </div>
-<div class="line"><a id="l01183" name="l01183"></a><span class="lineno"> 1183</span>        <span class="comment">/* As in the acceptor failure case above just forward it to handler.  All the same comments apply,</span></div>
-<div class="line"><a id="l01184" name="l01184"></a><span class="lineno"> 1184</span><span class="comment">         * except there is no subtlety about operation-aborted coming from outside ipc::session.</span></div>
-<div class="line"><a id="l01185" name="l01185"></a><span class="lineno"> 1185</span><span class="comment">         * If you change this, please consider synchronizing with the async_accept() handler above. */</span></div>
-<div class="line"><a id="l01186" name="l01186"></a><span class="lineno"> 1186</span>        on_done_func(async_err_code);</div>
-<div class="line"><a id="l01187" name="l01187"></a><span class="lineno"> 1187</span>      }</div>
-<div class="line"><a id="l01188" name="l01188"></a><span class="lineno"> 1188</span>      <span class="keywordflow">else</span> <span class="comment">// if (!async_err_code)</span></div>
-<div class="line"><a id="l01189" name="l01189"></a><span class="lineno"> 1189</span>      {</div>
-<div class="line"><a id="l01190" name="l01190"></a><span class="lineno"> 1190</span>        assert(incomplete_session);</div>
-<div class="line"><a id="l01191" name="l01191"></a><span class="lineno"> 1191</span> </div>
-<div class="line"><a id="l01192" name="l01192"></a><span class="lineno"> 1192</span>        <span class="comment">// Yay!  Give it to the user.</span></div>
-<div class="line"><a id="l01193" name="l01193"></a><span class="lineno"> 1193</span>        FLOW_LOG_INFO(<span class="stringliteral">&quot;Session acceptor [&quot;</span> &lt;&lt; *<span class="keyword">this</span> &lt;&lt; <span class="stringliteral">&quot;]: Async-accept request: Successfully resulted in logged-in &quot;</span></div>
-<div class="line"><a id="l01194" name="l01194"></a><span class="lineno"> 1194</span>                      <span class="stringliteral">&quot;server session [&quot;</span> &lt;&lt; *incomplete_session &lt;&lt; <span class="stringliteral">&quot;].  Feeding to user via callback.&quot;</span>);</div>
-<div class="line"><a id="l01195" name="l01195"></a><span class="lineno"> 1195</span> </div>
-<div class="line"><a id="l01196" name="l01196"></a><span class="lineno"> 1196</span>        <span class="comment">// Only now do we touch the out-args (see log_in_out_args comment above).</span></div>
-<div class="line"><a id="l01197" name="l01197"></a><span class="lineno"> 1197</span>        <span class="keywordflow">if</span> (init_channels_by_srv_req)</div>
-<div class="line"><a id="l01198" name="l01198"></a><span class="lineno"> 1198</span>        {</div>
-<div class="line"><a id="l01199" name="l01199"></a><span class="lineno"> 1199</span>          *init_channels_by_srv_req = std::move(log_in_out_args-&gt;m_init_channels_by_srv_req);</div>
-<div class="line"><a id="l01200" name="l01200"></a><span class="lineno"> 1200</span>        }</div>
-<div class="line"><a id="l01201" name="l01201"></a><span class="lineno"> 1201</span>        <span class="keywordflow">if</span> (mdt_from_cli_or_null)</div>
-<div class="line"><a id="l01202" name="l01202"></a><span class="lineno"> 1202</span>        {</div>
-<div class="line"><a id="l01203" name="l01203"></a><span class="lineno"> 1203</span>          *mdt_from_cli_or_null = std::move(log_in_out_args-&gt;m_mdt_from_cli);</div>
-<div class="line"><a id="l01204" name="l01204"></a><span class="lineno"> 1204</span>        }</div>
-<div class="line"><a id="l01205" name="l01205"></a><span class="lineno"> 1205</span>        <span class="keywordflow">if</span> (init_channels_by_cli_req)</div>
+<div class="line"><a id="l01117" name="l01117"></a><span class="lineno"> 1117</span>    <a class="code hl_struct" href="structipc_1_1session_1_1Server__session__dtl.html">Server_session_dtl&lt;Server_session_obj&gt;</a>{ *incomplete_session }.<a class="code hl_function" href="structipc_1_1session_1_1Server__session__dtl.html#af157700c5581311984782f22fb939a70">async_accept_log_in</a></div>
+<div class="line"><a id="l01118" name="l01118"></a><span class="lineno"> 1118</span>      (<span class="keyword">this</span>,</div>
+<div class="line"><a id="l01119" name="l01119"></a><span class="lineno"> 1119</span>       mq_msg_size_limit_snapshot,</div>
+<div class="line"><a id="l01120" name="l01120"></a><span class="lineno"> 1120</span>       <span class="comment">// Async out-args for them to set on success (before on_done_func(Error_code{})): our holders (see above).</span></div>
+<div class="line"><a id="l01121" name="l01121"></a><span class="lineno"> 1121</span>       init_channels_by_srv_req ? &amp;log_in_out_args-&gt;m_init_channels_by_srv_req : <span class="keyword">nullptr</span>,</div>
+<div class="line"><a id="l01122" name="l01122"></a><span class="lineno"> 1122</span>       mdt_from_cli_or_null ? &amp;log_in_out_args-&gt;m_mdt_from_cli : <span class="keyword">nullptr</span>,</div>
+<div class="line"><a id="l01123" name="l01123"></a><span class="lineno"> 1123</span>       init_channels_by_cli_req ? &amp;log_in_out_args-&gt;m_init_channels_by_cli_req : <span class="keyword">nullptr</span>,</div>
+<div class="line"><a id="l01124" name="l01124"></a><span class="lineno"> 1124</span> </div>
+<div class="line"><a id="l01125" name="l01125"></a><span class="lineno"> 1125</span>       std::move(cli_app_lookup_func), <span class="comment">// Look up Client_app by name and give it to them!</span></div>
+<div class="line"><a id="l01126" name="l01126"></a><span class="lineno"> 1126</span>       std::move(cli_namespace_func), <span class="comment">// Generate new per-session namespace and give it to them!</span></div>
+<div class="line"><a id="l01127" name="l01127"></a><span class="lineno"> 1127</span>       std::move(pre_rsp_setup_func), <span class="comment">// Set up stuff necessary for this Client_app, especially if 1st occurrence!</span></div>
+<div class="line"><a id="l01128" name="l01128"></a><span class="lineno"> 1128</span> </div>
+<div class="line"><a id="l01129" name="l01129"></a><span class="lineno"> 1129</span>       std::move(n_init_channels_by_srv_req_func), <span class="comment">// How many channels does our caller want to set up?</span></div>
+<div class="line"><a id="l01130" name="l01130"></a><span class="lineno"> 1130</span>       std::move(mdt_load_func), <span class="comment">// Let caller fill out srv-&gt;cli metadata!</span></div>
+<div class="line"><a id="l01131" name="l01131"></a><span class="lineno"> 1131</span> </div>
+<div class="line"><a id="l01132" name="l01132"></a><span class="lineno"> 1132</span>       [<span class="keyword">this</span>, incomplete_session_observer = <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#ab2375032b03b6f3b37304ed12d07c447">Incomplete_session_observer</a>{incomplete_session},</div>
+<div class="line"><a id="l01133" name="l01133"></a><span class="lineno"> 1133</span>        target_session, init_channels_by_srv_req, mdt_from_cli_or_null, init_channels_by_cli_req, log_in_out_args,</div>
+<div class="line"><a id="l01134" name="l01134"></a><span class="lineno"> 1134</span>        on_done_func = std::move(on_done_func)]</div>
+<div class="line"><a id="l01135" name="l01135"></a><span class="lineno"> 1135</span>         (<span class="keyword">const</span> <a class="code hl_typedef" href="namespaceipc.html#aa3192e586cc45d3e7c22463bf2760f89">Error_code</a>&amp; async_err_code)</div>
+<div class="line"><a id="l01136" name="l01136"></a><span class="lineno"> 1136</span>    {</div>
+<div class="line"><a id="l01137" name="l01137"></a><span class="lineno"> 1137</span>      <span class="comment">// We are in thread Ws (unspecified; really Server_session worker thread).</span></div>
+<div class="line"><a id="l01138" name="l01138"></a><span class="lineno"> 1138</span> </div>
+<div class="line"><a id="l01139" name="l01139"></a><span class="lineno"> 1139</span>      <span class="comment">/* The Server_session_obj is alive: m_incomplete_sessions holds it until we erase it just below -- including</span></div>
+<div class="line"><a id="l01140" name="l01140"></a><span class="lineno"> 1140</span><span class="comment">       * throughout dtor_stop_accepting() (which empties it in place, keeping the `shared_ptr`, before clearing). */</span></div>
+<div class="line"><a id="l01141" name="l01141"></a><span class="lineno"> 1141</span>      auto incomplete_session = incomplete_session_observer.lock();</div>
+<div class="line"><a id="l01142" name="l01142"></a><span class="lineno"> 1142</span>      assert(incomplete_session &amp;&amp; <span class="stringliteral">&quot;m_incomplete_sessions holds it until this handler, or shutdown, is done.&quot;</span>);</div>
+<div class="line"><a id="l01143" name="l01143"></a><span class="lineno"> 1143</span> </div>
+<div class="line"><a id="l01144" name="l01144"></a><span class="lineno"> 1144</span>      <span class="comment">/* Are we shutting down (dtor_stop_accepting() underway)?  If so, do not touch m_incomplete_sessions (it is</span></div>
+<div class="line"><a id="l01145" name="l01145"></a><span class="lineno"> 1145</span><span class="comment">       * being operated on by thread U, sans locking).  Else the session is no longer incomplete; either it accepted</span></div>
+<div class="line"><a id="l01146" name="l01146"></a><span class="lineno"> 1146</span><span class="comment">       * log-in OK or not.  Remove it from *this.  We&#39;ll either forget it (error) or give it to user (otherwise). */</span></div>
+<div class="line"><a id="l01147" name="l01147"></a><span class="lineno"> 1147</span>      bool shutting_down;</div>
+<div class="line"><a id="l01148" name="l01148"></a><span class="lineno"> 1148</span>      {</div>
+<div class="line"><a id="l01149" name="l01149"></a><span class="lineno"> 1149</span>        Lock_guard incomplete_sessions_lock{m_state-&gt;m_mutex};</div>
+<div class="line"><a id="l01150" name="l01150"></a><span class="lineno"> 1150</span>        if (!(shutting_down = m_state-&gt;m_stopping))</div>
+<div class="line"><a id="l01151" name="l01151"></a><span class="lineno"> 1151</span>        {</div>
+<div class="line"><a id="l01152" name="l01152"></a><span class="lineno"> 1152</span>#ifndef NDEBUG</div>
+<div class="line"><a id="l01153" name="l01153"></a><span class="lineno"> 1153</span>          const bool erased_ok = 1 ==</div>
+<div class="line"><a id="l01154" name="l01154"></a><span class="lineno"> 1154</span>#endif</div>
+<div class="line"><a id="l01155" name="l01155"></a><span class="lineno"> 1155</span>          m_state-&gt;m_incomplete_sessions.erase(incomplete_session);</div>
+<div class="line"><a id="l01156" name="l01156"></a><span class="lineno"> 1156</span>          assert(erased_ok &amp;&amp; <span class="stringliteral">&quot;Who else would have erased it?!&quot;</span>);</div>
+<div class="line"><a id="l01157" name="l01157"></a><span class="lineno"> 1157</span> </div>
+<div class="line"><a id="l01158" name="l01158"></a><span class="lineno"> 1158</span>          <span class="comment">// Register as in-flight (see m_n_handlers_active); undone by handler_done() as our very last act.</span></div>
+<div class="line"><a id="l01159" name="l01159"></a><span class="lineno"> 1159</span>          ++m_state-&gt;m_n_handlers_active;</div>
+<div class="line"><a id="l01160" name="l01160"></a><span class="lineno"> 1160</span>        }</div>
+<div class="line"><a id="l01161" name="l01161"></a><span class="lineno"> 1161</span>      }</div>
+<div class="line"><a id="l01162" name="l01162"></a><span class="lineno"> 1162</span> </div>
+<div class="line"><a id="l01163" name="l01163"></a><span class="lineno"> 1163</span>      if (shutting_down)</div>
+<div class="line"><a id="l01164" name="l01164"></a><span class="lineno"> 1164</span>      {</div>
+<div class="line"><a id="l01165" name="l01165"></a><span class="lineno"> 1165</span>        <span class="comment">/* As promised by our dtor contract: pending handlers fire with operation-aborted -- even if this log-in</span></div>
+<div class="line"><a id="l01166" name="l01166"></a><span class="lineno"> 1166</span><span class="comment">         * happened to complete (successfully or not) just as shutdown began.  *target_session stays as-if</span></div>
+<div class="line"><a id="l01167" name="l01167"></a><span class="lineno"> 1167</span><span class="comment">         * default-cted (see top of async_accept()); nor are the other out-args touched (the session could only have</span></div>
+<div class="line"><a id="l01168" name="l01168"></a><span class="lineno"> 1168</span><span class="comment">         * filled our holders).  incomplete_session (our ref) is not the last one (m_incomplete_sessions still holds</span></div>
+<div class="line"><a id="l01169" name="l01169"></a><span class="lineno"> 1169</span><span class="comment">         * one), so letting it go out of scope here is fine. */</span></div>
+<div class="line"><a id="l01170" name="l01170"></a><span class="lineno"> 1170</span>        on_done_func(<a class="code hl_enumvalue" href="namespaceipc_1_1session_1_1error.html#a0708d4bec9ae853f4d7e3d7822fc8f2fafe29343445a7bf167cc186a44bd2c6ed">error::Code::S_OBJECT_SHUTDOWN_ABORTED_COMPLETION_HANDLER</a>);</div>
+<div class="line"><a id="l01171" name="l01171"></a><span class="lineno"> 1171</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l01172" name="l01172"></a><span class="lineno"> 1172</span>      }</div>
+<div class="line"><a id="l01173" name="l01173"></a><span class="lineno"> 1173</span>      <span class="comment">// else</span></div>
+<div class="line"><a id="l01174" name="l01174"></a><span class="lineno"> 1174</span> </div>
+<div class="line"><a id="l01175" name="l01175"></a><span class="lineno"> 1175</span>      <span class="keywordflow">if</span> (async_err_code)</div>
+<div class="line"><a id="l01176" name="l01176"></a><span class="lineno"> 1176</span>      {</div>
+<div class="line"><a id="l01177" name="l01177"></a><span class="lineno"> 1177</span>        <span class="comment">/* See class doc header.  We are in thread Ws; letting incomplete_session (the shared_ptr, now the last ref)</span></div>
+<div class="line"><a id="l01178" name="l01178"></a><span class="lineno"> 1178</span><span class="comment">         * be destroyed here would cause it to try to join thread Ws which would deadlock; we&#39;d be breaking the</span></div>
+<div class="line"><a id="l01179" name="l01179"></a><span class="lineno"> 1179</span><span class="comment">         * contract to never destroy Server_session from its own handler.  So hand it off to this very-idle thread</span></div>
+<div class="line"><a id="l01180" name="l01180"></a><span class="lineno"> 1180</span><span class="comment">         * to do it asynchronously.  (It is alive: dtor_stop_accepting() destroys it only after every thread Ws is</span></div>
+<div class="line"><a id="l01181" name="l01181"></a><span class="lineno"> 1181</span><span class="comment">         * joined.) */</span></div>
+<div class="line"><a id="l01182" name="l01182"></a><span class="lineno"> 1182</span>        m_state-&gt;m_incomplete_session_graveyard-&gt;post([incomplete_session = std::move(incomplete_session)]</div>
+<div class="line"><a id="l01183" name="l01183"></a><span class="lineno"> 1183</span>                                                        () <span class="keyword">mutable</span></div>
+<div class="line"><a id="l01184" name="l01184"></a><span class="lineno"> 1184</span>        {</div>
+<div class="line"><a id="l01185" name="l01185"></a><span class="lineno"> 1185</span>          <span class="comment">// That&#39;s that.  ~Server_session() will run here:</span></div>
+<div class="line"><a id="l01186" name="l01186"></a><span class="lineno"> 1186</span>          incomplete_session.reset(); <span class="comment">// Just in case compiler wants to warn about unused-var or optimize it away...?</span></div>
+<div class="line"><a id="l01187" name="l01187"></a><span class="lineno"> 1187</span>        });</div>
+<div class="line"><a id="l01188" name="l01188"></a><span class="lineno"> 1188</span>        <span class="comment">// incomplete_session (the shared_ptr) is hosed at this point.</span></div>
+<div class="line"><a id="l01189" name="l01189"></a><span class="lineno"> 1189</span>        assert((!incomplete_session) &amp;&amp; <span class="stringliteral">&quot;It should&#39;ve been nullified by being moved-from into the captures.&quot;</span>);</div>
+<div class="line"><a id="l01190" name="l01190"></a><span class="lineno"> 1190</span> </div>
+<div class="line"><a id="l01191" name="l01191"></a><span class="lineno"> 1191</span>        <span class="comment">/* As in the acceptor failure case above just forward it to handler.  All the same comments apply,</span></div>
+<div class="line"><a id="l01192" name="l01192"></a><span class="lineno"> 1192</span><span class="comment">         * except there is no subtlety about operation-aborted coming from outside ipc::session.</span></div>
+<div class="line"><a id="l01193" name="l01193"></a><span class="lineno"> 1193</span><span class="comment">         * If you change this, please consider synchronizing with the async_accept() handler above. */</span></div>
+<div class="line"><a id="l01194" name="l01194"></a><span class="lineno"> 1194</span>        on_done_func(async_err_code);</div>
+<div class="line"><a id="l01195" name="l01195"></a><span class="lineno"> 1195</span>      }</div>
+<div class="line"><a id="l01196" name="l01196"></a><span class="lineno"> 1196</span>      <span class="keywordflow">else</span> <span class="comment">// if (!async_err_code)</span></div>
+<div class="line"><a id="l01197" name="l01197"></a><span class="lineno"> 1197</span>      {</div>
+<div class="line"><a id="l01198" name="l01198"></a><span class="lineno"> 1198</span>        assert(incomplete_session);</div>
+<div class="line"><a id="l01199" name="l01199"></a><span class="lineno"> 1199</span> </div>
+<div class="line"><a id="l01200" name="l01200"></a><span class="lineno"> 1200</span>        <span class="comment">// Yay!  Give it to the user.</span></div>
+<div class="line"><a id="l01201" name="l01201"></a><span class="lineno"> 1201</span>        FLOW_LOG_INFO(<span class="stringliteral">&quot;Session acceptor [&quot;</span> &lt;&lt; *<span class="keyword">this</span> &lt;&lt; <span class="stringliteral">&quot;]: Async-accept request: Successfully resulted in logged-in &quot;</span></div>
+<div class="line"><a id="l01202" name="l01202"></a><span class="lineno"> 1202</span>                      <span class="stringliteral">&quot;server session [&quot;</span> &lt;&lt; *incomplete_session &lt;&lt; <span class="stringliteral">&quot;].  Feeding to user via callback.&quot;</span>);</div>
+<div class="line"><a id="l01203" name="l01203"></a><span class="lineno"> 1203</span> </div>
+<div class="line"><a id="l01204" name="l01204"></a><span class="lineno"> 1204</span>        <span class="comment">// Only now do we touch the out-args (see log_in_out_args comment above).</span></div>
+<div class="line"><a id="l01205" name="l01205"></a><span class="lineno"> 1205</span>        <span class="keywordflow">if</span> (init_channels_by_srv_req)</div>
 <div class="line"><a id="l01206" name="l01206"></a><span class="lineno"> 1206</span>        {</div>
-<div class="line"><a id="l01207" name="l01207"></a><span class="lineno"> 1207</span>          *init_channels_by_cli_req = std::move(log_in_out_args-&gt;m_init_channels_by_cli_req);</div>
+<div class="line"><a id="l01207" name="l01207"></a><span class="lineno"> 1207</span>          *init_channels_by_srv_req = std::move(log_in_out_args-&gt;m_init_channels_by_srv_req);</div>
 <div class="line"><a id="l01208" name="l01208"></a><span class="lineno"> 1208</span>        }</div>
-<div class="line"><a id="l01209" name="l01209"></a><span class="lineno"> 1209</span>        *target_session = std::move(*incomplete_session);</div>
-<div class="line"><a id="l01210" name="l01210"></a><span class="lineno"> 1210</span>        <span class="comment">// *incomplete_session is now as-if default-cted.</span></div>
-<div class="line"><a id="l01211" name="l01211"></a><span class="lineno"> 1211</span> </div>
-<div class="line"><a id="l01212" name="l01212"></a><span class="lineno"> 1212</span>        on_done_func(async_err_code); <span class="comment">// Pass in Error_code{}.</span></div>
-<div class="line"><a id="l01213" name="l01213"></a><span class="lineno"> 1213</span>        FLOW_LOG_TRACE(<span class="stringliteral">&quot;Handler finished.&quot;</span>);</div>
-<div class="line"><a id="l01214" name="l01214"></a><span class="lineno"> 1214</span> </div>
-<div class="line"><a id="l01215" name="l01215"></a><span class="lineno"> 1215</span>        <span class="comment">/* (incomplete_session -- our ref, now the last -- is destroyed when we return, in thread Ws.  That is fine:</span></div>
-<div class="line"><a id="l01216" name="l01216"></a><span class="lineno"> 1216</span><span class="comment">         * *incomplete_session is as-if default-cted (no impl), so its dtor joins nothing and touches nothing of</span></div>
-<div class="line"><a id="l01217" name="l01217"></a><span class="lineno"> 1217</span><span class="comment">         * ours.) */</span></div>
-<div class="line"><a id="l01218" name="l01218"></a><span class="lineno"> 1218</span>      } <span class="comment">// else // if (!async_err_code)</span></div>
+<div class="line"><a id="l01209" name="l01209"></a><span class="lineno"> 1209</span>        <span class="keywordflow">if</span> (mdt_from_cli_or_null)</div>
+<div class="line"><a id="l01210" name="l01210"></a><span class="lineno"> 1210</span>        {</div>
+<div class="line"><a id="l01211" name="l01211"></a><span class="lineno"> 1211</span>          *mdt_from_cli_or_null = std::move(log_in_out_args-&gt;m_mdt_from_cli);</div>
+<div class="line"><a id="l01212" name="l01212"></a><span class="lineno"> 1212</span>        }</div>
+<div class="line"><a id="l01213" name="l01213"></a><span class="lineno"> 1213</span>        <span class="keywordflow">if</span> (init_channels_by_cli_req)</div>
+<div class="line"><a id="l01214" name="l01214"></a><span class="lineno"> 1214</span>        {</div>
+<div class="line"><a id="l01215" name="l01215"></a><span class="lineno"> 1215</span>          *init_channels_by_cli_req = std::move(log_in_out_args-&gt;m_init_channels_by_cli_req);</div>
+<div class="line"><a id="l01216" name="l01216"></a><span class="lineno"> 1216</span>        }</div>
+<div class="line"><a id="l01217" name="l01217"></a><span class="lineno"> 1217</span>        *target_session = std::move(*incomplete_session);</div>
+<div class="line"><a id="l01218" name="l01218"></a><span class="lineno"> 1218</span>        <span class="comment">// *incomplete_session is now as-if default-cted.</span></div>
 <div class="line"><a id="l01219" name="l01219"></a><span class="lineno"> 1219</span> </div>
-<div class="line"><a id="l01220" name="l01220"></a><span class="lineno"> 1220</span>      <span class="comment">// As the very last act of a not-shutting_down path do the following; after, `*this` may be destroyed at any time.</span></div>
-<div class="line"><a id="l01221" name="l01221"></a><span class="lineno"> 1221</span>      <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a5e864e857a767101ed964f532b06acd4">Lock_guard</a> incomplete_sessions_lock{m_state-&gt;m_mutex};</div>
-<div class="line"><a id="l01222" name="l01222"></a><span class="lineno"> 1222</span>      <span class="keywordflow">if</span> (--m_state-&gt;m_n_handlers_active == 0)</div>
-<div class="line"><a id="l01223" name="l01223"></a><span class="lineno"> 1223</span>      {</div>
-<div class="line"><a id="l01224" name="l01224"></a><span class="lineno"> 1224</span>        m_state-&gt;m_handlers_done.notify_all();</div>
-<div class="line"><a id="l01225" name="l01225"></a><span class="lineno"> 1225</span>      }</div>
-<div class="line"><a id="l01226" name="l01226"></a><span class="lineno"> 1226</span>    }); <span class="comment">// incomplete_session-&gt;async_accept_log_in()</span></div>
-<div class="line"><a id="l01227" name="l01227"></a><span class="lineno"> 1227</span>  }); <span class="comment">// m_master_sock_acceptor-&gt;async_accept()</span></div>
-<div class="line"><a id="l01228" name="l01228"></a><span class="lineno"> 1228</span>} <span class="comment">// Session_server_impl::async_accept()</span></div>
-<div class="line"><a id="l01229" name="l01229"></a><span class="lineno"> 1229</span> </div>
-<div class="line"><a id="l01230" name="l01230"></a><span class="lineno"> 1230</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
-<div class="line"><a id="l01231" name="l01231"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#accb87b3e54064a37cdf73d542121bd9a"> 1231</a></span><span class="keywordtype">size_t</span> CLASS_SESSION_SERVER_IMPL::mq_msg_size_limit()<span class="keyword"> const</span></div>
-<div class="line"><a id="l01232" name="l01232"></a><span class="lineno"> 1232</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l01233" name="l01233"></a><span class="lineno"> 1233</span>  <span class="keyword">static_assert</span>(Server_session_obj::S_MQS_ENABLED,</div>
-<div class="line"><a id="l01234" name="l01234"></a><span class="lineno"> 1234</span>                <span class="stringliteral">&quot;Nonsensical to call this for a Session_server concrete type that is not MQ-enabled.&quot;</span>);</div>
-<div class="line"><a id="l01235" name="l01235"></a><span class="lineno"> 1235</span> </div>
-<div class="line"><a id="l01236" name="l01236"></a><span class="lineno"> 1236</span>  <span class="keywordflow">return</span> m_mq_msg_size_limit;</div>
-<div class="line"><a id="l01237" name="l01237"></a><span class="lineno"> 1237</span>}</div>
-<div class="line"><a id="l01238" name="l01238"></a><span class="lineno"> 1238</span> </div>
-<div class="line"><a id="l01239" name="l01239"></a><span class="lineno"> 1239</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
-<div class="line"><a id="l01240" name="l01240"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#a459aa0be5daeafd2781c0e82654efbec"> 1240</a></span><span class="keywordtype">void</span> CLASS_SESSION_SERVER_IMPL::mq_msg_size_limit(<span class="keywordtype">size_t</span> limit)</div>
-<div class="line"><a id="l01241" name="l01241"></a><span class="lineno"> 1241</span>{</div>
-<div class="line"><a id="l01242" name="l01242"></a><span class="lineno"> 1242</span>  <span class="keyword">static_assert</span>(Server_session_obj::S_MQS_ENABLED,</div>
-<div class="line"><a id="l01243" name="l01243"></a><span class="lineno"> 1243</span>                <span class="stringliteral">&quot;Nonsensical to call this for a Session_server concrete type that is not MQ-enabled.&quot;</span>);</div>
-<div class="line"><a id="l01244" name="l01244"></a><span class="lineno"> 1244</span> </div>
-<div class="line"><a id="l01245" name="l01245"></a><span class="lineno"> 1245</span>  <span class="keyword">const</span> <span class="keyword">auto</span> prev_limit = m_mq_msg_size_limit;</div>
-<div class="line"><a id="l01246" name="l01246"></a><span class="lineno"> 1246</span>  m_mq_msg_size_limit = flow::util::round_to_multiple(limit, flow::util::max_align_sz());</div>
-<div class="line"><a id="l01247" name="l01247"></a><span class="lineno"> 1247</span>  <span class="comment">/* Rounding it to the &quot;worst&quot; possible alignment might prevent some annoying pain in various places, like</span></div>
-<div class="line"><a id="l01248" name="l01248"></a><span class="lineno"> 1248</span><span class="comment">   * interaction with capnp segment sizes and who knows what else.  Really can&#39;t hurt.  (x86-64 =&gt; this is 16 BTW.) */</span></div>
-<div class="line"><a id="l01249" name="l01249"></a><span class="lineno"> 1249</span> </div>
-<div class="line"><a id="l01250" name="l01250"></a><span class="lineno"> 1250</span>  FLOW_LOG_INFO(<span class="stringliteral">&quot;MQ msg-size limit changed via user call: [&quot;</span> &lt;&lt; prev_limit &lt;&lt; <span class="stringliteral">&quot;] =&gt; round-up[&quot;</span> &lt;&lt; limit &lt;&lt; <span class="stringliteral">&quot;] = &quot;</span></div>
-<div class="line"><a id="l01251" name="l01251"></a><span class="lineno"> 1251</span>                <span class="stringliteral">&quot;[&quot;</span> &lt;&lt; m_mq_msg_size_limit &lt;&lt; <span class="stringliteral">&quot;]; 0 = we choose based on best struc::Channel perf.  &quot;</span></div>
-<div class="line"><a id="l01252" name="l01252"></a><span class="lineno"> 1252</span>                <span class="stringliteral">&quot;This affects sessions from subsequent async_accept()s; existing ones keep their values.&quot;</span>);</div>
-<div class="line"><a id="l01253" name="l01253"></a><span class="lineno"> 1253</span>}</div>
-<div class="line"><a id="l01254" name="l01254"></a><span class="lineno"> 1254</span> </div>
-<div class="line"><a id="l01255" name="l01255"></a><span class="lineno"> 1255</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
-<div class="line"><a id="l01256" name="l01256"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#a2a3c0c330d477176b714a9920196775d"> 1256</a></span><span class="keywordtype">void</span> CLASS_SESSION_SERVER_IMPL::to_ostream(std::ostream* os)<span class="keyword"> const</span></div>
-<div class="line"><a id="l01257" name="l01257"></a><span class="lineno"> 1257</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l01258" name="l01258"></a><span class="lineno"> 1258</span>  *os &lt;&lt; <span class="charliteral">&#39;[&#39;</span> &lt;&lt; m_srv_app_ref &lt;&lt; <span class="stringliteral">&quot;]@&quot;</span> &lt;&lt; <span class="keyword">static_cast&lt;</span><span class="keyword">const </span><span class="keywordtype">void</span>*<span class="keyword">&gt;</span>(<span class="keyword">this</span>);</div>
-<div class="line"><a id="l01259" name="l01259"></a><span class="lineno"> 1259</span>}</div>
-<div class="line"><a id="l01260" name="l01260"></a><span class="lineno"> 1260</span> </div>
-<div class="line"><a id="l01261" name="l01261"></a><span class="lineno"> 1261</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
-<div class="line"><a id="l01262" name="l01262"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#ad7cd4d77db826af9fe39c17e8ee7ca37"> 1262</a></span><span class="keyword">typename</span> CLASS_SESSION_SERVER_IMPL::Session_server_obj* CLASS_SESSION_SERVER_IMPL::this_session_srv()</div>
-<div class="line"><a id="l01263" name="l01263"></a><span class="lineno"> 1263</span>{</div>
-<div class="line"><a id="l01264" name="l01264"></a><span class="lineno"> 1264</span>  <span class="keywordflow">return</span> m_this_session_srv;</div>
-<div class="line"><a id="l01265" name="l01265"></a><span class="lineno"> 1265</span>}</div>
-<div class="line"><a id="l01266" name="l01266"></a><span class="lineno"> 1266</span> </div>
-<div class="line"><a id="l01267" name="l01267"></a><span class="lineno"> 1267</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
-<div class="line"><a id="l01268" name="l01268"></a><span class="lineno"> 1268</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Task&gt;</div>
-<div class="line"><a id="l01269" name="l01269"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#a40fca0b878f9150f5f7db55768da45ad"> 1269</a></span><span class="keywordtype">void</span> CLASS_SESSION_SERVER_IMPL::sub_class_set_deinit_func(<a class="code hl_typedef" href="namespaceipc_1_1util.html#a31e67d3a017477a04b313927e2f2c733">Task</a>&amp;&amp; task)</div>
-<div class="line"><a id="l01270" name="l01270"></a><span class="lineno"> 1270</span>{</div>
-<div class="line"><a id="l01271" name="l01271"></a><span class="lineno"> 1271</span>  m_deinit_func_or_empty = std::move(task);</div>
-<div class="line"><a id="l01272" name="l01272"></a><span class="lineno"> 1272</span>}</div>
-<div class="line"><a id="l01273" name="l01273"></a><span class="lineno"> 1273</span> </div>
-<div class="line"><a id="l01274" name="l01274"></a><span class="lineno"> 1274</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
-<div class="line"><a id="l01275" name="l01275"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#a5fc42e333522f7b1ed11fbff4ae72e5c"> 1275</a></span>std::ostream&amp; <a class="code hl_function" href="namespaceipc_1_1transport_1_1asio__local__stream__socket.html#a4ef76b16be92ad2d7ec1a0938e8365c9">operator&lt;&lt;</a>(std::ostream&amp; os,</div>
-<div class="line"><a id="l01276" name="l01276"></a><span class="lineno"> 1276</span>                         <span class="keyword">const</span> <a class="code hl_define" href="session__server__impl_8hpp.html#afb6afd5f56bebcabd155f3c1def7f180">CLASS_SESSION_SERVER_IMPL</a>&amp; val)</div>
-<div class="line"><a id="l01277" name="l01277"></a><span class="lineno"> 1277</span>{</div>
-<div class="line"><a id="l01278" name="l01278"></a><span class="lineno"> 1278</span>  val.to_ostream(&amp;os);</div>
-<div class="line"><a id="l01279" name="l01279"></a><span class="lineno"> 1279</span>  <span class="keywordflow">return</span> os;</div>
+<div class="line"><a id="l01220" name="l01220"></a><span class="lineno"> 1220</span>        on_done_func(async_err_code); <span class="comment">// Pass in Error_code{}.</span></div>
+<div class="line"><a id="l01221" name="l01221"></a><span class="lineno"> 1221</span>        FLOW_LOG_TRACE(<span class="stringliteral">&quot;Handler finished.&quot;</span>);</div>
+<div class="line"><a id="l01222" name="l01222"></a><span class="lineno"> 1222</span> </div>
+<div class="line"><a id="l01223" name="l01223"></a><span class="lineno"> 1223</span>        <span class="comment">/* (incomplete_session -- our ref, now the last -- is destroyed when we return, in thread Ws.  That is fine:</span></div>
+<div class="line"><a id="l01224" name="l01224"></a><span class="lineno"> 1224</span><span class="comment">         * *incomplete_session is as-if default-cted (no impl), so its dtor joins nothing and touches nothing of</span></div>
+<div class="line"><a id="l01225" name="l01225"></a><span class="lineno"> 1225</span><span class="comment">         * ours.) */</span></div>
+<div class="line"><a id="l01226" name="l01226"></a><span class="lineno"> 1226</span>      } <span class="comment">// else // if (!async_err_code)</span></div>
+<div class="line"><a id="l01227" name="l01227"></a><span class="lineno"> 1227</span> </div>
+<div class="line"><a id="l01228" name="l01228"></a><span class="lineno"> 1228</span>      <span class="comment">// As the very last act of a not-shutting_down path do the following; after, `*this` may be destroyed at any time.</span></div>
+<div class="line"><a id="l01229" name="l01229"></a><span class="lineno"> 1229</span>      <a class="code hl_typedef" href="classipc_1_1session_1_1Session__server__impl.html#a5e864e857a767101ed964f532b06acd4">Lock_guard</a> incomplete_sessions_lock{m_state-&gt;m_mutex};</div>
+<div class="line"><a id="l01230" name="l01230"></a><span class="lineno"> 1230</span>      <span class="keywordflow">if</span> (--m_state-&gt;m_n_handlers_active == 0)</div>
+<div class="line"><a id="l01231" name="l01231"></a><span class="lineno"> 1231</span>      {</div>
+<div class="line"><a id="l01232" name="l01232"></a><span class="lineno"> 1232</span>        m_state-&gt;m_handlers_done.notify_all();</div>
+<div class="line"><a id="l01233" name="l01233"></a><span class="lineno"> 1233</span>      }</div>
+<div class="line"><a id="l01234" name="l01234"></a><span class="lineno"> 1234</span>    }); <span class="comment">// incomplete_session-&gt;async_accept_log_in()</span></div>
+<div class="line"><a id="l01235" name="l01235"></a><span class="lineno"> 1235</span>  }); <span class="comment">// m_master_sock_acceptor-&gt;async_accept()</span></div>
+<div class="line"><a id="l01236" name="l01236"></a><span class="lineno"> 1236</span>} <span class="comment">// Session_server_impl::async_accept()</span></div>
+<div class="line"><a id="l01237" name="l01237"></a><span class="lineno"> 1237</span> </div>
+<div class="line"><a id="l01238" name="l01238"></a><span class="lineno"> 1238</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
+<div class="line"><a id="l01239" name="l01239"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#accb87b3e54064a37cdf73d542121bd9a"> 1239</a></span><span class="keywordtype">size_t</span> CLASS_SESSION_SERVER_IMPL::mq_msg_size_limit()<span class="keyword"> const</span></div>
+<div class="line"><a id="l01240" name="l01240"></a><span class="lineno"> 1240</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l01241" name="l01241"></a><span class="lineno"> 1241</span>  <span class="keyword">static_assert</span>(Server_session_obj::S_MQS_ENABLED,</div>
+<div class="line"><a id="l01242" name="l01242"></a><span class="lineno"> 1242</span>                <span class="stringliteral">&quot;Nonsensical to call this for a Session_server concrete type that is not MQ-enabled.&quot;</span>);</div>
+<div class="line"><a id="l01243" name="l01243"></a><span class="lineno"> 1243</span> </div>
+<div class="line"><a id="l01244" name="l01244"></a><span class="lineno"> 1244</span>  <span class="keywordflow">return</span> m_mq_msg_size_limit;</div>
+<div class="line"><a id="l01245" name="l01245"></a><span class="lineno"> 1245</span>}</div>
+<div class="line"><a id="l01246" name="l01246"></a><span class="lineno"> 1246</span> </div>
+<div class="line"><a id="l01247" name="l01247"></a><span class="lineno"> 1247</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
+<div class="line"><a id="l01248" name="l01248"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#a459aa0be5daeafd2781c0e82654efbec"> 1248</a></span><span class="keywordtype">void</span> CLASS_SESSION_SERVER_IMPL::mq_msg_size_limit(<span class="keywordtype">size_t</span> limit)</div>
+<div class="line"><a id="l01249" name="l01249"></a><span class="lineno"> 1249</span>{</div>
+<div class="line"><a id="l01250" name="l01250"></a><span class="lineno"> 1250</span>  <span class="keyword">static_assert</span>(Server_session_obj::S_MQS_ENABLED,</div>
+<div class="line"><a id="l01251" name="l01251"></a><span class="lineno"> 1251</span>                <span class="stringliteral">&quot;Nonsensical to call this for a Session_server concrete type that is not MQ-enabled.&quot;</span>);</div>
+<div class="line"><a id="l01252" name="l01252"></a><span class="lineno"> 1252</span> </div>
+<div class="line"><a id="l01253" name="l01253"></a><span class="lineno"> 1253</span>  <span class="keyword">const</span> <span class="keyword">auto</span> prev_limit = m_mq_msg_size_limit;</div>
+<div class="line"><a id="l01254" name="l01254"></a><span class="lineno"> 1254</span>  m_mq_msg_size_limit = flow::util::round_to_multiple(limit, flow::util::max_align_sz());</div>
+<div class="line"><a id="l01255" name="l01255"></a><span class="lineno"> 1255</span>  <span class="comment">/* Rounding it to the &quot;worst&quot; possible alignment might prevent some annoying pain in various places, like</span></div>
+<div class="line"><a id="l01256" name="l01256"></a><span class="lineno"> 1256</span><span class="comment">   * interaction with capnp segment sizes and who knows what else.  Really can&#39;t hurt.  (x86-64 =&gt; this is 16 BTW.) */</span></div>
+<div class="line"><a id="l01257" name="l01257"></a><span class="lineno"> 1257</span> </div>
+<div class="line"><a id="l01258" name="l01258"></a><span class="lineno"> 1258</span>  FLOW_LOG_INFO(<span class="stringliteral">&quot;MQ msg-size limit changed via user call: [&quot;</span> &lt;&lt; prev_limit &lt;&lt; <span class="stringliteral">&quot;] =&gt; round-up[&quot;</span> &lt;&lt; limit &lt;&lt; <span class="stringliteral">&quot;] = &quot;</span></div>
+<div class="line"><a id="l01259" name="l01259"></a><span class="lineno"> 1259</span>                <span class="stringliteral">&quot;[&quot;</span> &lt;&lt; m_mq_msg_size_limit &lt;&lt; <span class="stringliteral">&quot;]; 0 = we choose based on best struc::Channel perf.  &quot;</span></div>
+<div class="line"><a id="l01260" name="l01260"></a><span class="lineno"> 1260</span>                <span class="stringliteral">&quot;This affects sessions from subsequent async_accept()s; existing ones keep their values.&quot;</span>);</div>
+<div class="line"><a id="l01261" name="l01261"></a><span class="lineno"> 1261</span>}</div>
+<div class="line"><a id="l01262" name="l01262"></a><span class="lineno"> 1262</span> </div>
+<div class="line"><a id="l01263" name="l01263"></a><span class="lineno"> 1263</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
+<div class="line"><a id="l01264" name="l01264"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#a2a3c0c330d477176b714a9920196775d"> 1264</a></span><span class="keywordtype">void</span> CLASS_SESSION_SERVER_IMPL::to_ostream(std::ostream* os)<span class="keyword"> const</span></div>
+<div class="line"><a id="l01265" name="l01265"></a><span class="lineno"> 1265</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l01266" name="l01266"></a><span class="lineno"> 1266</span>  *os &lt;&lt; <span class="charliteral">&#39;[&#39;</span> &lt;&lt; m_srv_app_ref &lt;&lt; <span class="stringliteral">&quot;]@&quot;</span> &lt;&lt; <span class="keyword">static_cast&lt;</span><span class="keyword">const </span><span class="keywordtype">void</span>*<span class="keyword">&gt;</span>(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l01267" name="l01267"></a><span class="lineno"> 1267</span>}</div>
+<div class="line"><a id="l01268" name="l01268"></a><span class="lineno"> 1268</span> </div>
+<div class="line"><a id="l01269" name="l01269"></a><span class="lineno"> 1269</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
+<div class="line"><a id="l01270" name="l01270"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#ad7cd4d77db826af9fe39c17e8ee7ca37"> 1270</a></span><span class="keyword">typename</span> CLASS_SESSION_SERVER_IMPL::Session_server_obj* CLASS_SESSION_SERVER_IMPL::this_session_srv()</div>
+<div class="line"><a id="l01271" name="l01271"></a><span class="lineno"> 1271</span>{</div>
+<div class="line"><a id="l01272" name="l01272"></a><span class="lineno"> 1272</span>  <span class="keywordflow">return</span> m_this_session_srv;</div>
+<div class="line"><a id="l01273" name="l01273"></a><span class="lineno"> 1273</span>}</div>
+<div class="line"><a id="l01274" name="l01274"></a><span class="lineno"> 1274</span> </div>
+<div class="line"><a id="l01275" name="l01275"></a><span class="lineno"> 1275</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
+<div class="line"><a id="l01276" name="l01276"></a><span class="lineno"> 1276</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Task&gt;</div>
+<div class="line"><a id="l01277" name="l01277"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#a40fca0b878f9150f5f7db55768da45ad"> 1277</a></span><span class="keywordtype">void</span> CLASS_SESSION_SERVER_IMPL::sub_class_set_deinit_func(<a class="code hl_typedef" href="namespaceipc_1_1util.html#a31e67d3a017477a04b313927e2f2c733">Task</a>&amp;&amp; task)</div>
+<div class="line"><a id="l01278" name="l01278"></a><span class="lineno"> 1278</span>{</div>
+<div class="line"><a id="l01279" name="l01279"></a><span class="lineno"> 1279</span>  m_deinit_func_or_empty = std::move(task);</div>
 <div class="line"><a id="l01280" name="l01280"></a><span class="lineno"> 1280</span>}</div>
 <div class="line"><a id="l01281" name="l01281"></a><span class="lineno"> 1281</span> </div>
-<div class="line"><a id="l01282" name="l01282"></a><span class="lineno"> 1282</span><span class="preprocessor">#undef CLASS_SESSION_SERVER_IMPL</span></div>
-<div class="line"><a id="l01283" name="l01283"></a><span class="lineno"> 1283</span><span class="preprocessor">#undef TEMPLATE_SESSION_SERVER_IMPL</span></div>
-<div class="line"><a id="l01284" name="l01284"></a><span class="lineno"> 1284</span> </div>
-<div class="line"><a id="l01285" name="l01285"></a><span class="lineno"> 1285</span>} <span class="comment">// namespace ipc::session</span></div>
+<div class="line"><a id="l01282" name="l01282"></a><span class="lineno"> 1282</span><a class="code hl_define" href="session__server__impl_8hpp.html#ac0975eaa72bec0cc17ccbf062e6785a1">TEMPLATE_SESSION_SERVER_IMPL</a></div>
+<div class="line"><a id="l01283" name="l01283"></a><span class="lineno"><a class="line" href="classipc_1_1session_1_1Session__server__impl.html#a5fc42e333522f7b1ed11fbff4ae72e5c"> 1283</a></span>std::ostream&amp; <a class="code hl_function" href="namespaceipc_1_1transport_1_1asio__local__stream__socket.html#a4ef76b16be92ad2d7ec1a0938e8365c9">operator&lt;&lt;</a>(std::ostream&amp; os,</div>
+<div class="line"><a id="l01284" name="l01284"></a><span class="lineno"> 1284</span>                         <span class="keyword">const</span> <a class="code hl_define" href="session__server__impl_8hpp.html#afb6afd5f56bebcabd155f3c1def7f180">CLASS_SESSION_SERVER_IMPL</a>&amp; val)</div>
+<div class="line"><a id="l01285" name="l01285"></a><span class="lineno"> 1285</span>{</div>
+<div class="line"><a id="l01286" name="l01286"></a><span class="lineno"> 1286</span>  val.to_ostream(&amp;os);</div>
+<div class="line"><a id="l01287" name="l01287"></a><span class="lineno"> 1287</span>  <span class="keywordflow">return</span> os;</div>
+<div class="line"><a id="l01288" name="l01288"></a><span class="lineno"> 1288</span>}</div>
+<div class="line"><a id="l01289" name="l01289"></a><span class="lineno"> 1289</span> </div>
+<div class="line"><a id="l01290" name="l01290"></a><span class="lineno"> 1290</span><span class="preprocessor">#undef CLASS_SESSION_SERVER_IMPL</span></div>
+<div class="line"><a id="l01291" name="l01291"></a><span class="lineno"> 1291</span><span class="preprocessor">#undef TEMPLATE_SESSION_SERVER_IMPL</span></div>
+<div class="line"><a id="l01292" name="l01292"></a><span class="lineno"> 1292</span> </div>
+<div class="line"><a id="l01293" name="l01293"></a><span class="lineno"> 1293</span>} <span class="comment">// namespace ipc::session</span></div>
 <div class="ttc" id="aapp_8hpp_html"><div class="ttname"><a href="app_8hpp.html">app.hpp</a></div></div>
 <div class="ttc" id="ablob__stream__mq_8hpp_html"><div class="ttname"><a href="blob__stream__mq_8hpp.html">blob_stream_mq.hpp</a></div></div>
 <div class="ttc" id="aclassipc_1_1session_1_1Server__session__mv_html"><div class="ttname"><a href="classipc_1_1session_1_1Server__session__mv.html">ipc::session::Server_session_mv&lt; Server_session_impl&lt; MQ_TYPE_OR_NONE, TRANSMIT_NATIVE_HANDLES, Mdt_payload &gt; &gt;</a></div></div>
@@ -1362,14 +1370,14 @@ $(function() {
 <div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a0009247dd98ec58b22040d1c65bb5a54"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a0009247dd98ec58b22040d1c65bb5a54">ipc::session::Session_server_impl::Server_session_obj</a></div><div class="ttdeci">Server_session_t Server_session_obj</div><div class="ttdoc">Useful short-hand for the concrete Server_session type emitted by async_accept().</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00175">session_server_impl.hpp:175</a></div></div>
 <div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a03bd54647454e35207e5602eb68181cb"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a03bd54647454e35207e5602eb68181cb">ipc::session::Session_server_impl::m_mq_msg_size_limit</a></div><div class="ttdeci">size_t m_mq_msg_size_limit</div><div class="ttdoc">See mq_msg_size_limit(); starts at zero but can be overridden to another value and/or back to zero vi...</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00478">session_server_impl.hpp:478</a></div></div>
 <div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a1c15765a6ee7096e1d13b8c25e92c2e2"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a1c15765a6ee7096e1d13b8c25e92c2e2">ipc::session::Session_server_impl::Incomplete_session</a></div><div class="ttdeci">boost::shared_ptr&lt; Server_session_obj &gt; Incomplete_session</div><div class="ttdoc">Internally used ref-counted handle to a Server_session_obj, suitable for capturing and passing around...</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00383">session_server_impl.hpp:383</a></div></div>
-<div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a2a3c0c330d477176b714a9920196775d"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a2a3c0c330d477176b714a9920196775d">ipc::session::Session_server_impl::to_ostream</a></div><div class="ttdeci">void to_ostream(std::ostream *os) const</div><div class="ttdoc">See Session_server method.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l01256">session_server_impl.hpp:1256</a></div></div>
-<div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a40fca0b878f9150f5f7db55768da45ad"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a40fca0b878f9150f5f7db55768da45ad">ipc::session::Session_server_impl::sub_class_set_deinit_func</a></div><div class="ttdeci">void sub_class_set_deinit_func(Task &amp;&amp;task)</div><div class="ttdoc">Utility for sub-classes: ensures that task() is invoked near the end of *this dtor's execution,...</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l01269">session_server_impl.hpp:1269</a></div></div>
-<div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a459aa0be5daeafd2781c0e82654efbec"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a459aa0be5daeafd2781c0e82654efbec">ipc::session::Session_server_impl::mq_msg_size_limit</a></div><div class="ttdeci">void mq_msg_size_limit(size_t limit)</div><div class="ttdoc">See Session_server method.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l01240">session_server_impl.hpp:1240</a></div></div>
+<div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a2a3c0c330d477176b714a9920196775d"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a2a3c0c330d477176b714a9920196775d">ipc::session::Session_server_impl::to_ostream</a></div><div class="ttdeci">void to_ostream(std::ostream *os) const</div><div class="ttdoc">See Session_server method.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l01264">session_server_impl.hpp:1264</a></div></div>
+<div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a40fca0b878f9150f5f7db55768da45ad"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a40fca0b878f9150f5f7db55768da45ad">ipc::session::Session_server_impl::sub_class_set_deinit_func</a></div><div class="ttdeci">void sub_class_set_deinit_func(Task &amp;&amp;task)</div><div class="ttdoc">Utility for sub-classes: ensures that task() is invoked near the end of *this dtor's execution,...</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l01277">session_server_impl.hpp:1277</a></div></div>
+<div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a459aa0be5daeafd2781c0e82654efbec"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a459aa0be5daeafd2781c0e82654efbec">ipc::session::Session_server_impl::mq_msg_size_limit</a></div><div class="ttdeci">void mq_msg_size_limit(size_t limit)</div><div class="ttdoc">See Session_server method.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l01248">session_server_impl.hpp:1248</a></div></div>
 <div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a47625f247dea35cf276d31c039c6bf0c"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a47625f247dea35cf276d31c039c6bf0c">ipc::session::Session_server_impl::Session_server_obj</a></div><div class="ttdeci">Session_server_t Session_server_obj</div><div class="ttdoc">See this_session_srv().</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00172">session_server_impl.hpp:172</a></div></div>
 <div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a5286c0f847ccf7e62d87c088e7be32e0"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a5286c0f847ccf7e62d87c088e7be32e0">ipc::session::Session_server_impl::Incomplete_sessions</a></div><div class="ttdeci">boost::unordered_set&lt; Incomplete_session &gt; Incomplete_sessions</div><div class="ttdoc">Short-hand for set of Incomplete_session, with fast insertion and removal by key Incomplete_session i...</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00392">session_server_impl.hpp:392</a></div></div>
 <div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a5e864e857a767101ed964f532b06acd4"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a5e864e857a767101ed964f532b06acd4">ipc::session::Session_server_impl::Lock_guard</a></div><div class="ttdeci">flow::util::Lock_guard&lt; Mutex &gt; Lock_guard</div><div class="ttdoc">Short-hand for Mutex lock.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00398">session_server_impl.hpp:398</a></div></div>
-<div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a60ec88b23d73c354959a1e11636dc717"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a60ec88b23d73c354959a1e11636dc717">ipc::session::Session_server_impl::async_accept</a></div><div class="ttdeci">void async_accept(Server_session_obj *target_session, Channels *init_channels_by_srv_req, Mdt_reader_ptr *mdt_from_cli_or_null, Channels *init_channels_by_cli_req, N_init_channels_by_srv_req_func &amp;&amp;n_init_channels_by_srv_req_func, Mdt_load_func &amp;&amp;mdt_load_func, Task_err &amp;&amp;on_done_func)</div><div class="ttdoc">See Session_server method.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00955">session_server_impl.hpp:955</a></div></div>
-<div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a6ffd7553dc44f6dd3e4381369853bc6b"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a6ffd7553dc44f6dd3e4381369853bc6b">ipc::session::Session_server_impl::dtor_stop_accepting</a></div><div class="ttdeci">void dtor_stop_accepting()</div><div class="ttdoc">Synchronously stops all async_accept() activity, the post-condition being that no internal handler – ...</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00896">session_server_impl.hpp:896</a></div></div>
+<div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a60ec88b23d73c354959a1e11636dc717"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a60ec88b23d73c354959a1e11636dc717">ipc::session::Session_server_impl::async_accept</a></div><div class="ttdeci">void async_accept(Server_session_obj *target_session, Channels *init_channels_by_srv_req, Mdt_reader_ptr *mdt_from_cli_or_null, Channels *init_channels_by_cli_req, N_init_channels_by_srv_req_func &amp;&amp;n_init_channels_by_srv_req_func, Mdt_load_func &amp;&amp;mdt_load_func, Task_err &amp;&amp;on_done_func)</div><div class="ttdoc">See Session_server method.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00963">session_server_impl.hpp:963</a></div></div>
+<div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a6ffd7553dc44f6dd3e4381369853bc6b"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a6ffd7553dc44f6dd3e4381369853bc6b">ipc::session::Session_server_impl::dtor_stop_accepting</a></div><div class="ttdeci">void dtor_stop_accepting()</div><div class="ttdoc">Synchronously stops all async_accept() activity, the post-condition being that no internal handler – ...</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00904">session_server_impl.hpp:904</a></div></div>
 <div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a798164cc2876cfaddf8793bd346d13f9"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a798164cc2876cfaddf8793bd346d13f9">ipc::session::Session_server_impl::m_cli_app_master_set_ref</a></div><div class="ttdeci">const Client_app::Master_set &amp; m_cli_app_master_set_ref</div><div class="ttdoc">See ctor.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00484">session_server_impl.hpp:484</a></div></div>
 <div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a7be0cca184cdba62b9748e0ca37b8b17"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a7be0cca184cdba62b9748e0ca37b8b17">ipc::session::Session_server_impl::m_srv_app_ref</a></div><div class="ttdeci">const Server_app &amp; m_srv_app_ref</div><div class="ttdoc">See Session_server public data member.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00321">session_server_impl.hpp:321</a></div></div>
 <div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_a86de1d5b7cae35d89827c3235e2b8d89"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#a86de1d5b7cae35d89827c3235e2b8d89">ipc::session::Session_server_impl::Mdt_reader_ptr</a></div><div class="ttdeci">typename Server_session_obj::Mdt_reader_ptr Mdt_reader_ptr</div><div class="ttdoc">Short-hand for Session_mv::Mdt_reader_ptr.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00178">session_server_impl.hpp:178</a></div></div>
@@ -1379,10 +1387,10 @@ $(function() {
 <div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_aa7aed6de161203a2e7414411fa1defa5"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#aa7aed6de161203a2e7414411fa1defa5">ipc::session::Session_server_impl::m_this_session_srv</a></div><div class="ttdeci">Session_server_obj *const m_this_session_srv</div><div class="ttdoc">See this_session_srv().</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00481">session_server_impl.hpp:481</a></div></div>
 <div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_ab2375032b03b6f3b37304ed12d07c447"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#ab2375032b03b6f3b37304ed12d07c447">ipc::session::Session_server_impl::Incomplete_session_observer</a></div><div class="ttdeci">boost::weak_ptr&lt; Server_session_obj &gt; Incomplete_session_observer</div><div class="ttdoc">weak_ptr observer of an Incomplete_session.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00389">session_server_impl.hpp:389</a></div></div>
 <div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_ac49be718ad86c3919563da57502d11b3"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#ac49be718ad86c3919563da57502d11b3">ipc::session::Session_server_impl::m_state</a></div><div class="ttdeci">std::optional&lt; State &gt; m_state</div><div class="ttdoc">See State.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00490">session_server_impl.hpp:490</a></div></div>
-<div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_accb87b3e54064a37cdf73d542121bd9a"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#accb87b3e54064a37cdf73d542121bd9a">ipc::session::Session_server_impl::mq_msg_size_limit</a></div><div class="ttdeci">size_t mq_msg_size_limit() const</div><div class="ttdoc">See Session_server method.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l01231">session_server_impl.hpp:1231</a></div></div>
-<div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_ad7cd4d77db826af9fe39c17e8ee7ca37"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#ad7cd4d77db826af9fe39c17e8ee7ca37">ipc::session::Session_server_impl::this_session_srv</a></div><div class="ttdeci">Session_server_obj * this_session_srv()</div><div class="ttdoc">Returns pointer to the object that is privately sub-classing us.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l01262">session_server_impl.hpp:1262</a></div></div>
+<div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_accb87b3e54064a37cdf73d542121bd9a"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#accb87b3e54064a37cdf73d542121bd9a">ipc::session::Session_server_impl::mq_msg_size_limit</a></div><div class="ttdeci">size_t mq_msg_size_limit() const</div><div class="ttdoc">See Session_server method.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l01239">session_server_impl.hpp:1239</a></div></div>
+<div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_ad7cd4d77db826af9fe39c17e8ee7ca37"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#ad7cd4d77db826af9fe39c17e8ee7ca37">ipc::session::Session_server_impl::this_session_srv</a></div><div class="ttdeci">Session_server_obj * this_session_srv()</div><div class="ttdoc">Returns pointer to the object that is privately sub-classing us.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l01270">session_server_impl.hpp:1270</a></div></div>
 <div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_adc97c8fd3c5860dc6164f0a384b9fe03"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#adc97c8fd3c5860dc6164f0a384b9fe03">ipc::session::Session_server_impl::m_per_app_setup_func</a></div><div class="ttdeci">const Function&lt; Error_code(const Client_app &amp;client_app)&gt; m_per_app_setup_func</div><div class="ttdoc">See ctor.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00487">session_server_impl.hpp:487</a></div></div>
-<div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_ae4388def520aad700a3fcdfc95b6f24e"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#ae4388def520aad700a3fcdfc95b6f24e">ipc::session::Session_server_impl::~Session_server_impl</a></div><div class="ttdeci">~Session_server_impl()</div><div class="ttdoc">See Session_server dtor.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00871">session_server_impl.hpp:871</a></div></div>
+<div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_ae4388def520aad700a3fcdfc95b6f24e"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#ae4388def520aad700a3fcdfc95b6f24e">ipc::session::Session_server_impl::~Session_server_impl</a></div><div class="ttdeci">~Session_server_impl()</div><div class="ttdoc">See Session_server dtor.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00879">session_server_impl.hpp:879</a></div></div>
 <div class="ttc" id="aclassipc_1_1session_1_1Session__server__impl_html_ae7f35b32be309d354044662f0e17a891"><div class="ttname"><a href="classipc_1_1session_1_1Session__server__impl.html#ae7f35b32be309d354044662f0e17a891">ipc::session::Session_server_impl::Mutex</a></div><div class="ttdeci">flow::util::Mutex_non_recursive Mutex</div><div class="ttdoc">Short-hand for State::m_mutex type.</div><div class="ttdef"><b>Definition:</b> <a href="session__server__impl_8hpp_source.html#l00395">session_server_impl.hpp:395</a></div></div>
 <div class="ttc" id="aclassipc_1_1session_1_1Session__server_html"><div class="ttname"><a href="classipc_1_1session_1_1Session__server.html">ipc::session::Session_server</a></div><div class="ttdoc">To be instantiated typically once in a given process, an object of this type asynchronously listens f...</div><div class="ttdef"><b>Definition:</b> <a href="ipc__session_2src_2ipc_2session_2session__server_8hpp_source.html#l00214">session_server.hpp:218</a></div></div>
 <div class="ttc" id="aclassipc_1_1transport_1_1Blob__stream__mq__base_html"><div class="ttname"><a href="classipc_1_1transport_1_1Blob__stream__mq__base.html">ipc::transport::Blob_stream_mq_base</a></div><div class="ttdoc">Base of Blob_stream_mq_sender and Blob_stream_mq_receiver containing certain static facilities,...</div><div class="ttdef"><b>Definition:</b> <a href="blob__stream__mq_8hpp_source.html#l00037">blob_stream_mq.hpp:38</a></div></div>
@@ -1446,7 +1454,7 @@ $(function() {
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Nov 20 2026 07:39:16 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+Generated on Tue Dec 1 2026 18:13:39 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
 </small></address>
 </body>
 </html>

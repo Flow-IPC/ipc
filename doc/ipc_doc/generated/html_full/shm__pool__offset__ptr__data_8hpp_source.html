@@ -952,9 +952,9 @@ $(function() {
 <div class="line"><a id="l00880" name="l00880"></a><span class="lineno">  880</span>  <span class="keywordflow">else</span> <span class="comment">// if (pool_id_or_0 != 0): Found in a SHM pool.</span></div>
 <div class="line"><a id="l00881" name="l00881"></a><span class="lineno">  881</span>  {</div>
 <div class="line"><a id="l00882" name="l00882"></a><span class="lineno">  882</span>    <span class="comment">// Operate on bit-field for clarity and probably speed (see class doc header for discussion).</span></div>
-<div class="line"><a id="l00883" name="l00883"></a><span class="lineno">  883</span>    m_rep.m_offset_ptr_rep.m_selector_offset_else_raw = <a class="code hl_typedef" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Shm__pool__offset__ptr__data.html#a282119a88ce0912080116ab28edc1cc7">rep_t</a>(1);</div>
-<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span>    m_rep.m_offset_ptr_rep.m_pool_id = pool_id_or_0;</div>
-<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span>    m_rep.m_offset_ptr_rep.m_pool_offset = pool_offset;</div>
+<div class="line"><a id="l00883" name="l00883"></a><span class="lineno">  883</span>    m_rep.m_offset_ptr_rep = { .m_pool_offset = pool_offset,</div>
+<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span>                               .m_pool_id = pool_id_or_0,</div>
+<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span>                               .m_selector_offset_else_raw = <a class="code hl_typedef" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Shm__pool__offset__ptr__data.html#a282119a88ce0912080116ab28edc1cc7">rep_t</a>(1) };</div>
 <div class="line"><a id="l00886" name="l00886"></a><span class="lineno">  886</span>  }</div>
 <div class="line"><a id="l00887" name="l00887"></a><span class="lineno">  887</span>} <span class="comment">// Shm_pool_offset_ptr_data::Shm_pool_offset_ptr_data(const void* p)</span></div>
 <div class="line"><a id="l00888" name="l00888"></a><span class="lineno">  888</span> </div>
@@ -1706,7 +1706,7 @@ $(function() {
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Nov 20 2026 07:39:16 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+Generated on Tue Dec 1 2026 18:13:39 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
 </small></address>
 </body>
 </html>
