@@ -171,7 +171,6 @@ set(DOC_EXCLUDE_PATTERNS
     */ipc/shm/arena_lend/owner_shm_pool_listener.hpp
     */ipc/shm/arena_lend/shm_pool.*
     */ipc/shm/arena_lend/shm_pool_collection.*
-    */ipc/shm/arena_lend/shm_pool_offset_ptr.hpp
     */ipc/shm/arena_lend/jemalloc/jemalloc_pages.*)
 
 # Lastly the guided Manual has some images which live here.
