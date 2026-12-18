@@ -31,13 +31,14 @@ var searchData=
   ['shared_5fname_28',['Shared_name',['../classipc_1_1util_1_1Shared__name.html',1,'ipc::util']]],
   ['shm_5fmsg_5fouter_5ftag_29',['Shm_msg_outer_tag',['../structipc_1_1transport_1_1struc_1_1shm_1_1stat_1_1Shm__msg__outer__tag.html',1,'ipc::transport::struc::shm::stat']]],
   ['shm_5fpool_5finfo_30',['Shm_pool_info',['../structipc_1_1shm_1_1arena__lend_1_1stat_1_1Shm__pool__info.html',1,'ipc::shm::arena_lend::stat']]],
-  ['shm_5fsession_31',['Shm_session',['../classipc_1_1session_1_1shm_1_1arena__lend_1_1jemalloc_1_1Shm__session.html',1,'ipc::session::shm::arena_lend::jemalloc']]],
-  ['shm_5fsession_5finfo_5fdump_32',['Shm_session_info_dump',['../structipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1stat_1_1Shm__session__info__dump.html',1,'ipc::shm::arena_lend::jemalloc::stat']]],
-  ['snd_33',['Snd',['../structipc_1_1transport_1_1struc_1_1stat_1_1Serializer__stats_1_1Snd.html',1,'ipc::transport::struc::stat::Serializer_stats::Snd'],['../structipc_1_1transport_1_1struc_1_1sync__io_1_1stat_1_1Channel__stats_1_1Snd.html',1,'ipc::transport::struc::sync_io::stat::Channel_stats::Snd']]],
-  ['socket_5fstream_5fchannel_34',['Socket_stream_channel',['../classipc_1_1transport_1_1Socket__stream__channel.html',1,'ipc::transport']]],
-  ['socket_5fstream_5fchannel_5fof_5fblobs_35',['Socket_stream_channel_of_blobs',['../classipc_1_1transport_1_1Socket__stream__channel__of__blobs.html',1,'ipc::transport']]],
-  ['split_5fsegment_36',['Split_segment',['../structipc_1_1transport_1_1struc_1_1Split__segment.html',1,'ipc::transport::struc']]],
-  ['stateless_5fallocator_37',['Stateless_allocator',['../classipc_1_1shm_1_1stl_1_1Stateless__allocator.html',1,'ipc::shm::stl']]],
-  ['struct_5fbuilder_38',['Struct_builder',['../classipc_1_1transport_1_1struc_1_1Struct__builder.html',1,'ipc::transport::struc']]],
-  ['struct_5freader_39',['Struct_reader',['../classipc_1_1transport_1_1struc_1_1Struct__reader.html',1,'ipc::transport::struc']]]
+  ['shm_5fpool_5foffset_5fptr_31',['Shm_pool_offset_ptr',['../classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html',1,'ipc::shm::arena_lend']]],
+  ['shm_5fsession_32',['Shm_session',['../classipc_1_1session_1_1shm_1_1arena__lend_1_1jemalloc_1_1Shm__session.html',1,'ipc::session::shm::arena_lend::jemalloc']]],
+  ['shm_5fsession_5finfo_5fdump_33',['Shm_session_info_dump',['../structipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1stat_1_1Shm__session__info__dump.html',1,'ipc::shm::arena_lend::jemalloc::stat']]],
+  ['snd_34',['Snd',['../structipc_1_1transport_1_1struc_1_1stat_1_1Serializer__stats_1_1Snd.html',1,'ipc::transport::struc::stat::Serializer_stats::Snd'],['../structipc_1_1transport_1_1struc_1_1sync__io_1_1stat_1_1Channel__stats_1_1Snd.html',1,'ipc::transport::struc::sync_io::stat::Channel_stats::Snd']]],
+  ['socket_5fstream_5fchannel_35',['Socket_stream_channel',['../classipc_1_1transport_1_1Socket__stream__channel.html',1,'ipc::transport']]],
+  ['socket_5fstream_5fchannel_5fof_5fblobs_36',['Socket_stream_channel_of_blobs',['../classipc_1_1transport_1_1Socket__stream__channel__of__blobs.html',1,'ipc::transport']]],
+  ['split_5fsegment_37',['Split_segment',['../structipc_1_1transport_1_1struc_1_1Split__segment.html',1,'ipc::transport::struc']]],
+  ['stateless_5fallocator_38',['Stateless_allocator',['../classipc_1_1shm_1_1stl_1_1Stateless__allocator.html',1,'ipc::shm::stl']]],
+  ['struct_5fbuilder_39',['Struct_builder',['../classipc_1_1transport_1_1struc_1_1Struct__builder.html',1,'ipc::transport::struc']]],
+  ['struct_5freader_40',['Struct_reader',['../classipc_1_1transport_1_1struc_1_1Struct__reader.html',1,'ipc::transport::struc']]]
 ];

@@ -109,7 +109,7 @@ Public Attributes</h2></td></tr>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename Shm_arena_t&gt;<br />
 struct ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::Static_state</div><p >Singleton state shared across all per-thread <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html" title="(Internal-use) Thread_lcl_obj_db_admin&lt;A&gt;::this_thread_obj_db() is the current thread&#39;s module that t...">Thread_lcl_obj_db_admin</a> instances (for a given <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#a9b18b6c4291895ed8d9c63b41832f789" title="Short-hand for template parameter type. See our class doc header for requirements.">Shm_arena</a> type). </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00553">553</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00543">543</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a6f8a6bde37db673e66f65ba406a35fa1" name="a6f8a6bde37db673e66f65ba406a35fa1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6f8a6bde37db673e66f65ba406a35fa1">&#9670;&nbsp;</a></span>Static_state()</h2>
@@ -127,9 +127,9 @@ template&lt;typename Shm_arena_t &gt; </div>
 
 <p>Constructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02719">2719</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02708">2708</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01682">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::dbs_set_logger()</a>.</p>
+<p class="reference">References <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01672">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::dbs_set_logger()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -160,7 +160,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 <p >Each key is a collection ID (1&lt;=&gt;1 SHM-arena in <em>this</em> process) being destroyed; that key's value is the progress state of what is yet to be done before completing the destruction of that arena fully. Namely it is the set of <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html" title="(Internal-use) Thread_lcl_obj_db_admin&lt;A&gt;::this_thread_obj_db() is the current thread&#39;s module that t...">Thread_lcl_obj_db_admin</a> pointers showing which ones (for that arena's cleanup) have yet to do their thing.</p>
 <p >That operation is <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#a027f8d71ddd7d57419da90bdad980a90" title="If m_forget_resources_requested_poll_flag has been armed (by forgetting_shm_arena() from another thre...">if_requested_forget_arena_related_resources()</a> and is gated on <code>Thread_lcl_obj_db_admin::m_forget_resources_requested_poll_flag.poll_armed()</code> returning <code>true</code>; the fast-path is it returns <code>false</code>, and thus there is nothing for that method to do. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00582">582</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00572">572</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
 </div>
 </div>
@@ -181,7 +181,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 <p>Degraded-admin threads spawned by dtors of <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html" title="(Internal-use) Thread_lcl_obj_db_admin&lt;A&gt;::this_thread_obj_db() is the current thread&#39;s module that t...">Thread_lcl_obj_db_admin</a> objects whose owning threads exited while live objects remained. </p>
 <p >Stored here so the <code>std::atexit()</code> handler can <code>.join()</code> any still-running ones at program exit. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00595">595</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00585">585</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
 </div>
 </div>
@@ -209,7 +209,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 
 <p>Protects <a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Static__state.html#a8227a34d988b92902e59d6795e71f0ed" title="Degraded-admin threads spawned by dtors of Thread_lcl_obj_db_admin objects whose owning threads exite...">m_degraded_admin_threads</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00588">588</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00578">578</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
 </div>
 </div>
@@ -229,7 +229,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 
 <p>Registry of all extant per-thread <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html" title="(Internal-use) Thread_lcl_obj_db_admin&lt;A&gt;::this_thread_obj_db() is the current thread&#39;s module that t...">Thread_lcl_obj_db_admin</a> objects; manages their lifecycle and logger. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00585">585</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00575">575</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
 </div>
 </div>
@@ -239,7 +239,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Tue Dec 1 2026 18:13:40 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+Generated on Fri Dec 18 2026 04:08:52 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
 </small></address>
 </body>
 </html>

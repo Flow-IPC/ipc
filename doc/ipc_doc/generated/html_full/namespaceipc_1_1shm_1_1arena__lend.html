@@ -103,6 +103,7 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tag type for the Action_registry that fans out <code><a class="el" href="namespaceipc_1_1shm_1_1arena__lend.html#a6b7f2fb2cad33ab170dd55965f7db1cc" title="Convenience function that sets (or clears) the Logger used by all SHM-arena-lend singleton subsystems...">set_logger()</a></code> calls to all arena-lend singletons.  <a href="structipc_1_1shm_1_1arena__lend_1_1Set__logger__tag.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html">Shm_pool_offset_ptr</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <em>fancy pointer</em> type used by arena-lending SHM-providers (at least SHM-jemalloc), especially to enable the storage, in shared memory, of SHM-compliant containers parameterized to use SHM-aware allocators (in particular our <a class="el" href="classipc_1_1shm_1_1stl_1_1Stateless__allocator.html" title="Stateless allocator usable with STL-compliant containers to store (or merely read) them directly in S...">stl::Stateless_allocator</a>).  <a href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
@@ -135,10 +136,10 @@ Functions</h2></td></tr>
 <p >As of this writing there is one arena-lending SHM-provider available out-of-the-box, SHM-jemalloc (see sub-namespace <a class="el" href="namespaceipc_1_1shm_1_1arena__lend_1_1jemalloc.html" title="ipc::shm sub-module with the SHM-jemalloc SHM-provider. See ipc::shm doc header for introduction.">arena_lend::jemalloc</a>). The present namespace contains items applicable to <em>any</em> arena-lending provider, with provider-specific items in such sub-namespaces.</p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespaceipc_1_1shm.html" title="Modules for SHared Memory (SHM) support.">ipc::shm</a> doc header for an overview of the available SHM-provider families and how they compare.</dd></dl>
 <h3>Impl notes</h3>
-<p >On <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html">Shm_pool_offset_ptr</a> fwd-declaration, we have a <code>Difference_type = int</code> default. De facto <code>int</code> is the only choice for <code>Difference_type</code> (as this important fancy-pointer type is in-practice used by SHM-jemalloc et al).</p>
-<p >It raises some questions: namely: (1) Why is <code>Difference_type</code> configurable at all? (2) Why <code>int</code> specifically? For (1) I (ygoldfel) suspect original author (echan) borrowed this configurability from boost::interprocess::offset_ptr. We do not really need it though. For (2) we are not sure. (It might be something from an older-than-current-min Boost version's &ndash; 1.87 as of this writing &ndash; <code>bipc::offset_ptr</code>.)</p>
+<p >On <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html" title="The fancy pointer type used by arena-lending SHM-providers (at least SHM-jemalloc),...">Shm_pool_offset_ptr</a> fwd-declaration, we have a <code>Difference_type = int</code> default. De facto <code>int</code> is the only choice for <code>Difference_type</code> (as this important fancy-pointer type is in-practice used by SHM-jemalloc et al).</p>
+<p >It raises some questions: namely: (1) Why is <code>Difference_type</code> configurable at all? (2) Why <code>int</code> specifically? For (1) I (ygoldfel) suspect that the original author (echan) borrowed this configurability from <code>boost::interprocess::offset_ptr</code>. We do not really need it though. For (2) we are not sure. (It might be something from an older-than-current-min Boost version's &ndash; 1.87 as of this writing &ndash; <code>bipc::offset_ptr</code>.)</p>
 <p >That all may be moot at this point:</p>
-<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000074">Todo:</a></b></dt><dd><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html">Shm_pool_offset_ptr</a> should, in a mildly-breaking change, probably lose the <code>Difference_type</code> template-param configurability. There are some rigid constraints, internal to Shm_pool_offset_ptr_data (core of <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html">Shm_pool_offset_ptr</a>), on what it can be in practice. Moreover nothing, that we know of, needs this configurability. (<code>offset_ptr</code> has a wider range of use-cases, and no such rigid restrictions, so in its case this configurability makes sense; and/or at least it does not cause questions and worries in the same way.) </dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000074">Todo:</a></b></dt><dd><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html" title="The fancy pointer type used by arena-lending SHM-providers (at least SHM-jemalloc),...">Shm_pool_offset_ptr</a> should, in a mildly-breaking change, probably lose the <code>Difference_type</code> template-param configurability. There are some rigid constraints, internal to Shm_pool_offset_ptr_data (core of <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html" title="The fancy pointer type used by arena-lending SHM-providers (at least SHM-jemalloc),...">Shm_pool_offset_ptr</a>), on what it can be in practice. Moreover nothing, that we know of, needs this configurability. (<code>offset_ptr</code> has a wider range of use-cases, and no such rigid restrictions, so in its case this configurability makes sense; and/or at least it does not cause questions and worries in the same way.) So probably just internally hard-code its uses to Shm_pool_offset_ptr_data_base::pool_offset_t. </dd></dl>
 </div><h2 class="groupheader">Typedef Documentation</h2>
 <a id="ab524bbd5bf7d40cff14d2eeab6a5e202" name="ab524bbd5bf7d40cff14d2eeab6a5e202"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab524bbd5bf7d40cff14d2eeab6a5e202">&#9670;&nbsp;</a></span>collection_id_t</h2>
@@ -156,7 +157,7 @@ Functions</h2></td></tr>
 <dl class="todo"><dt><b><a class="el" href="todo.html#_todo000076">Todo:</a></b></dt><dd>Determine proper size of identifier.</dd></dl>
 <dl class="todo"><dt><b><a class="el" href="todo.html#_todo000077">Todo:</a></b></dt><dd>Consider moving <code>collection_id_t</code> into detail/. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html#l00128">128</a> of file <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html">arena_lend_fwd.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html#l00129">129</a> of file <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html">arena_lend_fwd.hpp</a>.</p>
 
 </div>
 </div>
@@ -184,7 +185,7 @@ template&lt;typename T &gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html#l00106">106</a> of file <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html">arena_lend_fwd.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html#l00107">107</a> of file <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html">arena_lend_fwd.hpp</a>.</p>
 
 </div>
 </div>
@@ -203,7 +204,7 @@ template&lt;typename T &gt; </div>
 <p>Alias for an identifier of the owner (essentially namespace of <code>collection_id_t</code>s) of shared information. </p>
 <dl class="todo"><dt><b><a class="el" href="todo.html#_todo000075">Todo:</a></b></dt><dd>Consider moving <code>owner_id_t</code> into detail/. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html#l00118">118</a> of file <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html">arena_lend_fwd.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html#l00119">119</a> of file <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html">arena_lend_fwd.hpp</a>.</p>
 
 </div>
 </div>
@@ -222,7 +223,7 @@ template&lt;typename T &gt; </div>
 <p>The Action_registry that fans out <code><a class="el" href="namespaceipc_1_1shm_1_1arena__lend.html#a6b7f2fb2cad33ab170dd55965f7db1cc" title="Convenience function that sets (or clears) the Logger used by all SHM-arena-lend singleton subsystems...">set_logger()</a></code> calls to all SHM-arena-lend singletons. </p>
 <p >The end user is likely to not need to directly reference this: use <a class="el" href="namespaceipc_1_1shm_1_1arena__lend.html#a6b7f2fb2cad33ab170dd55965f7db1cc" title="Convenience function that sets (or clears) the Logger used by all SHM-arena-lend singleton subsystems...">arena_lend::set_logger()</a> free function. </p>
 
-<p class="definition">Definition at line <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html#l00135">135</a> of file <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html">arena_lend_fwd.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html#l00136">136</a> of file <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html">arena_lend_fwd.hpp</a>.</p>
 
 </div>
 </div>
@@ -240,7 +241,7 @@ template&lt;typename T &gt; </div>
 
 <p>Short-hand for <a class="el" href="classipc_1_1util_1_1Shared__name.html" title="String-wrapping abstraction representing a name uniquely distinguishing a kernel-persistent entity fr...">util::Shared_name</a>; used in particular for SHM pool names at least. </p>
 
-<p class="definition">Definition at line <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html#l00109">109</a> of file <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html">arena_lend_fwd.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html#l00110">110</a> of file <a class="el" href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html">arena_lend_fwd.hpp</a>.</p>
 
 </div>
 </div>
@@ -276,7 +277,7 @@ template&lt;typename T &gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="ipc__shm__arena__lend_2src_2ipc_2shm_2arena__lend_2util_8cpp_source.html#l00032">32</a> of file <a class="el" href="ipc__shm__arena__lend_2src_2ipc_2shm_2arena__lend_2util_8cpp_source.html">util.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="borrower__shm__pool__collection__repository_8hpp_source.html#l00631">ipc::session::shm::arena_lend::detail::Borrower_shm_pool_collection_repository&lt; Shm_arena_t &gt;::Borrower_shm_pool_collection_repository()</a>, <a class="el" href="ipc__arena_8cpp_source.html#l00085">ipc::shm::arena_lend::jemalloc::Ipc_arena::destroy()</a>, <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01688">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::set_logger()</a>, and <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02871">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_client&lt; Shm_arena_t &gt;::set_logger()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="borrower__shm__pool__collection__repository_8hpp_source.html#l00631">ipc::session::shm::arena_lend::detail::Borrower_shm_pool_collection_repository&lt; Shm_arena_t &gt;::Borrower_shm_pool_collection_repository()</a>, <a class="el" href="ipc__arena_8cpp_source.html#l00085">ipc::shm::arena_lend::jemalloc::Ipc_arena::destroy()</a>, <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01678">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::set_logger()</a>, and <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02860">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_client&lt; Shm_arena_t &gt;::set_logger()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -289,7 +290,7 @@ Here is the caller graph for this function:</div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Tue Dec 1 2026 18:13:40 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+Generated on Fri Dec 18 2026 04:08:51 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
 </small></address>
 </body>
 </html>

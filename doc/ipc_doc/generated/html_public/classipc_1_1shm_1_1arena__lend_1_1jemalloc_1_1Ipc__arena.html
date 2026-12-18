@@ -87,7 +87,7 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:abeb1e23676a8f3cc8378b74101fc3e31"><td class="memTemplParams" colspan="2">template&lt;typename Pointed_type &gt; </td></tr>
-<tr class="memitem:abeb1e23676a8f3cc8378b74101fc3e31"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#abeb1e23676a8f3cc8378b74101fc3e31">Pointer</a> = Shm_pool_offset_ptr&lt; Pointed_type, arena_lend::detail::Owner_shm_pool_repository&lt; <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html">Ipc_arena</a> &gt; &gt;</td></tr>
+<tr class="memitem:abeb1e23676a8f3cc8378b74101fc3e31"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#abeb1e23676a8f3cc8378b74101fc3e31">Pointer</a> = <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html">Shm_pool_offset_ptr</a>&lt; Pointed_type, arena_lend::detail::Owner_shm_pool_repository&lt; <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html">Ipc_arena</a> &gt; &gt;</td></tr>
 <tr class="memdesc:abeb1e23676a8f3cc8378b74101fc3e31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fancy pointer type used by <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#af4cf47c03f59594dd039a123fd4cbefb" title="Convenience alias for a shm::stl::Stateless_allocator&gt; w/r/t Ipc_arena; use with Activator.">Allocator</a>.  <a href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#abeb1e23676a8f3cc8378b74101fc3e31">More...</a><br /></td></tr>
 <tr class="separator:abeb1e23676a8f3cc8378b74101fc3e31"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3fee6043267ee07e528d0c86701a40b1"><td class="memTemplParams" colspan="2">template&lt;typename Pointed_type &gt; </td></tr>
@@ -175,12 +175,6 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>pool_stats_reset</b> 
 <tr class="memitem:ad452689b995562f5191de8de74e43ebb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceipc_1_1shm_1_1arena__lend_1_1jemalloc.html#a049d904a78d56dd5efdfce518fef7a56">arena_id_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#ad452689b995562f5191de8de74e43ebb">get_jemalloc_arena_id</a> () const</td></tr>
 <tr class="memdesc:ad452689b995562f5191de8de74e43ebb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the jemalloc-ID for the (only, as of this writing) jemalloc-arena maintained by <code>*this</code>; this identifies that arena to the jemalloc API (e.g.  <a href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#ad452689b995562f5191de8de74e43ebb">More...</a><br /></td></tr>
 <tr class="separator:ad452689b995562f5191de8de74e43ebb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a03b9bd082d826b1c5cb07203871988ee"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#a03b9bd082d826b1c5cb07203871988ee">add_shm_pool_listener</a> (Owner_shm_pool_listener *listener)</td></tr>
-<tr class="memdesc:a03b9bd082d826b1c5cb07203871988ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">(Internal-use) Adds a listener to get updates on shared memory pools.  <a href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#a03b9bd082d826b1c5cb07203871988ee">More...</a><br /></td></tr>
-<tr class="separator:a03b9bd082d826b1c5cb07203871988ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad468ec1f43e256b932d2f6d462ed0a25"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#ad468ec1f43e256b932d2f6d462ed0a25">remove_shm_pool_listener</a> (Owner_shm_pool_listener *listener)</td></tr>
-<tr class="memdesc:ad468ec1f43e256b932d2f6d462ed0a25"><td class="mdescLeft">&#160;</td><td class="mdescRight">(Internal-use) Removes a listener from getting further updates on shared memory pools.  <a href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#ad468ec1f43e256b932d2f6d462ed0a25">More...</a><br /></td></tr>
-<tr class="separator:ad468ec1f43e256b932d2f6d462ed0a25"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -232,7 +226,6 @@ Related Functions</h2></td></tr>
 <li>A <code>*this</code> is required for constructing future objects to be shared via each given <code>Shm_session</code>. Therefore it outlives all <code>Shm_session</code>s through which it has been <code>lend_arena()</code>d.</li>
 <li>A <code>*this</code> is required for destroying objects it has constructed, and which may or may not have been lent via 1+ <code>Shm_session</code>s. Therefore it outlives (...see prev bullet...); and it outlives all <code>shared_ptr</code> group(s) returned by <code>this-&gt;<a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#ad8632e2594972c4ab35c3d5994a4c56a" title="allocate()s sizeof(T) bytes (in SHM), invokes T{...} ctor with the given args, and returns a ref-coun...">construct()</a></code>.</li>
 </ul>
-<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000040">Todo:</a></b></dt><dd><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html" title="Represents/manages a segregated collection of in-SHM (shared memory) objects and buffers allocated us...">ipc::shm::arena_lend::jemalloc::Ipc_arena</a> has public methods for end users but also an API, including (e.g.) <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#a03b9bd082d826b1c5cb07203871988ee" title="(Internal-use) Adds a listener to get updates on shared memory pools.">add_shm_pool_listener()</a>, used by Flow-IPC internals to make things work properly; these should be made non-<code>public</code> (accessible by said internals via a facade/attorney/etc. pattern of choice). A careful effort is required to clean up the API and then classify what's left as either public-facing or otherwise. Suggest also converting currently-used <code>protected</code>-for-unit-tests pattern to the facade/attorney/etc. pattern of choice (if necessary a separate facade/whatever could be used for internal-code consumers versus test-code consumers). E.g., start() is such a test-accessed <code>protected</code>-only-for-that-reason item. / Lastly: the public super-class Owner_shm_pool_collection, and its super-class(es), likely expose some public things that too should be gated-off from end-users.</dd></dl>
 <h3>Cleanup (of in-SHM resources)</h3>
 <p >As explained above, a borrowing/lending scheme + GC semantics ensure proper cleanup of <code><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html" title="Represents/manages a segregated collection of in-SHM (shared memory) objects and buffers allocated us...">Ipc_arena</a></code>-constructed objects. What about the SHM-pools (a/k/a SHM objects, SHM segments, in-SHM extents) that are obtained from the OS? (Even if all buffers held in a given SHM-pool have been deallocated, at a lower level RAM may still be earmarked for SHM use on <code>*this</code> behalf. Plus there are vaddr areas that are mapped that may need to be unnmapped.) Answer:</p>
 <p >Assuming no crashes occur throughout, here or in borrowing process(es) if any: A <code>*this</code> shall only be destroyed when safe (via aforementioned <code>shared_ptr</code> techniques). When this occurs, the <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html" title="Represents/manages a segregated collection of in-SHM (shared memory) objects and buffers allocated us...">Ipc_arena</a> destructor, synchronously or otherwise, shall return/free all resources, including SHM-pool handles (in Linux et al, FDs really) and/or mapped (in Linux et al, <code>mmap()</code>ed) vaddr areas, and SHM-pool names in the file-system. Similarly a borrowing <code>Shm_session</code> (also destroyed when safe via <code>shared_ptr</code> goodness) shall handle its end of such things (read-only SHM-pool handles, mapped areas). Once all (well, a subset) of this occurs, the relevant SHM-used RAM is returned to the system for general use.</p>
@@ -297,7 +290,7 @@ template&lt;typename Pointed_type &gt; </div>
 template&lt;typename Pointed_type &gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#abeb1e23676a8f3cc8378b74101fc3e31">ipc::shm::arena_lend::jemalloc::Ipc_arena::Pointer</a> =  Shm_pool_offset_ptr&lt;Pointed_type, arena_lend::detail::Owner_shm_pool_repository&lt;<a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html">Ipc_arena</a>&gt; &gt;</td>
+          <td class="memname">using <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#abeb1e23676a8f3cc8378b74101fc3e31">ipc::shm::arena_lend::jemalloc::Ipc_arena::Pointer</a> =  <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html">Shm_pool_offset_ptr</a>&lt;Pointed_type, arena_lend::detail::Owner_shm_pool_repository&lt;<a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html">Ipc_arena</a>&gt; &gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -313,34 +306,6 @@ template&lt;typename Pointed_type &gt; </div>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a03b9bd082d826b1c5cb07203871988ee" name="a03b9bd082d826b1c5cb07203871988ee"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a03b9bd082d826b1c5cb07203871988ee">&#9670;&nbsp;</a></span>add_shm_pool_listener()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool ipc::shm::arena_lend::jemalloc::Ipc_arena::add_shm_pool_listener </td>
-          <td>(</td>
-          <td class="paramtype">Owner_shm_pool_listener *&#160;</td>
-          <td class="paramname"><em>listener</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>(Internal-use) Adds a listener to get updates on shared memory pools. </p>
-<p >The pointer must remain valid until after it is removed. The ipc::shm::arena_lend::Owner_shm_pool_listener::notify_initial_shm_pools() method will be called synchronously within this call.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">listener</td><td>The listener to add. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Whether the listener was registered successfully, which means it wasn't registered previously. </dd></dl>
-
-</div>
-</div>
 <a id="a57d1237a9ce2d9e84dcdd563506fd31e" name="a57d1237a9ce2d9e84dcdd563506fd31e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a57d1237a9ce2d9e84dcdd563506fd31e">&#9670;&nbsp;</a></span>allocate()</h2>
 
@@ -521,8 +486,8 @@ template&lt;typename T , typename... Ctor_args&gt; </div>
 <p >If jemalloc fails to create a jemalloc-arena a <code>flow::error::Runtime_error</code> exception shall be thrown. In particular jemalloc's <code>opt.retain</code> must be enabled (it is by default in 64-bit Linux); if not this throws as noted (with <code>.code() == boost::system::errc::not_supported</code>) before creating a jemalloc-arena. One particular condition which can be a result of user error is if <code>pool_name_base</code> is malformed in some way (contains illegal characters most likely), and therefore internally SHM-pool creation by name (based off <code>pool_name_base</code>) failed. For certain internal reasons this will manifest as having <code>.code()</code>, probably, a-la <code>resource_unavailable_try_again</code> (Linux: from <code>EAGAIN</code>). With a non-null <code>logger</code> you should see logged WARNING(s) to that effect.</p>
 <dl class="section note"><dt>Note</dt><dd>Consider using <a class="el" href="classipc_1_1util_1_1Shared__name.html#add4ed045e03f786427a236a5dfa5a1b0" title="Best-effort attempt to turn sanitized() from false to true, unless it is already true; returns the fi...">Shared_name::sanitize()</a> w/r/t <code>pool_name_base</code>.</dd></dl>
 <p>Other errors are of a truly exceptional nature to the best of our knowledge.</p>
-<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000041">Todo:</a></b></dt><dd><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#a6afdb67a5547971e2f4a9e4eaf33010d" title="Creates an instance of this class, factory-style.">Ipc_arena::create()</a> should follow normalized Flow error emission semantics (take <code>Error_code*</code>, set to success or specific failure, if null then throw on failure, encapsulating the truthy <code>Error_code</code>).</dd></dl>
-<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000042">Todo:</a></b></dt><dd><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#a6afdb67a5547971e2f4a9e4eaf33010d" title="Creates an instance of this class, factory-style.">Ipc_arena::create()</a> would be nice to emit a specific fitting error, as opposed to the somewhat ambiguous <code>resource_unavailable_try_again</code>-or-similar, when <code>pool_name_base</code> is malformed. The message could even suggest <a class="el" href="classipc_1_1util_1_1Shared__name.html#add4ed045e03f786427a236a5dfa5a1b0" title="Best-effort attempt to turn sanitized() from false to true, unless it is already true; returns the fi...">Shared_name::sanitize()</a> and/or <a class="el" href="classipc_1_1util_1_1Shared__name.html#a03d90faae35392c8bbdd22f056755ba9" title="Returns true if and only if the contained name/fragment is sanitized according to length,...">Shared_name::sanitized()</a>.</dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000040">Todo:</a></b></dt><dd><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#a6afdb67a5547971e2f4a9e4eaf33010d" title="Creates an instance of this class, factory-style.">Ipc_arena::create()</a> should follow normalized Flow error emission semantics (take <code>Error_code*</code>, set to success or specific failure, if null then throw on failure, encapsulating the truthy <code>Error_code</code>).</dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000041">Todo:</a></b></dt><dd><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1jemalloc_1_1Ipc__arena.html#a6afdb67a5547971e2f4a9e4eaf33010d" title="Creates an instance of this class, factory-style.">Ipc_arena::create()</a> would be nice to emit a specific fitting error, as opposed to the somewhat ambiguous <code>resource_unavailable_try_again</code>-or-similar, when <code>pool_name_base</code> is malformed. The message could even suggest <a class="el" href="classipc_1_1util_1_1Shared__name.html#add4ed045e03f786427a236a5dfa5a1b0" title="Best-effort attempt to turn sanitized() from false to true, unless it is already true; returns the fi...">Shared_name::sanitize()</a> and/or <a class="el" href="classipc_1_1util_1_1Shared__name.html#a03d90faae35392c8bbdd22f056755ba9" title="Returns true if and only if the contained name/fragment is sanitized according to length,...">Shared_name::sanitized()</a>.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">logger</td><td>Used for logging purposes. </td></tr>
@@ -800,33 +765,6 @@ template&lt;typename T , typename... Ctor_args&gt; </div>
 
 </div>
 </div>
-<a id="ad468ec1f43e256b932d2f6d462ed0a25" name="ad468ec1f43e256b932d2f6d462ed0a25"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad468ec1f43e256b932d2f6d462ed0a25">&#9670;&nbsp;</a></span>remove_shm_pool_listener()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool ipc::shm::arena_lend::jemalloc::Ipc_arena::remove_shm_pool_listener </td>
-          <td>(</td>
-          <td class="paramtype">Owner_shm_pool_listener *&#160;</td>
-          <td class="paramname"><em>listener</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>(Internal-use) Removes a listener from getting further updates on shared memory pools. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">listener</td><td>The listener to remove. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Whether the listener was deregistered successfully, which means it was registered previously. </dd></dl>
-
-</div>
-</div>
 <a id="a1d7375f79e5931eb801ede760433287e" name="a1d7375f79e5931eb801ede760433287e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1d7375f79e5931eb801ede760433287e">&#9670;&nbsp;</a></span>sample_hi_wmarks()</h2>
 
@@ -1005,7 +943,7 @@ template&lt;typename T , typename... Ctor_args&gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Tue Dec 1 2026 18:13:34 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+Generated on Fri Dec 18 2026 04:08:46 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
 </small></address>
 </body>
 </html>

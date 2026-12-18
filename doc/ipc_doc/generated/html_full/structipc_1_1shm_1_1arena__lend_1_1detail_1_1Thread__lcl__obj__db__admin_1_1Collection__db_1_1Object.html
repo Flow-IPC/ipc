@@ -74,14 +74,14 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>A single constructed object's tracking data: its address and the functor to destroy/dealloc it.  
+<p>A single constructed object's tracking data: its address and the function to destroy/dealloc it.  
  <a href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>&gt;</code></p>
 <div class="dynheader">
 Collaboration diagram for ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::Collection_db::Object:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object__coll__graph.svg" width="223" height="167"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe>
+<div class="center"><iframe scrolling="no" frameborder="0" src="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object__coll__graph.svg" width="216" height="167"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe>
 </div>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -90,15 +90,15 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a14ba16e315a064bc1b6ab84825fbee0f"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object.html#a14ba16e315a064bc1b6ab84825fbee0f">m_addr</a></td></tr>
 <tr class="memdesc:a14ba16e315a064bc1b6ab84825fbee0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process-local address of the constructed object (as returned by <code>construct&lt;T&gt;()</code>).  <a href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object.html#a14ba16e315a064bc1b6ab84825fbee0f">More...</a><br /></td></tr>
 <tr class="separator:a14ba16e315a064bc1b6ab84825fbee0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8abab147bbce40b73ee676629bc72158"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#ae812b134143c5a573c2b323652d6cfd9">Deleter_func</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object.html#a8abab147bbce40b73ee676629bc72158">m_del_func</a></td></tr>
-<tr class="memdesc:a8abab147bbce40b73ee676629bc72158"><td class="mdescLeft">&#160;</td><td class="mdescRight">Functor invoked as <code>m_del_func(m_addr, Collection_db::m_shm_arena)</code> to destroy the object.  <a href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object.html#a8abab147bbce40b73ee676629bc72158">More...</a><br /></td></tr>
+<tr class="memitem:a8abab147bbce40b73ee676629bc72158"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#ac1d0c82426b682605c35046510da8e21">Deleter_func</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object.html#a8abab147bbce40b73ee676629bc72158">m_del_func</a></td></tr>
+<tr class="memdesc:a8abab147bbce40b73ee676629bc72158"><td class="mdescLeft">&#160;</td><td class="mdescRight">Func-ptr invoked as <code>m_del_func(m_addr, Collection_db::m_shm_arena)</code> to destroy the object.  <a href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object.html#a8abab147bbce40b73ee676629bc72158">More...</a><br /></td></tr>
 <tr class="separator:a8abab147bbce40b73ee676629bc72158"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename Shm_arena_t&gt;<br />
-struct ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::Collection_db::Object</div><p >A single constructed object's tracking data: its address and the functor to destroy/dealloc it. </p>
+struct ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::Collection_db::Object</div><p >A single constructed object's tracking data: its address and the function to destroy/dealloc it. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00483">483</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00473">473</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="a14ba16e315a064bc1b6ab84825fbee0f" name="a14ba16e315a064bc1b6ab84825fbee0f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a14ba16e315a064bc1b6ab84825fbee0f">&#9670;&nbsp;</a></span>m_addr</h2>
@@ -116,9 +116,9 @@ template&lt;typename Shm_arena_t &gt; </div>
 
 <p>Process-local address of the constructed object (as returned by <code>construct&lt;T&gt;()</code>). </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00488">488</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00478">478</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01710">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::constructing_obj()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01699">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::constructing_obj()</a>.</p>
 
 </div>
 </div>
@@ -131,16 +131,16 @@ template&lt;typename Shm_arena_t &gt; </div>
 template&lt;typename Shm_arena_t &gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#ae812b134143c5a573c2b323652d6cfd9">Deleter_func</a> <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin</a>&lt; Shm_arena_t &gt;::Collection_db::Object::m_del_func</td>
+          <td class="memname"><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#ac1d0c82426b682605c35046510da8e21">Deleter_func</a> <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin</a>&lt; Shm_arena_t &gt;::Collection_db::Object::m_del_func</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Functor invoked as <code>m_del_func(m_addr, Collection_db::m_shm_arena)</code> to destroy the object. </p>
+<p>Func-ptr invoked as <code>m_del_func(m_addr, Collection_db::m_shm_arena)</code> to destroy the object. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00490">490</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00480">480</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01710">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::constructing_obj()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01699">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::constructing_obj()</a>.</p>
 
 </div>
 </div>
@@ -150,7 +150,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Tue Dec 1 2026 18:13:40 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+Generated on Fri Dec 18 2026 04:08:52 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
 </small></address>
 </body>
 </html>

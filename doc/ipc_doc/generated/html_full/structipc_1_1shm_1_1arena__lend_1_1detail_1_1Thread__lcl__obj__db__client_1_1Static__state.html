@@ -103,7 +103,7 @@ Public Attributes</h2></td></tr>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename Shm_arena_t&gt;<br />
 struct ipc::shm::arena_lend::detail::Thread_lcl_obj_db_client&lt; Shm_arena_t &gt;::Static_state</div><p >Singleton state shared across all per-thread <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__client.html" title="(Internal-use) Where a Thread_lcl_obj_db_admin cannot handle lend-object and dispose-object tracking,...">Thread_lcl_obj_db_client</a> instances (for a given <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__client.html#ad779a4651c3b36749c83b3b7fd97cf53" title="Short-hand alias for the template parameter.">Shm_arena</a> type). </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01112">1112</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01102">1102</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a212acc255ce984a1f6e5942734b44001" name="a212acc255ce984a1f6e5942734b44001"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a212acc255ce984a1f6e5942734b44001">&#9670;&nbsp;</a></span>Static_state()</h2>
@@ -121,9 +121,9 @@ template&lt;typename Shm_arena_t &gt; </div>
 
 <p>Constructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l03449">3449</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l03438">3438</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02864">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_client&lt; Shm_arena_t &gt;::dbs_set_logger()</a>.</p>
+<p class="reference">References <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02853">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_client&lt; Shm_arena_t &gt;::dbs_set_logger()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -153,7 +153,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 <p >Each key is a collection ID (1&lt;=&gt;1 SHM-arena in <em>this</em> process) being destroyed; that key's value is the progress state of what is yet to be done before completing the destruction of that arena fully. Namely it is the set of <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__client.html" title="(Internal-use) Where a Thread_lcl_obj_db_admin cannot handle lend-object and dispose-object tracking,...">Thread_lcl_obj_db_client</a> pointers showing which ones (for that arena's cleanup) have yet to do their thing (which is, again, simply the removal of that <code>collection_id_t</code>-node from <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__client.html#aa648c6d3d89087af8b1d03252302aaf5" title="For each arena for which 1+ lending_obj() or (owner-process overload) disposing_obj() has been perfor...">m_per_arena_stats_shards</a>).</p>
 <p >That operation is <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__client.html#a9b4b2e2488a1d2ef81a5e6c554af11e3" title="If m_forget_resources_requested_poll_flag has been armed (by forgetting_shm_arena() from potentially ...">if_requested_forget_arena_related_resources()</a> and is gated on <code>Thread_lcl_obj_db_client::m_forget_resources_requested_poll_flag.poll_armed()</code> returning <code>true</code>; the fast-path is it returns <code>false</code>, and thus there is nothing for that method to do. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01139">1139</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01129">1129</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
 </div>
 </div>
@@ -173,7 +173,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 
 <p>Registry of all extant per-thread <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__client.html" title="(Internal-use) Where a Thread_lcl_obj_db_admin cannot handle lend-object and dispose-object tracking,...">Thread_lcl_obj_db_client</a> objects; manages their lifecycle and logger. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01142">1142</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01132">1132</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
 </div>
 </div>
@@ -183,7 +183,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Tue Dec 1 2026 18:13:40 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+Generated on Fri Dec 18 2026 04:08:52 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
 </small></address>
 </body>
 </html>

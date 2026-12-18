@@ -112,7 +112,7 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a86e0d76b0627e1a0a02c21d86131f3f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ref-cted handle to the <a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Owner__obj__disposer__and__mdt.html#a98af4cadcfdd620922b0664a399549a9" title="Alias for template parameter.">Shm_arena</a> that <code>-&gt;construct&lt;T&gt;()</code>ed, creating us as part of that.  <a href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Owner__obj__disposer__and__mdt.html#a86e0d76b0627e1a0a02c21d86131f3f1">More...</a><br /></td></tr>
 <tr class="separator:a86e0d76b0627e1a0a02c21d86131f3f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a632a08e6d02eb31f5250155d44edbf45"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="namespaceipc_1_1shm_1_1arena__lend_1_1detail.html#a0aab893c888879bb797ba67dfec7cada">pool_id_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Owner__obj__disposer__and__mdt.html#a632a08e6d02eb31f5250155d44edbf45">m_lend_tracker_pool_id</a></td></tr>
-<tr class="memdesc:a632a08e6d02eb31f5250155d44edbf45"><td class="mdescLeft">&#160;</td><td class="mdescRight">ID of aux (use-count-tracking) SHM-pool, as output by <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#a7a5df634e9940f373002c9a245726cf2" title="Records a newly construct&lt;T&gt;(...)ed object.">Thread_lcl_obj_db_admin::constructing_obj()</a>.  <a href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Owner__obj__disposer__and__mdt.html#a632a08e6d02eb31f5250155d44edbf45">More...</a><br /></td></tr>
+<tr class="memdesc:a632a08e6d02eb31f5250155d44edbf45"><td class="mdescLeft">&#160;</td><td class="mdescRight">ID of aux (use-count-tracking) SHM-pool, as output by <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#adfb46a2a253fdaeae6970570d8112370" title="Records a newly construct&lt;T&gt;(...)ed object.">Thread_lcl_obj_db_admin::constructing_obj()</a>.  <a href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Owner__obj__disposer__and__mdt.html#a632a08e6d02eb31f5250155d44edbf45">More...</a><br /></td></tr>
 <tr class="separator:a632a08e6d02eb31f5250155d44edbf45"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7449586d11f41c280110a9b93dc33e2b"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="namespaceipc_1_1shm_1_1arena__lend_1_1detail.html#a69067e5dc79a5b0baf6a196da8f7353f">use_ct_idx_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Owner__obj__disposer__and__mdt.html#a7449586d11f41c280110a9b93dc33e2b">m_use_ct_idx</a></td></tr>
 <tr class="memdesc:a7449586d11f41c280110a9b93dc33e2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The use-count slot within pool identified by <a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Owner__obj__disposer__and__mdt.html#a632a08e6d02eb31f5250155d44edbf45" title="ID of aux (use-count-tracking) SHM-pool, as output by Thread_lcl_obj_db_admin::constructing_obj().">m_lend_tracker_pool_id</a>, as output by the same obj-DB-admin method.  <a href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Owner__obj__disposer__and__mdt.html#a7449586d11f41c280110a9b93dc33e2b">More...</a><br /></td></tr>
@@ -277,7 +277,7 @@ template&lt;typename T &gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="obj__disposer_8hpp_source.html#l00196">196</a> of file <a class="el" href="obj__disposer_8hpp_source.html">obj_disposer.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01809">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::disposing_obj()</a>, <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02886">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_client&lt; Shm_arena_t &gt;::disposing_obj()</a>, <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01663">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::this_thread_obj_db()</a>, <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02858">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_client&lt; Shm_arena_t &gt;::this_thread_obj_db()</a>, and <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01669">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::this_thread_piggy_scan()</a>.</p>
+<p class="reference">References <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01798">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::disposing_obj()</a>, <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02875">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_client&lt; Shm_arena_t &gt;::disposing_obj()</a>, <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01653">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::this_thread_obj_db()</a>, <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02847">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_client&lt; Shm_arena_t &gt;::this_thread_obj_db()</a>, and <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01659">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::this_thread_piggy_scan()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -323,7 +323,7 @@ template&lt;typename Shm_arena_t &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>ID of aux (use-count-tracking) SHM-pool, as output by <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#a7a5df634e9940f373002c9a245726cf2" title="Records a newly construct&lt;T&gt;(...)ed object.">Thread_lcl_obj_db_admin::constructing_obj()</a>. </p>
+<p>ID of aux (use-count-tracking) SHM-pool, as output by <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#adfb46a2a253fdaeae6970570d8112370" title="Records a newly construct&lt;T&gt;(...)ed object.">Thread_lcl_obj_db_admin::constructing_obj()</a>. </p>
 
 <p class="definition">Definition at line <a class="el" href="obj__disposer_8hpp_source.html#l00164">164</a> of file <a class="el" href="obj__disposer_8hpp_source.html">obj_disposer.hpp</a>.</p>
 
@@ -378,7 +378,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Tue Dec 1 2026 18:13:40 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+Generated on Fri Dec 18 2026 04:08:51 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
 </small></address>
 </body>
 </html>

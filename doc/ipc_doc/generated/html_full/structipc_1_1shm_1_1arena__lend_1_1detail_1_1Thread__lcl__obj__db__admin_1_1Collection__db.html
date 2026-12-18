@@ -87,7 +87,7 @@ Collaboration diagram for ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object.html">Object</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A single constructed object's tracking data: its address and the functor to destroy/dealloc it.  <a href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A single constructed object's tracking data: its address and the function to destroy/dealloc it.  <a href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -102,10 +102,10 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a2bfc22ac895a6445b45e925c8d3e43e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admin-mode <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Lend__tracker__pool.html" title="This internal-use class represents, essentially, a handle to the use-count database (which the class ...">Lend_tracker_pool</a> for use-count tracking of objects constructed in this arena + cting thread.  <a href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db.html#a2bfc22ac895a6445b45e925c8d3e43e0">More...</a><br /></td></tr>
 <tr class="separator:a2bfc22ac895a6445b45e925c8d3e43e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2dac3fdefc511cd9014e6ed0effc2804"><td class="memItemLeft" align="right" valign="top">flow::util::Linked_hash_map&lt; <a class="el" href="namespaceipc_1_1shm_1_1arena__lend_1_1detail.html#a69067e5dc79a5b0baf6a196da8f7353f">use_ct_idx_t</a>, <a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object.html">Object</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db.html#a2dac3fdefc511cd9014e6ed0effc2804">m_objs</a></td></tr>
-<tr class="memdesc:a2dac3fdefc511cd9014e6ed0effc2804"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map from use-count-slot index to <a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object.html" title="A single constructed object&#39;s tracking data: its address and the functor to destroy/dealloc it.">Object</a>, in insertion (construction) order.  <a href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db.html#a2dac3fdefc511cd9014e6ed0effc2804">More...</a><br /></td></tr>
+<tr class="memdesc:a2dac3fdefc511cd9014e6ed0effc2804"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map from use-count-slot index to <a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object.html" title="A single constructed object&#39;s tracking data: its address and the function to destroy/dealloc it.">Object</a>, in insertion (construction) order.  <a href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db.html#a2dac3fdefc511cd9014e6ed0effc2804">More...</a><br /></td></tr>
 <tr class="separator:a2dac3fdefc511cd9014e6ed0effc2804"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a91fe8bb85477ed86df5a0af16ba2e34e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceipc_1_1shm_1_1arena__lend_1_1detail_1_1stat.html#abc032ebebb6beb6f2793f404299eb932">stat::Sharded_stats</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db.html#a91fe8bb85477ed86df5a0af16ba2e34e">m_stats_shard</a></td></tr>
-<tr class="memdesc:a91fe8bb85477ed86df5a0af16ba2e34e"><td class="mdescLeft">&#160;</td><td class="mdescRight">For <code>*this</code> arena, for the containing-<code>*this</code>-constructing thread, the stat-members (all atomic) directly updated during thread-local operations, including along the fast-paths of <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#ad9297699c93396fecc357c4a17db2d59" title="If the calling thread has a Thread_lcl_obj_db_admin (i.e., this_thread_obj_db() has been called at le...">this_thread_piggy_scan()</a>, <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#a7a5df634e9940f373002c9a245726cf2" title="Records a newly construct&lt;T&gt;(...)ed object.">constructing_obj()</a>, <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#a2e74b1d150f7a333ad5961371817fb85" title="Records disposal of a handle to a constructed object (as of this writing: shared_ptr group reaching r...">disposing_obj()</a>, <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#aa09ccd5bb17663d2226d1af1b696a4a3" title="Records that a constructed object is being lent (IPC-transmitted) to another process.">lending_obj()</a>.  <a href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db.html#a91fe8bb85477ed86df5a0af16ba2e34e">More...</a><br /></td></tr>
+<tr class="memdesc:a91fe8bb85477ed86df5a0af16ba2e34e"><td class="mdescLeft">&#160;</td><td class="mdescRight">For <code>*this</code> arena, for the containing-<code>*this</code>-constructing thread, the stat-members (all atomic) directly updated during thread-local operations, including along the fast-paths of <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#ad9297699c93396fecc357c4a17db2d59" title="If the calling thread has a Thread_lcl_obj_db_admin (i.e., this_thread_obj_db() has been called at le...">this_thread_piggy_scan()</a>, <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#adfb46a2a253fdaeae6970570d8112370" title="Records a newly construct&lt;T&gt;(...)ed object.">constructing_obj()</a>, <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#a2e74b1d150f7a333ad5961371817fb85" title="Records disposal of a handle to a constructed object (as of this writing: shared_ptr group reaching r...">disposing_obj()</a>, <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#aa09ccd5bb17663d2226d1af1b696a4a3" title="Records that a constructed object is being lent (IPC-transmitted) to another process.">lending_obj()</a>.  <a href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db.html#a91fe8bb85477ed86df5a0af16ba2e34e">More...</a><br /></td></tr>
 <tr class="separator:a91fe8bb85477ed86df5a0af16ba2e34e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -113,7 +113,7 @@ Public Attributes</h2></td></tr>
 struct ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::Collection_db</div><p >Per-arena (per-collection-ID) tracking state owned by this per-thread admin. </p>
 <p >One of these exists for each arena from which at least one object has been <code>construct&lt;&gt;()</code>ed in this thread (or, if this is a degraded-admin thread, that thread's spawning &ndash; now dead &ndash; thread). </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00478">478</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00468">468</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="a2bfc22ac895a6445b45e925c8d3e43e0" name="a2bfc22ac895a6445b45e925c8d3e43e0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2bfc22ac895a6445b45e925c8d3e43e0">&#9670;&nbsp;</a></span>m_lend_tracker_pool</h2>
@@ -133,9 +133,9 @@ template&lt;typename Shm_arena_t &gt; </div>
 <p >It is <code>optional</code> so that <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#abb1f4f8efd5a544108ce786194d4fbd4" title="Post-scan scan and cleanup for a thread that is exiting (or in degraded-admin mode): for each arena w...">inactive_arenas_scan()</a> can delete the <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Lend__tracker__pool.html" title="This internal-use class represents, essentially, a handle to the use-count database (which the class ...">Lend_tracker_pool</a> (key step in freeing that RAM) without removing/destroying <a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db.html" title="Per-arena (per-collection-ID) tracking state owned by this per-thread admin.">Collection_db</a> entirely (due to concurrent stat-consumption possibility w/r/t <a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db.html#a91fe8bb85477ed86df5a0af16ba2e34e" title="For *this arena, for the containing-*this-constructing thread, the stat-members (all atomic) directly...">m_stats_shard</a>).</p>
 <dl class="section warning"><dt>Warning</dt><dd>Careful; when modifying the <code>optional</code>, or reading it from not-tracked-thread, must lock <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#adf8a98856b5043d00aa3ad920b81a273" title="Protects map m_collection_dbs; but don&#39;t always lock when accessing map; see m_collection_dbs doc hea...">m_collection_dbs_mutex</a> as explained in its doc header. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00508">508</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00498">498</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01710">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::constructing_obj()</a>, and <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02648">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::stats_update_pre_consumption()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01699">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::constructing_obj()</a>, and <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02637">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::stats_update_pre_consumption()</a>.</p>
 
 </div>
 </div>
@@ -155,9 +155,9 @@ template&lt;typename Shm_arena_t &gt; </div>
 
 <p>Pool-ID of <a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db.html#a2bfc22ac895a6445b45e925c8d3e43e0" title="Admin-mode Lend_tracker_pool for use-count tracking of objects constructed in this arena + cting thre...">m_lend_tracker_pool</a>; generated once on first construct from this arena + cting thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00497">497</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00487">487</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01710">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::constructing_obj()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01699">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::constructing_obj()</a>.</p>
 
 </div>
 </div>
@@ -175,12 +175,12 @@ template&lt;typename Shm_arena_t &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Map from use-count-slot index to <a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object.html" title="A single constructed object&#39;s tracking data: its address and the functor to destroy/dealloc it.">Object</a>, in insertion (construction) order. </p>
+<p>Map from use-count-slot index to <a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db_1_1Object.html" title="A single constructed object&#39;s tracking data: its address and the function to destroy/dealloc it.">Object</a>, in insertion (construction) order. </p>
 <p >The insertion-order property (via <code>Linked_hash_map</code>) enables the oldest-to-newest scan in <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#af783caa6754900808c984fdde976c289" title="Core of the piggy-scan (+ certain special-case triggers): for each arena tracked by *this,...">unused_obj_scan()</a>: older objects are likelier to have reached use-count zero. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00515">515</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00505">505</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01710">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::constructing_obj()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01699">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::constructing_obj()</a>.</p>
 
 </div>
 </div>
@@ -200,7 +200,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 
 <p>The arena that owns the SHM backing for objects tracked by this <code><a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Collection__db.html" title="Per-arena (per-collection-ID) tracking state owned by this per-thread admin.">Collection_db</a></code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00494">494</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00484">484</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
 </div>
 </div>
@@ -218,12 +218,12 @@ template&lt;typename Shm_arena_t &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>For <code>*this</code> arena, for the containing-<code>*this</code>-constructing thread, the stat-members (all atomic) directly updated during thread-local operations, including along the fast-paths of <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#ad9297699c93396fecc357c4a17db2d59" title="If the calling thread has a Thread_lcl_obj_db_admin (i.e., this_thread_obj_db() has been called at le...">this_thread_piggy_scan()</a>, <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#a7a5df634e9940f373002c9a245726cf2" title="Records a newly construct&lt;T&gt;(...)ed object.">constructing_obj()</a>, <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#a2e74b1d150f7a333ad5961371817fb85" title="Records disposal of a handle to a constructed object (as of this writing: shared_ptr group reaching r...">disposing_obj()</a>, <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#aa09ccd5bb17663d2226d1af1b696a4a3" title="Records that a constructed object is being lent (IPC-transmitted) to another process.">lending_obj()</a>. </p>
+<p>For <code>*this</code> arena, for the containing-<code>*this</code>-constructing thread, the stat-members (all atomic) directly updated during thread-local operations, including along the fast-paths of <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#ad9297699c93396fecc357c4a17db2d59" title="If the calling thread has a Thread_lcl_obj_db_admin (i.e., this_thread_obj_db() has been called at le...">this_thread_piggy_scan()</a>, <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#adfb46a2a253fdaeae6970570d8112370" title="Records a newly construct&lt;T&gt;(...)ed object.">constructing_obj()</a>, <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#a2e74b1d150f7a333ad5961371817fb85" title="Records disposal of a handle to a constructed object (as of this writing: shared_ptr group reaching r...">disposing_obj()</a>, <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#aa09ccd5bb17663d2226d1af1b696a4a3" title="Records that a constructed object is being lent (IPC-transmitted) to another process.">lending_obj()</a>. </p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="structipc_1_1shm_1_1arena__lend_1_1stat_1_1Sharded__stats.html" title="A bundle of several individually-documented stat-sets – object construct/dispose/live and zombie-reap...">stat::Sharded_stats</a> doc header for some background on the TL-sharding technique in our context. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00524">524</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00514">514</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01710">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::constructing_obj()</a>, and <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02648">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::stats_update_pre_consumption()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01699">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::constructing_obj()</a>, and <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02637">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::stats_update_pre_consumption()</a>.</p>
 
 </div>
 </div>
@@ -233,7 +233,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Tue Dec 1 2026 18:13:40 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+Generated on Fri Dec 18 2026 04:08:52 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
 </small></address>
 </body>
 </html>

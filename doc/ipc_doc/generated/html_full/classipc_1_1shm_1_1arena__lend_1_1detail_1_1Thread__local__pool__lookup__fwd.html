@@ -156,7 +156,7 @@ class ipc::shm::arena_lend::detail::Thread_local_pool_lookup_fwd&lt; Repository_
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00412">412</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00417">417</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
 </div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="a7f4b8c3a3bfc0b19e1682cdeb2e898ab" name="a7f4b8c3a3bfc0b19e1682cdeb2e898ab"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7f4b8c3a3bfc0b19e1682cdeb2e898ab">&#9670;&nbsp;</a></span>Map</h2>
@@ -177,7 +177,7 @@ template&lt;typename Repository_t , typename Shm_arena_t &gt; </div>
 <h3>Internally: Rationale for chosen type</h3>
 <p >As the <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__local__pool__lookup__rev.html#a25e4aba754cdc206fbd7e74cec58ce39" title="Reverse-lookup map type (base vaddr -&gt; Pool_by_base).">Thread_local_pool_lookup_rev::Map</a> cousin uses <code>flat_map</code> (sorted contiguous vector) for cache-friendly <code>upper_bound()</code>, we analogously use <code>unordered_flat_map</code> (open-addressing hash table) for cache-friendly <code>find()</code>. Same rationale. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00433">433</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00438">438</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
 
 </div>
 </div>
@@ -197,7 +197,7 @@ template&lt;typename Repository_t , typename Shm_arena_t &gt; </div>
 
 <p>Short-hand for pool-offset type (byte offset from pool base). </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00422">422</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00427">427</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
 
 </div>
 </div>
@@ -217,7 +217,7 @@ template&lt;typename Repository_t , typename Shm_arena_t &gt; </div>
 
 <p>Short-hand for the template parameter. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00418">418</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00423">423</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
 
 </div>
 </div>
@@ -237,7 +237,7 @@ template&lt;typename Repository_t , typename Shm_arena_t &gt; </div>
 
 <p>Short-hand for the template parameter. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00420">420</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00425">425</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
 
 </div>
 </div>
@@ -258,9 +258,9 @@ template&lt;typename Repository_t , typename Shm_arena_t &gt; </div>
 
 <p>Analogous to <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__local__pool__lookup__rev.html#abaeaf1bd8909acf753609fbb747e713e" title="Constructs this thread-local cache by pulling the current canonical pool state from Repository.">Thread_local_pool_lookup_rev::Thread_local_pool_lookup_rev()</a>. Reminder: Do not call directly. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00600">600</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00605">605</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00679">ipc::shm::arena_lend::detail::Pool_lookup_global_stats&lt; Shm_arena_t, OWNER_ELSE_BORROWER &gt;::stats_mutable()</a>.</p>
+<p class="reference">References <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00684">ipc::shm::arena_lend::detail::Pool_lookup_global_stats&lt; Shm_arena_t, OWNER_ELSE_BORROWER &gt;::stats_mutable()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -286,7 +286,7 @@ template&lt;typename Repository_t , typename Shm_arena_t &gt; </div>
 
 <p>Destructor: runs at thread exit. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00619">619</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00624">624</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
 
 </div>
 </div>
@@ -319,7 +319,7 @@ template&lt;typename Repository_t , typename Shm_arena_t &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The base vaddr of the pool identified by <code>pool_id</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00629">629</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00634">634</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
 
 </div>
 </div>
@@ -350,7 +350,7 @@ template&lt;typename Repository_t , typename Shm_arena_t &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The base vaddr of the pool identified by <code>pool_id</code>; or null. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00640">640</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00645">645</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
 
 </div>
 </div>
@@ -380,7 +380,7 @@ template&lt;typename Repository_t , typename Shm_arena_t &gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00651">651</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00656">656</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
 
 </div>
 </div>
@@ -409,7 +409,7 @@ template&lt;typename Repository_t , typename Shm_arena_t &gt; </div>
 
 <p>Thread-local copy of the canonical hash map: pool ID -&gt; base vaddr. See <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__local__pool__lookup__fwd.html#a7f4b8c3a3bfc0b19e1682cdeb2e898ab" title="Forward-lookup map type (pool ID -&gt; base vaddr).">Map</a> doc and class doc header. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00490">490</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00495">495</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
 
 </div>
 </div>
@@ -437,7 +437,7 @@ template&lt;typename Repository_t , typename Shm_arena_t &gt; </div>
 
 <p>Per-thread mutex protecting <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__local__pool__lookup__fwd.html#a496440086f3a95a67ca91b254f0075c6" title="Thread-local copy of the canonical hash map: pool ID -&gt; base vaddr. See Map doc and class doc header.">m_pool_bases_by_id</a>. Contended by at most 2 threads (local lookup versus pusher). </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00487">487</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00492">492</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
 
 </div>
 </div>
@@ -466,7 +466,7 @@ template&lt;typename Repository_t , typename Shm_arena_t &gt; </div>
 <p>Global registry of per-thread <code>*this</code> instances. </p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__local__pool__lookup__rev.html#acbdc7360dc99ec68903719eeb2e89e88" title="Global registry of per-thread *this instances.">Thread_local_pool_lookup_rev::s_registry</a> &ndash; same protocol applies. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00481">481</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html#l00486">486</a> of file <a class="el" href="thread__lcl__pool__lookup_8hpp_source.html">thread_lcl_pool_lookup.hpp</a>.</p>
 
 </div>
 </div>
@@ -477,7 +477,7 @@ template&lt;typename Repository_t , typename Shm_arena_t &gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Tue Dec 1 2026 18:13:40 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+Generated on Fri Dec 18 2026 04:08:52 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
 </small></address>
 </body>
 </html>

@@ -97,7 +97,7 @@ $(function() {
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">/// @file</span></div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment"></span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#include &quot;ipc/shm/arena_lend/shm_pool_offset_ptr.hpp&quot;</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#include &quot;<a class="code" href="shm__pool__offset__ptr_8hpp.html">ipc/shm/arena_lend/shm_pool_offset_ptr.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceipc_1_1shm_1_1arena__lend.html">ipc::shm::arena_lend</a></div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>{</div>
@@ -131,8 +131,8 @@ $(function() {
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="comment"> *</span></div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="comment"> * No `allocate()` or `deallocate()` methods are provided, as that would be nonsensical.</span></div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment"> * @tparam Repository_type</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="comment"> *         See `Repository_type` parameter to Shm_pool_offset_ptr.</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment"> * @tparam Repository</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="comment"> *         See `Repository_t` parameter to Shm_pool_offset_ptr.</span></div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="comment"> *         Generally in production use: `detail::Borrower_shm_pool_collection_repository&lt;Shm_arena&gt;`,</span></div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="comment"> *         where `Shm_arena` is, e.g., jemalloc::Ipc_arena.</span></div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="comment"> *         The `detail::Borrower_shm_pool_collection_repository` template is not hard-coded</span></div>
@@ -140,7 +140,7 @@ $(function() {
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment"> *         If we were to remove that configurability, hard-coding `detail::Borrower_shm_pool_collection_repository`</span></div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="comment"> *         internally, then the `Shm_arena` part would become the configurable thing (a template parameter).</span></div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Repository_type&gt;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Repository&gt;</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="classipc_1_1shm_1_1arena__lend_1_1Borrower__allocator__arena.html">   72</a></span><span class="keyword">class </span><a class="code hl_class" href="classipc_1_1shm_1_1arena__lend_1_1Borrower__allocator__arena.html">Borrower_allocator_arena</a></div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>{</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="keyword">public</span>:</div>
@@ -173,17 +173,18 @@ $(function() {
 <div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="comment">   *         Pointee type.</span></div>
 <div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment">   */</span></div>
 <div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="classipc_1_1shm_1_1arena__lend_1_1Borrower__allocator__arena.html#a14d0ef744ca77cd5f828c1ddc43cfbab">  104</a></span>  <span class="keyword">using </span><a class="code hl_class" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html">Pointer</a> = <a class="code hl_class" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html">Shm_pool_offset_ptr&lt;T, Repository_type, int, false&gt;</a>;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="classipc_1_1shm_1_1arena__lend_1_1Borrower__allocator__arena.html#a7dec40ffb881a437edf6cdd2bacf8f67">  104</a></span>  <span class="keyword">using </span><a class="code hl_class" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html">Pointer</a> = <a class="code hl_class" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html">Shm_pool_offset_ptr&lt;T, Repository, int, false&gt;</a>;</div>
 <div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>}; <span class="comment">// class Borrower_allocator_arena</span></div>
 <div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
 <div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>} <span class="comment">// namespace ipc::shm::arena_lend</span></div>
 <div class="ttc" id="aclassipc_1_1shm_1_1arena__lend_1_1Borrower__allocator__arena_html"><div class="ttname"><a href="classipc_1_1shm_1_1arena__lend_1_1Borrower__allocator__arena.html">ipc::shm::arena_lend::Borrower_allocator_arena</a></div><div class="ttdoc">When borrowing STL-compliant in-SHM data structures, use this type as the Arena template parameter to...</div><div class="ttdef"><b>Definition:</b> <a href="borrower__allocator__arena_8hpp_source.html#l00072">borrower_allocator_arena.hpp:73</a></div></div>
-<div class="ttc" id="aclassipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr_html"><div class="ttname"><a href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html">ipc::shm::arena_lend::Shm_pool_offset_ptr</a></div><div class="ttdef"><b>Definition:</b> <a href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html#l00078">arena_lend_fwd.hpp:78</a></div></div>
-<div class="ttc" id="anamespaceipc_1_1shm_1_1arena__lend_html"><div class="ttname"><a href="namespaceipc_1_1shm_1_1arena__lend.html">ipc::shm::arena_lend</a></div><div class="ttdoc">ipc::shm sub-module providing the SHM-provider family based on the arena-lending paradigm: each proce...</div><div class="ttdef"><b>Definition:</b> <a href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html#l00066">arena_lend_fwd.hpp:67</a></div></div>
+<div class="ttc" id="aclassipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr_html"><div class="ttname"><a href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html">ipc::shm::arena_lend::Shm_pool_offset_ptr</a></div><div class="ttdoc">The fancy pointer type used by arena-lending SHM-providers (at least SHM-jemalloc),...</div><div class="ttdef"><b>Definition:</b> <a href="shm__pool__offset__ptr_8hpp_source.html#l00148">shm_pool_offset_ptr.hpp:149</a></div></div>
+<div class="ttc" id="anamespaceipc_1_1shm_1_1arena__lend_html"><div class="ttname"><a href="namespaceipc_1_1shm_1_1arena__lend.html">ipc::shm::arena_lend</a></div><div class="ttdoc">ipc::shm sub-module providing the SHM-provider family based on the arena-lending paradigm: each proce...</div><div class="ttdef"><b>Definition:</b> <a href="shm_2arena__lend_2arena__lend__fwd_8hpp_source.html#l00067">arena_lend_fwd.hpp:68</a></div></div>
+<div class="ttc" id="ashm__pool__offset__ptr_8hpp_html"><div class="ttname"><a href="shm__pool__offset__ptr_8hpp.html">shm_pool_offset_ptr.hpp</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Tue Dec 1 2026 18:13:39 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+Generated on Fri Dec 18 2026 04:08:51 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
 </small></address>
 </body>
 </html>

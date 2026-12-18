@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['msg_5fin_5fimpl_0',['Msg_in_impl',['../classipc_1_1transport_1_1struc_1_1Msg__in.html#aa2a5134cece0db05d12cee9cc4c7e366',1,'ipc::transport::struc::Msg_in']]],
-  ['msg_5fout_5fimpl_1',['Msg_out_impl',['../classipc_1_1transport_1_1struc_1_1Msg__out.html#ac593c187d868137e6834be5590915558',1,'ipc::transport::struc::Msg_out']]]
+  ['info_5fcollector_5fdtl_0',['Info_collector_dtl',['../classipc_1_1session_1_1Info__collector.html#abd498944dfdc03063d4bc4a719ce3659',1,'ipc::session::Info_collector']]]
 ];

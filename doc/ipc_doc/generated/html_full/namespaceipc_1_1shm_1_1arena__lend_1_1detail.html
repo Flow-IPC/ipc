@@ -106,7 +106,7 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global stats singleton for either Owner_pool_lookup_global_stats or Borrower_pool_lookup_global_stats, per SHM-provider (as identified by <code>Shm_arena</code> type).  <a href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Pool__lookup__global__stats.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Shm__pool__offset__ptr__data.html">Shm_pool_offset_ptr_data</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Implementation core of <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html">Shm_pool_offset_ptr</a>.  <a href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Shm__pool__offset__ptr__data.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Implementation core of <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html" title="The fancy pointer type used by arena-lending SHM-providers (at least SHM-jemalloc),...">Shm_pool_offset_ptr</a>.  <a href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Shm__pool__offset__ptr__data.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Shm__pool__offset__ptr__data__base.html">Shm_pool_offset_ptr_data_base</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parameterization-independent aspects of <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Shm__pool__offset__ptr__data.html" title="Implementation core of Shm_pool_offset_ptr.">Shm_pool_offset_ptr_data</a> segregated in non-template base.  <a href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Shm__pool__offset__ptr__data__base.html#details">More...</a><br /></td></tr>
@@ -151,10 +151,10 @@ Functions</h2></td></tr>
 <tr class="memitem:a47a04efccf866d80e90b4e0fc4d3a0e8"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespaceipc_1_1shm_1_1arena__lend.html#acc800000b85abb07c662119b3cd9027d">Obj_handle</a>&lt; T &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceipc_1_1shm_1_1arena__lend_1_1detail.html#a47a04efccf866d80e90b4e0fc4d3a0e8">construct_with_borrower_obj_disposer</a> (T *addr, <a class="el" href="namespaceipc_1_1shm_1_1arena__lend_1_1detail.html#a0aab893c888879bb797ba67dfec7cada">pool_id_t</a> lend_tracker_pool_id, <a class="el" href="namespaceipc_1_1shm_1_1arena__lend_1_1detail.html#a69067e5dc79a5b0baf6a196da8f7353f">use_ct_idx_t</a> use_ct_idx, <a class="el" href="namespaceipc_1_1shm_1_1arena__lend.html#afded3780fcd86cd710a16365a74b02c1">owner_id_t</a> owner_id, <a class="el" href="namespaceipc_1_1shm_1_1arena__lend.html#ab524bbd5bf7d40cff14d2eeab6a5e202">collection_id_t</a> collection_id, std::shared_ptr&lt; const Shm_session &gt; &amp;&amp;shm_session_to_keep_alive)</td></tr>
 <tr class="memdesc:a47a04efccf866d80e90b4e0fc4d3a0e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">(Roughly) the borrower-side counterpart of <a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Owner__obj__disposer__and__mdt.html" title="Internal-use shared_ptr disposer object, attached to every cross-process-lendable object handle retur...">Owner_obj_disposer_and_mdt</a>, this returns a borrower-side handle <code>shared_ptr&lt;T&gt;</code> whose disposer is the borrower-side counterpart to <a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Owner__obj__disposer__and__mdt.html" title="Internal-use shared_ptr disposer object, attached to every cross-process-lendable object handle retur...">Owner_obj_disposer_and_mdt</a>.  <a href="namespaceipc_1_1shm_1_1arena__lend_1_1detail.html#a47a04efccf866d80e90b4e0fc4d3a0e8">More...</a><br /></td></tr>
 <tr class="separator:a47a04efccf866d80e90b4e0fc4d3a0e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a57816d3f019975868432a9358108ed03"><td class="memTemplParams" colspan="2">template&lt;typename Repository_type , bool CAN_STORE_RAW_PTR&gt; </td></tr>
-<tr class="memitem:a57816d3f019975868432a9358108ed03"><td class="memTemplItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceipc_1_1shm_1_1arena__lend_1_1detail.html#a57816d3f019975868432a9358108ed03">operator&lt;&lt;</a> (std::ostream &amp;os, <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Shm__pool__offset__ptr__data.html">Shm_pool_offset_ptr_data</a>&lt; Repository_type, CAN_STORE_RAW_PTR &gt; val)</td></tr>
-<tr class="memdesc:a57816d3f019975868432a9358108ed03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prints string representation of the given <code><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Shm__pool__offset__ptr__data.html" title="Implementation core of Shm_pool_offset_ptr.">Shm_pool_offset_ptr_data</a></code> to the given <code>ostream</code>.  <a href="namespaceipc_1_1shm_1_1arena__lend_1_1detail.html#a57816d3f019975868432a9358108ed03">More...</a><br /></td></tr>
-<tr class="separator:a57816d3f019975868432a9358108ed03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4299f127485669c07729d38e94a0aaf7"><td class="memTemplParams" colspan="2">template&lt;typename Repository_t , bool CAN_STORE_RAW_PTR&gt; </td></tr>
+<tr class="memitem:a4299f127485669c07729d38e94a0aaf7"><td class="memTemplItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceipc_1_1shm_1_1arena__lend_1_1detail.html#a4299f127485669c07729d38e94a0aaf7">operator&lt;&lt;</a> (std::ostream &amp;os, <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Shm__pool__offset__ptr__data.html">Shm_pool_offset_ptr_data</a>&lt; Repository_t, CAN_STORE_RAW_PTR &gt; val)</td></tr>
+<tr class="memdesc:a4299f127485669c07729d38e94a0aaf7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prints string representation of the given <code><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Shm__pool__offset__ptr__data.html" title="Implementation core of Shm_pool_offset_ptr.">Shm_pool_offset_ptr_data</a></code> to the given <code>ostream</code>.  <a href="namespaceipc_1_1shm_1_1arena__lend_1_1detail.html#a4299f127485669c07729d38e94a0aaf7">More...</a><br /></td></tr>
+<tr class="separator:a4299f127485669c07729d38e94a0aaf7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adb859e414a6ea8c196766f0b67b37927"><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceipc_1_1shm_1_1arena__lend_1_1detail.html#adb859e414a6ea8c196766f0b67b37927">operator&lt;&lt;</a> (std::ostream &amp;os, const <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Lend__tracker__pool.html">Lend_tracker_pool</a> &amp;val)</td></tr>
 <tr class="memdesc:adb859e414a6ea8c196766f0b67b37927"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prints string representation of the given <code><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Lend__tracker__pool.html" title="This internal-use class represents, essentially, a handle to the use-count database (which the class ...">Lend_tracker_pool</a></code> to the given <code>ostream</code>.  <a href="namespaceipc_1_1shm_1_1arena__lend_1_1detail.html#adb859e414a6ea8c196766f0b67b37927">More...</a><br /></td></tr>
 <tr class="separator:adb859e414a6ea8c196766f0b67b37927"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -321,7 +321,7 @@ template&lt;typename T , typename Shm_session &gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="obj__disposer_8hpp_source.html#l00234">234</a> of file <a class="el" href="obj__disposer_8hpp_source.html">obj_disposer.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02886">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_client&lt; Shm_arena_t &gt;::disposing_obj()</a>, <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02858">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_client&lt; Shm_arena_t &gt;::this_thread_obj_db()</a>, and <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01669">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::this_thread_piggy_scan()</a>.</p>
+<p class="reference">References <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02875">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_client&lt; Shm_arena_t &gt;::disposing_obj()</a>, <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l02847">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_client&lt; Shm_arena_t &gt;::this_thread_obj_db()</a>, and <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l01659">ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::this_thread_piggy_scan()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="shm__session_8hpp_source.html#l01125">ipc::session::shm::arena_lend::jemalloc::Shm_session::borrow_object()</a>.</p>
 <div class="dynheader">
@@ -379,13 +379,13 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a57816d3f019975868432a9358108ed03" name="a57816d3f019975868432a9358108ed03"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a57816d3f019975868432a9358108ed03">&#9670;&nbsp;</a></span>operator&lt;&lt;() <span class="overload">[2/2]</span></h2>
+<a id="a4299f127485669c07729d38e94a0aaf7" name="a4299f127485669c07729d38e94a0aaf7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4299f127485669c07729d38e94a0aaf7">&#9670;&nbsp;</a></span>operator&lt;&lt;() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Repository_type , bool CAN_STORE_RAW_PTR&gt; </div>
+template&lt;typename Repository_t , bool CAN_STORE_RAW_PTR&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname">std::ostream &amp; ipc::shm::arena_lend::detail::operator&lt;&lt; </td>
@@ -396,7 +396,7 @@ template&lt;typename Repository_type , bool CAN_STORE_RAW_PTR&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Shm__pool__offset__ptr__data.html">Shm_pool_offset_ptr_data</a>&lt; Repository_type, CAN_STORE_RAW_PTR &gt;&#160;</td>
+          <td class="paramtype"><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Shm__pool__offset__ptr__data.html">Shm_pool_offset_ptr_data</a>&lt; Repository_t, CAN_STORE_RAW_PTR &gt;&#160;</td>
           <td class="paramname"><em>val</em>&#160;</td>
         </tr>
         <tr>
@@ -424,7 +424,7 @@ template&lt;typename Repository_type , bool CAN_STORE_RAW_PTR&gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Tue Dec 1 2026 18:13:40 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+Generated on Fri Dec 18 2026 04:08:51 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
 </small></address>
 </body>
 </html>

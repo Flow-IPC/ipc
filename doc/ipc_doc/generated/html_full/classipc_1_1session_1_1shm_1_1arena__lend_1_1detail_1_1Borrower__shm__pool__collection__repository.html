@@ -174,7 +174,7 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:a7126be7e00e0ddfd90c69275a9abe1aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Key high-performance API: Given an in-SHM location as the pool and in-pool offset (values that remain constant between the lending process and us, the borrowing process) returns the process-local (local process being us, the borrower) vaddr pointing to that in-SHM location.  <a href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#a7126be7e00e0ddfd90c69275a9abe1aa">More...</a><br /></td></tr>
 <tr class="separator:a7126be7e00e0ddfd90c69275a9abe1aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5e23689b3bfea9e8f3fc53ce26d15333"><td class="memItemLeft" align="right" valign="top">static void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#a5e23689b3bfea9e8f3fc53ce26d15333">to_address_safe</a> (<a class="el" href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#a9e8732274bf7a39ec455ba4bbf0125b5">pool_id_t</a> pool_id, <a class="el" href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#a2b9d477a097fbf4b3b23378792d5a115">pool_offset_t</a> pool_offset)</td></tr>
-<tr class="memdesc:a5e23689b3bfea9e8f3fc53ce26d15333"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identical to <a class="el" href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#a7126be7e00e0ddfd90c69275a9abe1aa" title="Key high-performance API: Given an in-SHM location as the pool and in-pool offset (values that remain...">to_address()</a> except returns null on invalid (no-longer borrowed or never-borrowed) pool ID.  <a href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#a5e23689b3bfea9e8f3fc53ce26d15333">More...</a><br /></td></tr>
+<tr class="memdesc:a5e23689b3bfea9e8f3fc53ce26d15333"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identical to <a class="el" href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#a7126be7e00e0ddfd90c69275a9abe1aa" title="Key high-performance API: Given an in-SHM location as the pool and in-pool offset (values that remain...">to_address()</a> except returns null on invalid (no-longer-borrowed or never-borrowed) pool ID.  <a href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#a5e23689b3bfea9e8f3fc53ce26d15333">More...</a><br /></td></tr>
 <tr class="separator:a5e23689b3bfea9e8f3fc53ce26d15333"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa9880eb239e66c4a43dc18dd494b5afb"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#aa9880eb239e66c4a43dc18dd494b5afb">from_address</a> (const void *address, <a class="el" href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#a9e8732274bf7a39ec455ba4bbf0125b5">pool_id_t</a> &amp;pool_id, <a class="el" href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#a2b9d477a097fbf4b3b23378792d5a115">pool_offset_t</a> &amp;pool_offset)</td></tr>
 <tr class="memdesc:aa9880eb239e66c4a43dc18dd494b5afb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Key high-performance API: Essentially the reverse of <a class="el" href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#a7126be7e00e0ddfd90c69275a9abe1aa" title="Key high-performance API: Given an in-SHM location as the pool and in-pool offset (values that remain...">to_address()</a>.  <a href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#aa9880eb239e66c4a43dc18dd494b5afb">More...</a><br /></td></tr>
@@ -245,7 +245,7 @@ class ipc::session::shm::arena_lend::detail::Borrower_shm_pool_collection_reposi
 </ul>
 <h3>Responsibility: Offset-pointer resolution for Shm_pool_offset_ptr</h3>
 <p >One uses <a class="el" href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#a7126be7e00e0ddfd90c69275a9abe1aa" title="Key high-performance API: Given an in-SHM location as the pool and in-pool offset (values that remain...">to_address()</a> for forward lookup (<code>pool_id</code> + offset -&gt; vaddr). One uses <a class="el" href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#aa9880eb239e66c4a43dc18dd494b5afb" title="Key high-performance API: Essentially the reverse of to_address().">from_address()</a> for the reverse lookup (vaddr -&gt; <code>pool_id</code> + offset).</p>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html">ipc::shm::arena_lend::Shm_pool_offset_ptr</a></dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classipc_1_1shm_1_1arena__lend_1_1Shm__pool__offset__ptr.html" title="The fancy pointer type used by arena-lending SHM-providers (at least SHM-jemalloc),...">ipc::shm::arena_lend::Shm_pool_offset_ptr</a></dd></dl>
 <p>The <code>register_*()</code> stuff above provides the necessary inputs to make these work.</p>
 <h3>Impl</h3>
 <p >We could pontificate here about this and that impl detail, but it would probably not be helpful didactically, as it's all about various details, and those are documented closer to the fact. So we'd just be redundant. In this case it's best to just start with the data members and see how things interact.</p>
@@ -745,7 +745,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="borrower__shm__pool__collection__repository_8hpp_source.html#l00642">642</a> of file <a class="el" href="borrower__shm__pool__collection__repository_8hpp_source.html">borrower_shm_pool_collection_repository.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="shm__session_8cpp_source.html#l00681">ipc::session::shm::arena_lend::jemalloc::Shm_session::borrowed_shm_pool_live_info()</a>, and <a class="el" href="shm__session_8cpp_source.html#l00703">ipc::session::shm::arena_lend::jemalloc::Shm_session::borrower_pool_stats_process_wide()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="shm__session_8cpp_source.html#l00684">ipc::session::shm::arena_lend::jemalloc::Shm_session::borrowed_shm_pool_live_info()</a>, and <a class="el" href="shm__session_8cpp_source.html#l00706">ipc::session::shm::arena_lend::jemalloc::Shm_session::borrower_pool_stats_process_wide()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -873,7 +873,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 
 <p class="reference">References <a class="el" href="arena__lend__stats_8hpp_source.html#l01038">ipc::shm::arena_lend::stat::Borrower_pool_stats::m_arena_first_register_count</a>, <a class="el" href="arena__lend__stats_8hpp_source.html#l01020">ipc::shm::arena_lend::stat::Borrower_pool_stats::m_arena_register_count</a>, <a class="el" href="arena__lend__stats_8hpp_source.html#l00935">ipc::shm::arena_lend::stat::Uniq_arena_id::m_id1</a>, <a class="el" href="arena__lend__stats_8hpp_source.html#l00941">ipc::shm::arena_lend::stat::Uniq_arena_id::m_id2</a>, <a class="el" href="arena__lend__stats_8hpp_source.html#l01051">ipc::shm::arena_lend::stat::Borrower_pool_stats::m_n_borrowed_arenas</a>, <a class="el" href="arena__lend__stats_8hpp_source.html#l01054">ipc::shm::arena_lend::stat::Borrower_pool_stats::m_n_borrowed_arenas_hi_wmark</a>, and <a class="el" href="arena__lend__stats_8hpp_source.html#l01017">ipc::shm::arena_lend::stat::Borrower_pool_stats::m_uniq_arena_id</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="shm__session_8cpp_source.html#l00548">ipc::session::shm::arena_lend::jemalloc::Shm_session::receive_arena()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="shm__session_8cpp_source.html#l00551">ipc::session::shm::arena_lend::jemalloc::Shm_session::receive_arena()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -938,7 +938,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="borrower__shm__pool__collection__repository_8hpp_source.html#l00893">893</a> of file <a class="el" href="borrower__shm__pool__collection__repository_8hpp_source.html">borrower_shm_pool_collection_repository.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="shm__session_8cpp_source.html#l00574">ipc::session::shm::arena_lend::jemalloc::Shm_session::receive_shm_pool()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="shm__session_8cpp_source.html#l00577">ipc::session::shm::arena_lend::jemalloc::Shm_session::receive_shm_pool()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -967,7 +967,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="borrower__shm__pool__collection__repository_8hpp_source.html#l01204">1204</a> of file <a class="el" href="borrower__shm__pool__collection__repository_8hpp_source.html">borrower_shm_pool_collection_repository.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="shm__session_8cpp_source.html#l00681">ipc::session::shm::arena_lend::jemalloc::Shm_session::borrowed_shm_pool_live_info()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="shm__session_8cpp_source.html#l00684">ipc::session::shm::arena_lend::jemalloc::Shm_session::borrowed_shm_pool_live_info()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1024,7 +1024,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="borrower__shm__pool__collection__repository_8hpp_source.html#l01231">1231</a> of file <a class="el" href="borrower__shm__pool__collection__repository_8hpp_source.html">borrower_shm_pool_collection_repository.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="shm__session_8cpp_source.html#l00703">ipc::session::shm::arena_lend::jemalloc::Shm_session::borrower_pool_stats_process_wide()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="shm__session_8cpp_source.html#l00706">ipc::session::shm::arena_lend::jemalloc::Shm_session::borrower_pool_stats_process_wide()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1166,7 +1166,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 <h3>Corner cases</h3>
 <p >If <code>pool_id</code> is that of a no-longer-borrowed, or never-borrowed, SHM-pool: undefined behavior.</p>
 <p >Otherwise, the returned address is non-null; however it shall simply equal the pool's base-vaddr plus <code>pool_offset</code>. If it is negative or beyond the pool's size, then the returned address shall be outside the specified pool; we shall not bounds-check it.</p>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#a5e23689b3bfea9e8f3fc53ce26d15333" title="Identical to to_address() except returns null on invalid (no-longer borrowed or never-borrowed) pool ...">to_address_safe()</a> for a variation that avoids the aforementioned undefined behavior.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#a5e23689b3bfea9e8f3fc53ce26d15333" title="Identical to to_address() except returns null on invalid (no-longer-borrowed or never-borrowed) pool ...">to_address_safe()</a> for a variation that avoids the aforementioned undefined behavior.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">pool_id</td><td>The identifier of the SHM-pool. </td></tr>
@@ -1216,7 +1216,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Identical to <a class="el" href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#a7126be7e00e0ddfd90c69275a9abe1aa" title="Key high-performance API: Given an in-SHM location as the pool and in-pool offset (values that remain...">to_address()</a> except returns null on invalid (no-longer borrowed or never-borrowed) pool ID. </p>
+<p>Identical to <a class="el" href="classipc_1_1session_1_1shm_1_1arena__lend_1_1detail_1_1Borrower__shm__pool__collection__repository.html#a7126be7e00e0ddfd90c69275a9abe1aa" title="Key high-performance API: Given an in-SHM location as the pool and in-pool offset (values that remain...">to_address()</a> except returns null on invalid (no-longer-borrowed or never-borrowed) pool ID. </p>
 <h3>Rationale</h3>
 <p >The precipitating use-case is <code>Shm_session::borrow_object()</code> that makes a best-effort safety check on the values ostensibly IPCed-over from the lending process. Even so, we can only do so much due to certain perf-based internal decisions made as of this writing: In particular <code>pool_offset</code> can still point outside the (valid) pool; this will not cause us to return null, even though for that particular use-case at least that would be preferable.</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -1416,7 +1416,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Tue Dec 1 2026 18:13:40 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+Generated on Fri Dec 18 2026 04:08:51 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
 </small></address>
 </body>
 </html>

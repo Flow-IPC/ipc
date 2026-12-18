@@ -96,7 +96,7 @@ Public Attributes</h2></td></tr>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename Shm_arena_t&gt;<br />
 struct ipc::shm::arena_lend::detail::Thread_lcl_obj_db_admin&lt; Shm_arena_t &gt;::Arena_forget_progress</div><p >For each arena currently being forgotten via <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#a0c30f48400e832cf6c50e6ad09901f90" title="Initiates the process of forgetting (cleaning up) a given Shm_arena across all per-thread Thread_lcl_...">forgetting_shm_arena()</a>, the state tracking the progress of that operation. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00531">531</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00521">521</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="ad91f4510e55dea05198f44e938edc50d" name="ad91f4510e55dea05198f44e938edc50d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad91f4510e55dea05198f44e938edc50d">&#9670;&nbsp;</a></span>m_dbs_that_still_must_forget</h2>
@@ -115,7 +115,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 <p>Which <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html" title="(Internal-use) Thread_lcl_obj_db_admin&lt;A&gt;::this_thread_obj_db() is the current thread&#39;s module that t...">Thread_lcl_obj_db_admin</a> extant objects have yet to invoke <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#a027f8d71ddd7d57419da90bdad980a90" title="If m_forget_resources_requested_poll_flag has been armed (by forgetting_shm_arena() from another thre...">if_requested_forget_arena_related_resources()</a> before the arena is considered forgotten. </p>
 <p >Note that each given <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html" title="(Internal-use) Thread_lcl_obj_db_admin&lt;A&gt;::this_thread_obj_db() is the current thread&#39;s module that t...">Thread_lcl_obj_db_admin</a> might be in non-degraded state; or in degraded-admin state &ndash; that is, currently executing potentially long-running <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#aee3a32f79ca15eed290d6189c6bebca4" title="Body of a degraded-admin thread: periodically (every ~100ms as of this writing) performs unused_obj_s...">degraded_admin_thread_body()</a>. Either way, though, each will do the same thing: invoke <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#a027f8d71ddd7d57419da90bdad980a90" title="If m_forget_resources_requested_poll_flag has been armed (by forgetting_shm_arena() from another thre...">if_requested_forget_arena_related_resources()</a> which will check the atomic-flag state and if armed perform its part of the forget-op and so on. The only difference is how <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#a027f8d71ddd7d57419da90bdad980a90" title="If m_forget_resources_requested_poll_flag has been armed (by forgetting_shm_arena() from another thre...">if_requested_forget_arena_related_resources()</a> is triggered (non-degraded: opportunistically a-la <a class="el" href="classipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin.html#ad9297699c93396fecc357c4a17db2d59" title="If the calling thread has a Thread_lcl_obj_db_admin (i.e., this_thread_obj_db() has been called at le...">this_thread_piggy_scan()</a>; degraded: periodically on wakeup from sleep). </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00546">546</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00536">536</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
 </div>
 </div>
@@ -135,7 +135,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 
 <p>Functor to invoke, and then immediately destroy, once <a class="el" href="structipc_1_1shm_1_1arena__lend_1_1detail_1_1Thread__lcl__obj__db__admin_1_1Arena__forget__progress.html#ad91f4510e55dea05198f44e938edc50d" title="Which Thread_lcl_obj_db_admin extant objects have yet to invoke if_requested_forget_arena_related_res...">m_dbs_that_still_must_forget</a> is <code>.empty()</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00549">549</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="thread__lcl__obj__db_8hpp_source.html#l00539">539</a> of file <a class="el" href="thread__lcl__obj__db_8hpp_source.html">thread_lcl_obj_db.hpp</a>.</p>
 
 </div>
 </div>
@@ -145,7 +145,7 @@ template&lt;typename Shm_arena_t &gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Tue Dec 1 2026 18:13:40 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+Generated on Fri Dec 18 2026 04:08:52 for Flow-IPC by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
 </small></address>
 </body>
 </html>
